@@ -4,7 +4,6 @@
 // kartu karya di kanan dengan penghitung 01 — 05, intipan slide berikutnya, dan tombol panah.
 // Bila pengguna memilih "kurangi animasi", slide tidak berganti otomatis.
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
@@ -163,12 +162,12 @@ export function HeroRotator() {
                     </p>
                   </div>
                   <div className="mt-3 flex items-center gap-2">
-                    <Link
-                      href={`/#produk-${s.slug}`}
+                    <a
+                      href={`#produk-${s.slug}`}
                       className="rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-colors hover:bg-accent-strong"
                     >
                       Lihat Detail
-                    </Link>
+                    </a>
                     <a
                       href={buildWhatsAppLink(
                         `Halo ${siteConfig.name}, saya tertarik dengan ${s.cardTitle}. Boleh info lebih lanjut?`,

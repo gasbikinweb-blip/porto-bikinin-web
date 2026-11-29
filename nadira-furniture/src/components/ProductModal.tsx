@@ -24,8 +24,13 @@ export function ProductModal() {
   useEffect(() => {
     const sync = () => setProduct(productFromHash());
     sync();
+    // popstate: menangkap perubahan hash lewat history API (mis. navigasi router)
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
   }, []);
 
   useEffect(() => {
