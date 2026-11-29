@@ -24,7 +24,7 @@ export const siteConfig = {
   tagline: 'Furnitur Kayu Jati Jepara',
   description:
     'Ruang Mebel: furnitur kayu jati solid buatan pengrajin Jepara. Nakas, bufet & credenza, meja TV, meja tamu, dan meja makan bergaya minimalis, retro, dan Scandinavian. Bisa custom ukuran, pesan via WhatsApp.',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-ruang-mebel.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-ruang-mebel-furniture.vercel.app',
   waNumber,
   // Tampilan nomor untuk dibaca manusia
   waDisplay: '0821-4132-560',
