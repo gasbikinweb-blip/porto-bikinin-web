@@ -4,29 +4,141 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { WhatsAppIcon } from './WhatsApp';
 import type { Media } from '@/data/media';
+import { site } from '@/data/site';
 import { buildWhatsAppLink } from '@/lib/config';
 
+/** Putar video modal dengan suara (dibuka lewat klik, jadi browser mengizinkan).
+ *  Kalau browser tetap menolak, putar tanpa suara; pengunjung bisa menyalakannya sendiri. */
+function playWithSound(v: HTMLVideoElement | null) {
+  if (!v) return;
+  v.muted = false;
+  v.volume = 1;
+  v.play().catch(() => {
+    v.muted = true;
+    v.play().catch(() => {});
+  });
+}
+
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/&/g, 'dan')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+// Pilihan pertanyaan cepat; kalimatnya masuk ke pesan WhatsApp
+const QUESTIONS = {
+  video: [
+    ['Tanya biaya', 'Berapa kisaran biaya untuk pekerjaan seperti ini?'],
+    ['Jadwal survei', 'Kapan bisa dijadwalkan survei ke lokasi saya?'],
+    ['Lama pengerjaan', 'Kira-kira berapa lama pengerjaan tahap ini?'],
+    ['Konsultasi proyek', 'Saya ingin konsultasi untuk proyek saya.'],
+  ],
+  interior: [
+    ['Tanya harga', 'Boleh info kisaran harganya?'],
+    ['Custom ukuran/warna', 'Apakah bisa custom ukuran dan warnanya?'],
+    ['Pakai material ini', 'Saya ingin memakai material seperti ini di rumah saya.'],
+    ['Konsultasi desain', 'Saya ingin konsultasi desain interior.'],
+  ],
+} as const;
+
 /**
- * Grid thumbnail. Klik → modal berisi video/gambar besar + penjelasan,
- * dengan tombol sebelumnya/berikutnya dan tombol tanya via WhatsApp.
+ * Grid thumbnail. Klik → modal gaya katalog: media besar + panah + strip thumbnail di kiri,
+ * detail, spesifikasi, pilihan pertanyaan, dan pratinjau pesan WhatsApp di kanan.
+ * Tiap item punya alamat sendiri (#proyek-... / #interior-...) yang bisa disalin.
  */
-export function MediaGallery({
-  items,
-  layout,
-}: {
-  items: Media[];
-  layout: 'video' | 'interior';
-}) {
+export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video' | 'interior' }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [q, setQ] = useState(0);
+  const [note, setNote] = useState('');
+  const [size, setSize] = useState('');
+  const [loc, setLoc] = useState('');
+  const [geo, setGeo] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
+
+  // Lokasi perangkat pengunjung → tautan Google Maps (hanya saat tombol ditekan)
+  function lokasiSaya() {
+    if (!('geolocation' in navigator)) return setGeo('error');
+    setGeo('loading');
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setLoc(
+          `https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`,
+        );
+        setGeo('ok');
+      },
+      () => setGeo('error'),
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }
+  const [copied, setCopied] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
   const m = open === null ? null : items[open];
+  const prefix = layout === 'video' ? 'proyek' : 'interior';
+  const hash = (it: Media) => `${prefix}-${slug(it.title)}`;
+
+  // Buka langsung dari tautan bersama (#proyek-galian-pondasi)
+  useEffect(() => {
+    const fromHash = () => {
+      const i = items.findIndex((it) => `#${hash(it)}` === window.location.hash);
+      if (i >= 0) setOpen(i);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const d = dialog.current;
     if (!d) return;
     if (open !== null && !d.open) d.showModal();
     if (open === null && d.open) d.close();
+    if (open !== null) {
+      history.replaceState(null, '', `#${hash(items[open]!)}`);
+      strip.current
+        ?.querySelector<HTMLElement>(`[data-i="${open}"]`)
+        ?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  function show(i: number | null) {
+    setOpen(i);
+    setQ(0);
+    setNote('');
+    setLoc('');
+    setGeo('idle');
+    setSize('');
+    setCopied(false);
+    if (i === null)
+      history.replaceState(null, '', `#${prefix === 'proyek' ? 'proyek' : 'interior'}`);
+  }
+  const go = (dir: number) => open !== null && show((open + dir + items.length) % items.length);
+
+  const questions = QUESTIONS[layout];
+  const link = m ? `${site.url}/#${hash(m)}` : '';
+  const pesan = m
+    ? [
+        `Halo ${site.name}, saya tertarik dengan "${m.title}". ${questions[q]![1]}`,
+        ...(size.trim()
+          ? [`${layout === 'video' ? 'Luas/ukuran proyek' : 'Perkiraan ukuran'}: ${size.trim()}`]
+          : []),
+        ...(note.trim() ? [`Catatan: ${note.trim()}`] : []),
+        ...(loc.trim() ? [`Lokasi proyek: ${loc.trim()}`] : []),
+        '',
+        link,
+      ].join('\n')
+    : '';
+
+  async function salin() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   const grid =
     layout === 'video'
@@ -41,17 +153,22 @@ export function MediaGallery({
           ? 'col-span-2 aspect-[4/3] md:col-span-3'
           : 'aspect-[3/4] md:col-span-2';
 
-  const go = (dir: number) =>
-    setOpen((i) => (i === null ? i : (i + dir + items.length) % items.length));
+  const input =
+    'w-full min-w-0 rounded-xl border border-line bg-bg px-3.5 py-2.5 text-xs outline-none focus:border-amber';
 
   return (
     <>
       <ul className={grid}>
         {items.map((it, i) => (
-          <li key={it.src} className={tileClass(i)} data-reveal-block>
+          <li
+            key={it.src}
+            id={hash(it)}
+            className={`scroll-mt-28 ${tileClass(i)}`}
+            data-reveal-block
+          >
             <button
               type="button"
-              onClick={() => setOpen(i)}
+              onClick={() => show(i)}
               className="group relative block h-full w-full overflow-hidden rounded-3xl bg-ink text-left text-white"
             >
               <Image
@@ -63,8 +180,13 @@ export function MediaGallery({
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               {it.kind === 'video' && (
-                <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#2a1609] shadow-lg transition-transform group-hover:scale-110">
-                  <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6" fill="currentColor" aria-hidden="true">
+                <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#3a1c0b] shadow-lg transition-transform group-hover:scale-110">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="ml-0.5 h-6 w-6"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </span>
@@ -84,83 +206,307 @@ export function MediaGallery({
 
       <dialog
         ref={dialog}
-        onClose={() => setOpen(null)}
-        onClick={(e) => e.target === e.currentTarget && setOpen(null)}
+        onClose={() => open !== null && show(null)}
+        onClick={(e) => e.target === e.currentTarget && show(null)}
         onKeyDown={(e) => {
+          const tag = (e.target as HTMLElement).tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
           if (e.key === 'ArrowRight') go(1);
           if (e.key === 'ArrowLeft') go(-1);
         }}
         aria-label={m?.title}
-        className="m-auto w-[min(1100px,calc(100vw-1.5rem))] max-w-none overflow-hidden rounded-3xl bg-bg p-0 text-fg backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+        className="m-auto max-h-[calc(100svh-1.5rem)] w-[min(1180px,calc(100vw-1.5rem))] max-w-none overflow-y-auto rounded-3xl md:h-[min(860px,calc(100svh-1.5rem))] md:overflow-hidden bg-bg p-0 text-fg backdrop:bg-black/75 backdrop:backdrop-blur-sm"
       >
-        {m && (
-          <div className="grid max-h-[calc(100svh-1.5rem)] overflow-y-auto md:grid-cols-[1.5fr_1fr]">
-            <div className="relative flex items-center justify-center bg-black">
-              {m.kind === 'video' ? (
-                <video
-                  key={m.src}
-                  src={m.src}
-                  poster={m.thumb}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  className={`w-full object-contain ${m.portrait ? 'max-h-[70svh] md:max-h-[85svh]' : 'max-h-[60svh] md:max-h-[85svh]'}`}
-                />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={m.src}
-                  src={m.src}
-                  alt={m.title}
-                  className="max-h-[60svh] w-full object-contain md:max-h-[85svh]"
-                />
-              )}
+        {m && open !== null && (
+          <div className="grid gap-5 p-3 sm:gap-6 sm:p-6 md:h-full md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-8">
+            {/* HP: tombol tutup selalu terlihat walau isi modal digulir */}
+            <button
+              type="button"
+              onClick={() => show(null)}
+              className="fixed top-5 right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#2b1d14] shadow-lg md:hidden"
+            >
+              <span className="sr-only">Tutup</span>
+              <svg
+                viewBox="0 0 16 16"
+                className="h-3.5 w-3.5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
+                <path d="M3 3l10 10M13 3L3 13" strokeLinecap="round" />
+              </svg>
+            </button>
+            {/* Kiri: media + panah + strip thumbnail */}
+            <div className="min-w-0 md:flex md:h-full md:min-h-0 md:flex-col">
+              <div className="relative overflow-hidden rounded-2xl bg-black md:min-h-0 md:flex-1">
+                {m.kind === 'video' ? (
+                  <video
+                    key={m.src}
+                    src={m.src}
+                    poster={m.thumb}
+                    ref={playWithSound}
+                    loop
+                    playsInline
+                    controls
+                    className="h-[42svh] max-h-[460px] w-full object-contain sm:h-auto sm:max-h-none sm:aspect-square md:h-full md:aspect-auto"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={m.src}
+                    src={m.src}
+                    alt={m.title}
+                    className="max-h-[42svh] w-full object-contain sm:max-h-none sm:aspect-square sm:object-cover md:h-full md:aspect-auto"
+                  />
+                )}
+                {[
+                  { d: -1, label: 'Sebelumnya', cls: 'left-3', path: 'M10 3L5 8l5 5' },
+                  { d: 1, label: 'Berikutnya', cls: 'right-3', path: 'M6 3l5 5-5 5' },
+                ].map((b) => (
+                  <button
+                    key={b.d}
+                    type="button"
+                    onClick={() => go(b.d)}
+                    className={`absolute top-1/2 ${b.cls} flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#3a1c0b] shadow-md hover:bg-white sm:h-10 sm:w-10`}
+                  >
+                    <span className="sr-only">{b.label}</span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      aria-hidden="true"
+                    >
+                      <path d={b.path} strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                ))}
+                <span className="absolute right-3 bottom-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] text-white">
+                  {open + 1} / {items.length}
+                </span>
+              </div>
+              <div
+                ref={strip}
+                className="mt-3 flex shrink-0 snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]"
+                aria-label="Pilih item lain"
+              >
+                {items.map((it, i) => (
+                  <button
+                    key={it.src}
+                    data-i={i}
+                    type="button"
+                    onClick={() => show(i)}
+                    aria-current={i === open}
+                    className="relative h-12 w-12 shrink-0 snap-start overflow-hidden rounded-xl border-2 border-transparent opacity-70 transition hover:opacity-100 aria-[current=true]:border-amber aria-[current=true]:opacity-100 sm:h-16 sm:w-16 md:h-[4.5rem] md:w-[4.5rem]"
+                  >
+                    <Image src={it.thumb} alt="" fill sizes="72px" className="object-cover" />
+                    <span className="sr-only">{it.title}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-            <div className="flex flex-col p-6 md:p-8">
+
+            {/* Kanan: detail + spesifikasi + pertanyaan + pratinjau WA */}
+            <div className="flex min-w-0 flex-col md:h-full md:overflow-y-auto md:pr-2">
               <div className="flex items-start justify-between gap-4">
-                <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium">{m.tag}</span>
+                <p className="pt-1 text-[11px] font-semibold tracking-[0.22em] text-amber uppercase">
+                  {m.tag}
+                </p>
                 <button
                   type="button"
-                  onClick={() => setOpen(null)}
-                  className="-mt-1 -mr-1 flex h-9 w-9 items-center justify-center rounded-full border border-line hover:border-fg"
+                  onClick={() => show(null)}
+                  className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line hover:border-fg md:flex"
                 >
                   <span className="sr-only">Tutup</span>
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="h-3.5 w-3.5"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                  >
                     <path d="M3 3l10 10M13 3L3 13" strokeLinecap="round" />
                   </svg>
                 </button>
               </div>
-              <h3 className="mt-4 text-2xl font-bold tracking-tight">{m.title}</h3>
-              <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted">
+              <h3 className="mt-1 font-serif text-2xl leading-tight sm:text-3xl md:-mt-1 md:text-[2.1rem]">
+                {m.title}
+              </h3>
+              <p className="mt-2 text-sm text-amber">Konsultasi gratis via WhatsApp</p>
+              <div className="mt-3 space-y-2 text-sm leading-relaxed text-muted">
                 {m.desc.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <a
-                href={buildWhatsAppLink(
-                  `Halo Escape Construction, saya melihat "${m.title}" di website dan ingin bertanya lebih lanjut.`,
+
+              {m.spec && (
+                <div className="mt-5">
+                  <h4 className="font-serif text-xl">
+                    {layout === 'video' ? 'Detail Pekerjaan' : 'Spesifikasi'}
+                  </h4>
+                  <dl className="mt-2 border-t border-line text-sm">
+                    {m.spec.map(([k, v]) => (
+                      <div
+                        key={k}
+                        className="grid grid-cols-[6rem_1fr] gap-3 sm:grid-cols-[7.5rem_1fr] border-b border-line py-2.5"
+                      >
+                        <dt className="text-muted">{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
+              <div className="mt-5 rounded-2xl border border-line p-4">
+                <p className="text-[11px] font-semibold tracking-[0.2em] text-muted uppercase">
+                  Mau tanya apa?
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {questions.map(([label], i) => (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={q === i}
+                      onClick={() => setQ(i)}
+                      className="rounded-full border border-line px-3.5 py-1.5 text-xs font-medium transition-colors hover:border-amber aria-pressed:border-amber aria-pressed:bg-amber aria-pressed:text-accent-fg"
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className={`mt-3 grid gap-2 ${layout === 'interior' ? 'sm:grid-cols-2' : ''}`}>
+                  <input
+                    className={input}
+                    value={size}
+                    onChange={(e) => setSize(e.target.value)}
+                    placeholder={
+                      layout === 'video' ? 'Luas proyek (opsional)' : 'Perkiraan ukuran (opsional)'
+                    }
+                    maxLength={60}
+                    aria-label="Ukuran (opsional)"
+                  />
+                  {layout === 'interior' && (
+                    <input
+                      className={input}
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      placeholder="Catatan, mis. warna (opsional)"
+                      maxLength={160}
+                      aria-label="Catatan (opsional)"
+                    />
+                  )}
+                </div>
+                {layout === 'video' && (
+                  <div className="mt-2">
+                    <div className="flex gap-2">
+                      <input
+                        className={input}
+                        value={loc}
+                        onChange={(e) => setLoc(e.target.value)}
+                        placeholder="Lokasi atau tempel link Google Maps"
+                        maxLength={300}
+                        aria-label="Lokasi proyek atau link Google Maps (opsional)"
+                      />
+                      <button
+                        type="button"
+                        onClick={lokasiSaya}
+                        className="flex shrink-0 items-center gap-1.5 rounded-xl bg-amber px-3 text-xs font-semibold text-accent-fg hover:opacity-90"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-3.5 w-3.5"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                          <circle cx="12" cy="9.5" r="2.5" />
+                        </svg>
+                        {geo === 'loading' ? 'Mencari…' : 'Lokasi saya'}
+                      </button>
+                    </div>
+                    <p className="mt-1.5 text-[11px] text-muted" aria-live="polite">
+                      {geo === 'error'
+                        ? 'Lokasi tidak bisa diambil. Izinkan akses lokasi, atau tempel link dari Google Maps.'
+                        : geo === 'ok'
+                          ? 'Titik lokasi Anda ditambahkan (Google Maps).'
+                          : 'Di Google Maps: tekan lokasi → Bagikan → Salin link, lalu tempel di sini.'}
+                    </p>
+                  </div>
                 )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-amber px-5 py-2.5 text-sm font-semibold text-accent-fg hover:opacity-90"
-              >
-                <WhatsAppIcon className="h-4 w-4" />
-                Tanya soal ini
-                <span className="sr-only"> lewat WhatsApp (tab baru)</span>
-              </a>
-              <div className="mt-auto flex items-center justify-between gap-3 pt-8 text-sm">
-                <button type="button" onClick={() => go(-1)} className="rounded-full border border-line px-4 py-2 hover:border-fg">
-                  ← Sebelumnya
-                </button>
-                <span className="text-muted">
-                  {(open ?? 0) + 1} / {items.length}
-                </span>
-                <button type="button" onClick={() => go(1)} className="rounded-full border border-line px-4 py-2 hover:border-fg">
-                  Berikutnya →
+
+                {/* Pratinjau gaya WhatsApp, lengkap dengan gambar */}
+                <div className="mt-4 overflow-hidden rounded-xl border border-line">
+                  <div className="flex items-center gap-2 bg-[#075e54] px-3 py-2 text-white">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#f3e6c8] text-[10px] font-bold text-[#3a1c0b]">
+                      EC
+                    </span>
+                    <p className="text-xs">
+                      <span className="font-semibold">{site.name}</span>
+                      <span className="text-white/70"> · pratinjau pesan</span>
+                    </p>
+                  </div>
+                  <div className="bg-[#efeae2] p-3 dark:bg-[#0b141a]">
+                    <div className="ml-auto max-w-[92%] overflow-hidden rounded-lg rounded-tr-none bg-[#d9fdd3] text-neutral-900 shadow-sm dark:bg-[#005c4b] dark:text-white">
+                      <div className="m-1 flex gap-2 overflow-hidden rounded-md bg-black/5 dark:bg-black/20">
+                        <span className="relative h-16 w-16 shrink-0">
+                          <Image src={m.thumb} alt="" fill sizes="64px" className="object-cover" />
+                          {m.kind === 'video' && (
+                            <span className="absolute inset-0 m-auto flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white">
+                              <svg
+                                viewBox="0 0 24 24"
+                                className="ml-0.5 h-3 w-3"
+                                fill="currentColor"
+                                aria-hidden="true"
+                              >
+                                <path d="M8 5v14l11-7z" />
+                              </svg>
+                            </span>
+                          )}
+                        </span>
+                        <span className="min-w-0 py-1.5 pr-2 text-[11px] leading-snug">
+                          <span className="block truncate font-semibold">{m.title}</span>
+                          <span className="line-clamp-2 block opacity-70">{m.text}</span>
+                          <span className="block truncate opacity-50">
+                            {site.url.replace(/^https?:\/\//, '')}
+                          </span>
+                        </span>
+                      </div>
+                      <p className="px-2.5 pt-1 pb-0.5 text-[12px] leading-relaxed break-words whitespace-pre-line">
+                        {pesan}
+                      </p>
+                      <p className="px-2.5 pb-1.5 text-right text-[10px] opacity-60">✓✓</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-4 grid gap-2 sm:grid-cols-[1.4fr_1fr]">
+                <a
+                  href={buildWhatsAppLink(pesan)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-full bg-amber px-5 py-3 text-sm font-semibold text-accent-fg hover:opacity-90"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Kirim via WhatsApp
+                  <span className="sr-only"> (tab baru)</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={salin}
+                  className="rounded-full border border-line px-5 py-3 text-sm font-medium hover:border-fg"
+                >
+                  {copied ? 'Link tersalin ✓' : 'Salin Link'}
                 </button>
               </div>
+              <p className="mt-3 text-[11px] leading-relaxed text-muted">
+                Pesan dikirim dari WhatsApp Anda sendiri. Survei, desain, dan RAB dibicarakan
+                setelah konsultasi.
+              </p>
             </div>
           </div>
         )}

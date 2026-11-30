@@ -1,11 +1,14 @@
 import Image from 'next/image';
-import { FeaturedCarousel } from '@/components/FeaturedCarousel';
+import { HeroBookCard } from '@/components/HeroBookCard';
+import { HeroRotator } from '@/components/HeroRotator';
+import { QuoteRotator } from '@/components/QuoteRotator';
+import { EduGallery, ServicesList, StepsList } from '@/components/InfoModals';
 import { Container, Eyebrow, SectionHeading } from '@/components/ui';
-import { WhatsAppIcon } from '@/components/WhatsApp';
+
 import { ArrowRight, ArrowUpRight, SocialIcons } from '@/components/icons';
 import { ContactWa } from '@/components/ContactWa';
 import { MediaGallery } from '@/components/MediaGallery';
-import { edukasi, faqs, projectTypes, services, steps } from '@/data/content';
+import { faqs, misi, visi } from '@/data/content';
 import { interiorItems, videos } from '@/data/media';
 import { site } from '@/data/site';
 import { ui } from '@/i18n/ui';
@@ -17,126 +20,133 @@ const section = 'scroll-mt-24 py-20 md:py-28';
 export function HomeView() {
   return (
     <>
-      {/* Hero: video penuh, judul tebal, lalu kartu mengambang yang menimpa batas bawah */}
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <video
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-          src="/video/dinding-kolom.mp4"
-          poster="/video/dinding-kolom.webp"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/45 to-black/70" />
-        <Container className="flex min-h-[78svh] flex-col justify-center pt-16 pb-40 md:pb-48">
-          <div className="fade-up max-w-3xl">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#e9c98f] uppercase">
+      {/* Hero: latar video, teks + tombol di kiri, kartu konsultasi di kanan, 4 keunggulan di bawah */}
+      <section className="relative isolate bg-ink text-white">
+        <div className="absolute inset-0 -z-10 overflow-hidden">
+          <video
+            className="h-full w-full object-cover"
+            src="/video/hero.mp4"
+            poster="/video/hero.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/35" />
+        </div>
+        <Container className="grid items-center gap-10 pt-14 pb-36 md:pt-20 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14 lg:pb-44">
+          <div className="fade-up">
+            <p className="inline-flex rounded-full border border-white/35 bg-white/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur">
               Kontraktor &amp; Konsultan Konstruksi · Bali
             </p>
-            <h1 className="mt-5 text-[2.5rem] leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl">
-              Plan Right,
-              <br />
-              Build with Confidence.
-            </h1>
-            <p className="mt-6 max-w-xl leading-relaxed text-white/85">
-              Membangun dengan perencanaan yang matang dan biaya yang transparan. Perencanaan,
-              desain, RAB, pengawasan, hingga pelaksanaan konstruksi di seluruh Bali.
-            </p>
-            <a
-              href={buildWhatsAppLink(t.defaultWa)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#e9c98f] px-7 py-3 text-sm font-semibold text-[#2a1609] transition-opacity hover:opacity-90"
-            >
-              Konsultasi Gratis
-              <ArrowRight className="h-4 w-4" />
-              <span className="sr-only">{t.viaWaNewTab}</span>
-            </a>
+            <HeroRotator />
+            <p className="mt-6 text-sm font-semibold">Mari bicarakan proyek Anda</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href={buildWhatsAppLink(t.quoteWa)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#3a1c0b] shadow-lg transition-colors hover:bg-[#ece7e1]"
+              >
+                Minta Estimasi RAB
+                <ArrowRight className="h-4 w-4" />
+                <span className="sr-only">{t.viaWaNewTab}</span>
+              </a>
+              <a href={`tel:+${site.whatsapp[0].number}`} className="group flex items-center gap-3">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 transition-colors group-hover:bg-white group-hover:text-[#3a1c0b]">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span className="text-sm leading-tight">
+                  <span className="block text-white/70">Telepon sekarang</span>
+                  <span className="block font-semibold">{site.whatsapp[0].label}</span>
+                </span>
+              </a>
+            </div>
+          </div>
+          <div className="fade-up lg:justify-self-end lg:w-full lg:max-w-sm">
+            <HeroBookCard />
           </div>
         </Container>
       </section>
 
-      {/* Kartu cepat: pilih jenis proyek, pesan WhatsApp langsung terisi */}
-      <Container className="relative z-10 -mt-28 md:-mt-32">
-        <div className="rounded-3xl border border-line bg-bg p-5 shadow-xl md:p-7">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <p className="flex-1 rounded-full bg-surface px-5 py-3.5 text-sm text-muted">
-              Mau bangun atau renovasi apa? Pilih jenis proyek Anda.
-            </p>
-            <a
-              href={buildWhatsAppLink(t.quoteWa)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-amber px-6 py-3.5 text-center text-sm font-semibold text-accent-fg hover:opacity-90"
+      {/* 4 keunggulan, menimpa batas bawah hero */}
+      <Container className="relative z-10 -mt-24 lg:-mt-28">
+        <ul className="grid overflow-hidden rounded-3xl bg-bg shadow-xl sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            [
+              'Perencanaan Matang',
+              'Konsep, desain, dan gambar kerja disusun teliti sebelum membangun.',
+              'M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6',
+            ],
+            [
+              'Biaya Transparan',
+              'RAB rinci per item pekerjaan, tanpa biaya tersembunyi.',
+              'M7 3h10v18l-2-1.5L13 21l-1-1.5L11 21l-2-1.5L7 21zM10 8h4M10 12h4M10 16h2',
+            ],
+            [
+              'Pengawasan Rutin',
+              'Tim kami mengawal mutu, waktu, dan biaya di lapangan.',
+              'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+            ],
+            [
+              'Seluruh Bali',
+              'Melayani Denpasar, Badung, Gianyar, Tabanan, dan sekitarnya.',
+              'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+            ],
+          ].map(([title, text, d], i) => (
+            <li
+              key={title}
+              className={`p-6 text-center md:p-7 ${i === 2 ? 'bg-ink text-white' : 'border-line max-lg:border-b sm:border-r'}`}
             >
-              Minta Estimasi RAB
-              <span className="sr-only">{t.viaWaNewTab}</span>
-            </a>
-          </div>
-          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {projectTypes.map((p) => (
-              <li key={p.label}>
-                <a
-                  href={buildWhatsAppLink(
-                    `Halo Escape Construction, saya ingin konsultasi untuk proyek ${p.label.toLowerCase()}.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block h-full rounded-2xl border border-line bg-surface/60 px-4 py-3 transition-colors hover:border-amber"
+              <span
+                className={`mx-auto flex h-12 w-12 items-center justify-center rounded-full ${i === 2 ? 'bg-white/10 text-white' : 'bg-surface text-amber'}`}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  aria-hidden="true"
                 >
-                  <span className="block text-[11px] text-muted">{p.hint}</span>
-                  <span className="mt-1 block font-semibold">{p.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  <path d={d} strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <h3 className="mt-4 font-semibold">{title}</h3>
+              <p
+                className={`mt-2 text-sm leading-relaxed ${i === 2 ? 'text-white/70' : 'text-muted'}`}
+              >
+                {text}
+              </p>
+            </li>
+          ))}
+        </ul>
       </Container>
 
       {/* Layanan: kartu bergambar dengan tombol kontak */}
       <section id="layanan" className={section}>
         <Container>
-          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">Layanan Escape Construction</h2>
+          <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+            Layanan Escape Construction
+          </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            Dari rencana sampai serah terima, dikerjakan satu tim.
+            Dari rencana sampai serah terima, dikerjakan satu tim. Klik layanan untuk melihat detail
+            dan bertanya.
           </p>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <li
-                key={s.title}
-                className="flex flex-col overflow-hidden rounded-3xl border border-line bg-bg shadow-sm transition-shadow hover:shadow-lg"
-                data-reveal-block
-              >
-                <div className="relative aspect-[16/10]">
-                  <Image
-                    src={s.img}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.text}</p>
-                  <a
-                    href={buildWhatsAppLink(
-                      `Halo Escape Construction, saya tertarik dengan layanan ${s.title}.`,
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-surface px-4 py-2 text-xs font-semibold hover:bg-amber hover:text-accent-fg"
-                  >
-                    <WhatsAppIcon className="h-3.5 w-3.5" />
-                    Hubungi
-                    <span className="sr-only">{t.viaWaNewTab}</span>
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <ServicesList />
 
           {/* Kartu lebar: gambar kiri, teks kanan */}
           <div
@@ -187,18 +197,29 @@ export function HomeView() {
         <Container>
           <div className="flex items-start justify-between gap-8">
             <h2 className="max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Building with Purpose, Creating with Integrity
+              Plan Right, Build with Confidence.
             </h2>
             <a
               href="#kontak"
               className="relative hidden h-36 w-36 shrink-0 md:block"
               aria-label="Ke bagian kontak"
             >
-              <svg viewBox="0 0 100 100" className="spin-slow h-full w-full text-fg" aria-hidden="true">
+              <svg
+                viewBox="0 0 100 100"
+                className="spin-slow h-full w-full text-fg"
+                aria-hidden="true"
+              >
                 <defs>
                   <path id="lingkar" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
                 </defs>
-                <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" strokeOpacity=".2" />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="49"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeOpacity=".2"
+                />
                 <text fontSize="9.5" letterSpacing="3.2" fill="currentColor">
                   <textPath href="#lingkar">ESCAPE • CONSTRUCTION • BALI •</textPath>
                 </text>
@@ -212,8 +233,8 @@ export function HomeView() {
           <div className="mt-12 grid gap-8 md:grid-cols-[1.4fr_1fr]">
             <div className="relative aspect-[16/10] overflow-hidden rounded-3xl" data-reveal-block>
               <Image
-                src="/video/tulangan.webp"
-                alt="Tim Escape Construction merakit tulangan besi di lokasi proyek"
+                src="/video/sloof.webp"
+                alt="Tim Escape Construction mengerjakan sloof di lokasi proyek"
                 fill
                 sizes="(min-width: 768px) 58vw, 100vw"
                 className="object-cover"
@@ -221,16 +242,23 @@ export function HomeView() {
             </div>
             <div className="flex flex-col" data-reveal-block>
               <p className="text-lg leading-relaxed">
-                Setiap bangunan memiliki cerita. Di {site.name}, kami mewujudkannya sejak tahap
-                perencanaan: menghitung kebutuhan dengan teliti, merancang desain yang fungsional,
-                lalu mengawal pembangunan sampai selesai.
+                {site.name} bergerak di bidang jasa konstruksi, perencanaan bangunan, dan desain
+                arsitektur, dengan komitmen menghadirkan solusi pembangunan yang profesional,
+                terencana, dan berorientasi pada kualitas.
+              </p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Setiap proyek yang baik dimulai dari perencanaan yang matang. Kami teliti di setiap
+                tahap: konsultasi, desain, gambar kerja, perhitungan RAB, hingga pelaksanaan dan
+                pengawasan konstruksi, dengan biaya yang transparan dan komunikasi yang terbuka.
               </p>
               <ul className="mt-6 flex flex-wrap gap-2">
-                {['Perencanaan', 'Desain', 'RAB', 'Pengawasan', 'Konstruksi'].map((x) => (
-                  <li key={x} className="rounded-full border border-line bg-bg px-3 py-1 text-xs">
-                    {x}
-                  </li>
-                ))}
+                {['Konsultasi', 'Desain', 'Gambar Kerja', 'RAB', 'Pelaksanaan', 'Pengawasan'].map(
+                  (x) => (
+                    <li key={x} className="rounded-full border border-line bg-bg px-3 py-1 text-xs">
+                      {x}
+                    </li>
+                  ),
+                )}
               </ul>
               <div className="mt-8 grid grid-cols-2 gap-3 md:mt-auto">
                 <a
@@ -288,14 +316,43 @@ export function HomeView() {
               </div>
             </div>
             <div className="rounded-3xl bg-bg p-7 md:p-10" data-reveal-block>
-              <h3 className="text-3xl font-bold tracking-tight">Misi Kami</h3>
-              <p className="mt-4 leading-relaxed text-muted">
-                Memberikan layanan konstruksi yang terencana, transparan, dan bisa
-                dipertanggungjawabkan: RAB yang jelas sebelum mulai, pengawasan rutin selama
-                pekerjaan, serta hasil yang rapi dan kokoh. Kami juga berbagi edukasi konstruksi
-                agar klien memahami setiap tahapnya.
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-amber uppercase">
+                Visi
               </p>
+              <p className="mt-3 text-lg leading-relaxed font-medium">{visi}</p>
+              <p className="mt-8 text-[11px] font-semibold tracking-[0.22em] text-amber uppercase">
+                Misi
+              </p>
+              <ol className="mt-3 space-y-3 text-sm leading-relaxed text-muted">
+                {misi.map((x, i) => (
+                  <li key={x} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface text-xs font-semibold text-fg">
+                      {i + 1}
+                    </span>
+                    {x}
+                  </li>
+                ))}
+              </ol>
             </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Filosofi branding: section kutipan */}
+      <section className="relative isolate overflow-hidden bg-ink py-24 text-white md:py-32">
+        <Image
+          src="/video/pasang-bata.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover opacity-25"
+        />
+        <Container>
+          <p className="text-center text-[11px] font-semibold tracking-[0.3em] text-white/60 uppercase">
+            Filosofi {site.name}
+          </p>
+          <div className="mt-10">
+            <QuoteRotator />
           </div>
         </Container>
       </section>
@@ -308,10 +365,7 @@ export function HomeView() {
             Dokumentasi pekerjaan kami dari pondasi sampai interior. Klik untuk memutar video dan
             membaca penjelasan tiap tahap.
           </p>
-          <MediaGallery
-            items={videos}
-            layout="video"
-          />
+          <MediaGallery items={videos} layout="video" />
         </Container>
       </section>
 
@@ -326,10 +380,7 @@ export function HomeView() {
             Kitchen set, wardrobe, backdrop TV, kamar tidur, dan ruang tamu. Kami bantu dari konsep
             desain, pemilihan material panel kayu dan marmer, sampai estimasi biayanya.
           </p>
-          <MediaGallery
-            items={interiorItems}
-            layout="interior"
-          />
+          <MediaGallery items={interiorItems} layout="interior" />
         </Container>
       </section>
 
@@ -338,66 +389,45 @@ export function HomeView() {
         <Container>
           <SectionHeading eyebrow="Edukasi Konstruksi" title="Belajar konstruksi bersama kami" />
           <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-            Materi singkat dari Instagram kami. Geser untuk membaca setiap slide.
+            Materi singkat dari Instagram kami. Klik salah satu topik untuk membaca semua slide-nya.
           </p>
-          <div className="mt-12 space-y-16">
-            {edukasi.map((e) => (
-              <article key={e.title}>
-                <h3 className="font-serif text-2xl md:text-3xl">{e.title}</h3>
-                <p className="mt-2 text-sm text-muted">{e.text}</p>
-                <div className="-mt-6">
-                  <FeaturedCarousel label={`Slide ${e.title}`}>
-                    {e.slides.map((src, i) => (
-                      <li
-                        key={src}
-                        className={`relative shrink-0 snap-start overflow-hidden rounded-md border border-line ${e.ratio} ${e.ratio === 'aspect-video' ? 'w-[85%] sm:w-[60%] lg:w-[42%]' : 'w-[70%] sm:w-[40%] lg:w-[26%]'}`}
-                      >
-                        <Image
-                          src={src}
-                          alt={`${e.title}, slide ${i + 1}`}
-                          fill
-                          sizes="(min-width: 1024px) 40vw, 85vw"
-                          className="object-cover"
-                        />
-                      </li>
-                    ))}
-                  </FeaturedCarousel>
-                </div>
-              </article>
-            ))}
-          </div>
+          <EduGallery />
         </Container>
       </section>
 
       {/* Cara kerja */}
       <section id="cara-kerja" className={`${section} bg-ink text-white`}>
         <Container>
-          <Eyebrow className="text-white/60">Cara Kerja</Eyebrow>
+          <Eyebrow className="text-white/60">
+            Cara Kerja · klik tiap langkah untuk konsultasi
+          </Eyebrow>
           <h2 className="mt-3 font-serif text-4xl leading-[1.1] md:text-5xl">
-            Lima langkah yang <em className="text-[#e9c98f]">jelas</em>
+            Lima langkah yang <em>jelas</em>
           </h2>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
-            {steps.map((s, i) => (
-              <li key={s.title} className="border-t border-white/20 pt-5" data-reveal-block>
-                <span className="font-serif text-3xl text-[#e9c98f]">{i + 1}</span>
-                <h3 className="mt-3 font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{s.text}</p>
-              </li>
-            ))}
-          </ol>
+          <StepsList />
         </Container>
       </section>
 
       {/* FAQ */}
       <section id="faq" className={section}>
-        <Container className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
-          <SectionHeading eyebrow="FAQ" title="Pertanyaan yang sering diajukan" />
+        <Container className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
+          <div>
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 className="mt-3 font-serif text-4xl leading-[1.1] md:text-5xl">
+              Pertanyaan yang sering diajukan
+            </h2>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+              Belum menemukan jawabannya? Tanyakan langsung lewat WhatsApp.
+            </p>
+          </div>
           <div className="divide-y divide-line border-y border-line">
             {faqs.map((f) => (
               <details key={f.q} className="group py-5">
                 <summary className="flex cursor-pointer items-center justify-between gap-4 font-medium">
                   {f.q}
-                  <span className="text-xl text-amber transition-transform group-open:rotate-45">+</span>
+                  <span className="text-xl text-amber transition-transform group-open:rotate-45">
+                    +
+                  </span>
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{f.a}</p>
               </details>
@@ -422,7 +452,10 @@ export function HomeView() {
                 </p>
               </div>
               <div className="text-sm">
-                <a href={`mailto:${site.email}`} className="block font-semibold break-all hover:text-amber">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="block font-semibold break-all hover:text-amber"
+                >
                   {site.email}
                 </a>
                 <p className="mt-1 text-muted">Instagram &amp; Threads @escape_constructi0n</p>

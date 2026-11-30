@@ -3,13 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { navItems } from './nav';
+import { navItems, useActiveSection } from './nav';
 import { useLang } from '@/i18n/client';
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { t } = useLang();
+  const active = useActiveSection();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   // Tutup menu saat pindah halaman (reset state saat render, tanpa effect)
@@ -65,7 +66,8 @@ export function MobileMenu() {
               <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="font-serif text-4xl font-light aria-[current=page]:text-amber aria-[current=page]:italic"
+                aria-current={active === item.href.slice(2) ? 'location' : undefined}
+                className="font-serif text-4xl font-light aria-[current=location]:text-[#e0a872] aria-[current=location]:italic"
               >
                 {item.label}
               </Link>

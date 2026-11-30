@@ -146,7 +146,9 @@ export function SocialIcons({
             className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors ${style}`}
           >
             <Icon />
-            <span className="sr-only">{label} {site.name}</span>
+            <span className="sr-only">
+              {label} {site.name}
+            </span>
           </ExternalLink>
         </li>
       ))}

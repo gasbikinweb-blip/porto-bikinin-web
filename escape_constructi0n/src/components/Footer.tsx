@@ -17,12 +17,56 @@ export const socialLinks = [
   { href: site.social.threads, label: 'Threads' },
 ];
 
+// Ikon garis sederhana (stroke) untuk daftar di footer
+const ICON: Record<string, string> = {
+  Layanan: 'M4 7h16M4 12h16M4 17h10',
+  Tentang: 'M12 11v6M12 7.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  Proyek: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',
+  Interior: 'M4 14v5M20 14v5M4 14h16M6 14v-3a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3',
+  Edukasi: 'M3 8l9-4 9 4-9 4-9-4zM7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5',
+  'Cara Kerja': 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  Kontak: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  'Perencanaan Bangunan': 'M3 21h18M6 21V9l6-5 6 5v12',
+  'Desain & Gambar Kerja': 'M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3',
+  'RAB & Estimasi Biaya': 'M7 3h10v18H7zM10 7h4M10 11h4M10 15h2',
+  'Pelaksanaan Konstruksi': 'M4 20h16M6 20v-6h4v6M14 20V8h4v12M3 10l7-6 7 6',
+  'Pengawasan Proyek':
+    'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  'Renovasi Bangunan': 'M14 6l4 4M3 21l3-1 12-12-2-2L4 18l-1 3zM16 3l5 5',
+  WhatsApp: 'M4 20l1.5-4A8 8 0 1 1 8 18.5L4 20z',
+  Email: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  Instagram:
+    'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5h.01',
+  Threads: 'M12 21a9 9 0 1 1 9-9v1.5a2.5 2.5 0 0 1-5 0V12a4 4 0 1 0-1.5 3.1',
+  Area: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+};
+
+function Ic({ name }: { name: string }) {
+  return (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors group-hover:bg-white group-hover:text-[#2b1d14]">
+      <svg
+        viewBox="0 0 24 24"
+        className="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        aria-hidden="true"
+      >
+        <path d={ICON[name] ?? ICON.Layanan} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
 const colTitle = 'text-xs tracking-[0.2em] text-white/50 uppercase';
-const colLink = 'text-white/80 hover:text-white';
+const colLink = 'group flex items-center gap-3 text-white/80 hover:text-white';
 
 export function Footer() {
   const { lang, t } = useLang();
-  const ctaImage = { thumb: '/images/interior/01.webp', alt: 'Desain interior dapur oleh Escape Construction' };
+  const ctaImage = {
+    thumb: '/images/interior/01.webp',
+    alt: 'Desain interior dapur oleh Escape Construction',
+  };
   return (
     <footer className="mt-24 md:mt-32">
       {/* Ajakan konsultasi: foto | teks (tampil di semua halaman) */}
@@ -85,10 +129,11 @@ export function Footer() {
           </div>
           <div>
             <h2 className={colTitle}>{t.footer.menu}</h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-5 space-y-3">
               {navItems().map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className={colLink}>
+                    <Ic name={n.label} />
                     {n.label}
                   </Link>
                 </li>
@@ -97,10 +142,11 @@ export function Footer() {
           </div>
           <div>
             <h2 className={colTitle}>{t.footer.services}</h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-5 space-y-3">
               {serviceNames.map((s) => (
                 <li key={s}>
                   <Link href="/#layanan" className={colLink}>
+                    <Ic name={s} />
                     {s}
                   </Link>
                 </li>
@@ -109,7 +155,7 @@ export function Footer() {
           </div>
           <div>
             <h2 className={colTitle}>{t.footer.contact}</h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-5 space-y-3">
               {site.whatsapp.map((w) => (
                 <li key={w.number}>
                   <ExternalLink
@@ -117,18 +163,21 @@ export function Footer() {
                     href={buildWhatsAppLink('', w.number)}
                     className={colLink}
                   >
-                    WA {w.label}
+                    <Ic name="WhatsApp" />
+                    {w.label}
                   </ExternalLink>
                 </li>
               ))}
               <li>
-                <a href={`mailto:${site.email}`} className={`${colLink} break-all`}>
-                  {site.email}
+                <a href={`mailto:${site.email}`} className={colLink}>
+                  <Ic name="Email" />
+                  <span className="min-w-0 break-all">{site.email}</span>
                 </a>
               </li>
               {socialLinks.map((s) => (
                 <li key={s.href}>
                   <ExternalLink lang={lang} href={s.href} className={colLink}>
+                    <Ic name={s.label} />
                     {s.label}
                   </ExternalLink>
                 </li>

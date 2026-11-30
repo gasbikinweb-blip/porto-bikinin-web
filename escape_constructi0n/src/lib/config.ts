@@ -12,10 +12,9 @@ const DEFAULT_WA = '6285812408649';
 
 export const config = {
   siteName: process.env.NEXT_PUBLIC_SITE_NAME?.trim() || 'Escape Construction',
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://porto-escape-construction.vercel.app').replace(
-    /\/+$/,
-    '',
-  ),
+  siteUrl: (
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://porto-escape-construction.vercel.app'
+  ).replace(/\/+$/, ''),
   waNumber: sanitizeWaNumber(process.env.NEXT_PUBLIC_WA_NUMBER) ?? DEFAULT_WA,
 } as const;
 

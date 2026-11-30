@@ -23,7 +23,8 @@ const id = {
   waNewTab: ' (membuka WhatsApp di tab baru)',
   newTab: ' (tab baru)',
   floatingWa: 'Konsultasi via WhatsApp (tab baru)',
-  defaultWa: 'Halo Escape Construction, saya ingin konsultasi mengenai rencana pembangunan/renovasi saya.',
+  defaultWa:
+    'Halo Escape Construction, saya ingin konsultasi mengenai rencana pembangunan/renovasi saya.',
   quoteWa: 'Halo Escape Construction, saya ingin minta estimasi biaya (RAB) untuk proyek saya.',
   more: 'Selengkapnya',
   prev: 'Sebelumnya',
@@ -154,7 +155,8 @@ const en: Ui = {
   waNewTab: ' (opens WhatsApp in a new tab)',
   newTab: ' (new tab)',
   floatingWa: 'Consult via WhatsApp (new tab)',
-  defaultWa: 'Hello Escape Construction, I would like to consult about designing/building my property.',
+  defaultWa:
+    'Hello Escape Construction, I would like to consult about designing/building my property.',
   quoteWa: 'Hello Escape Construction, I would like to request a quotation for my project.',
   more: 'Learn more',
   prev: 'Previous',

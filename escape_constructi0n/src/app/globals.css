@@ -3,46 +3,46 @@
 /* Varian dark: mengikuti atribut data-theme dari tombol tema */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* Palet dari logo Escape Construction: cokelat tua #3a1c0b dan krem #f3e6c8. */
+/* Palet: putih & abu-abu hangat (stone) dengan aksen cokelat logo Escape Construction. */
 :root {
-  --bg: #fbf7ef;
-  --surface: #f1e6d0;
-  --fg: #2a1609;
-  --muted: #6b5443; /* kontras ≥ 4.5:1 di atas --bg dan --surface */
-  --line: #e6d8bd;
+  --bg: #ffffff;
+  --surface: #f4f2ef;
+  --fg: #1f1a17;
+  --muted: #615851; /* kontras ≥ 4.5:1 di atas --bg dan --surface */
+  --line: #e6e1db;
   --sage: #5f6f5b;
   --taupe: #8a6a4e;
   --amber: #7a3b16; /* aksen cokelat logo Escape Construction */
-  --ink: #3a1c0b; /* kartu gelap & footer: cokelat tua latar logo */
-  --accent-fg: #fbf7ef;
+  --ink: #2b1d14; /* kartu gelap & footer: cokelat tua */
+  --accent-fg: #ffffff;
 }
 
 /* Mode gelap: dipilih lewat tombol (data-theme) atau mengikuti sistem bila belum dipilih */
 :root[data-theme='dark'] {
-  --bg: #1c120b;
-  --surface: #2a1b10;
-  --fg: #f3e6c8;
-  --muted: #c8b394;
-  --line: #3d2a1b;
+  --bg: #141110;
+  --surface: #1f1a17;
+  --fg: #f5f2ee;
+  --muted: #b9afa6;
+  --line: #332b26;
   --sage: #a3b19d;
   --taupe: #d2b48c;
-  --amber: #e9c98f; /* krem logo, terbaca di latar gelap */
-  --ink: #2a1709;
-  --accent-fg: #1c120b;
+  --amber: #e0a872; /* tembaga, terbaca di latar gelap */
+  --ink: #1f1510;
+  --accent-fg: #141110;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #1c120b;
-  --surface: #2a1b10;
-  --fg: #f3e6c8;
-  --muted: #c8b394;
-  --line: #3d2a1b;
-  --sage: #a3b19d;
-  --taupe: #d2b48c;
-  --amber: #e9c98f; /* krem logo, terbaca di latar gelap */
-  --ink: #2a1709;
-  --accent-fg: #1c120b;
+    --bg: #141110;
+    --surface: #1f1a17;
+    --fg: #f5f2ee;
+    --muted: #b9afa6;
+    --line: #332b26;
+    --sage: #a3b19d;
+    --taupe: #d2b48c;
+    --amber: #e0a872; /* tembaga, terbaca di latar gelap */
+    --ink: #1f1510;
+    --accent-fg: #141110;
   }
 }
 
@@ -219,4 +219,11 @@ details > summary::-webkit-details-marker {
   .spin-slow {
     animation: none;
   }
+}
+
+/* Isi modal & kartu konsultasi hero selalu tampil (tanpa animasi muncul saat scroll) */
+dialog .rv,
+.no-reveal .rv {
+  opacity: 1 !important;
+  transform: none !important;
 }

@@ -6,7 +6,7 @@ import { ArrowRight } from './icons';
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
 import { ThemeToggle } from './ThemeToggle';
-import { navItems } from './nav';
+import { navItems, useActiveSection } from './nav';
 import { site } from '@/data/site';
 import { useLang } from '@/i18n/client';
 import { buildWhatsAppLink } from '@/lib/config';
@@ -15,6 +15,8 @@ import { buildWhatsAppLink } from '@/lib/config';
 export function Header() {
   const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
+
+  const active = useActiveSection();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -30,11 +32,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-screen-xl items-center justify-between gap-6 px-5 md:px-10">
-        <Link
-          href="/"
-          className="flex items-center gap-3"
-          aria-label={`${site.name}, ${t.toHome}`}
-        >
+        <Link href="/" className="flex items-center gap-3" aria-label={`${site.name}, ${t.toHome}`}>
           <Logo className="h-9 w-[5.6rem] sm:h-11 sm:w-[6.85rem]" />
         </Link>
         <nav aria-label={t.mainMenu} className="hidden xl:block">
@@ -44,7 +42,8 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-fg after:transition-transform text-muted after:scale-x-0 hover:text-fg hover:after:scale-x-100`}
+                    aria-current={active === item.href.slice(2) ? 'location' : undefined}
+                    className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-fg after:transition-transform ${active === item.href.slice(2) ? 'text-fg after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-fg hover:after:scale-x-100'}`}
                   >
                     {item.label}
                   </Link>

@@ -1,12 +1,32 @@
 'use client';
 
 import { useState } from 'react';
+import { Combobox } from './Combobox';
+import { Select } from './Select';
 import { WhatsAppIcon } from './WhatsApp';
 import { projectTypes } from '@/data/content';
 import { site } from '@/data/site';
 import { buildWhatsAppLink } from '@/lib/config';
 
-const AREAS = ['Denpasar', 'Badung', 'Nusa Dua', 'Gianyar', 'Tabanan', 'Buleleng', 'Karangasem', 'Klungkung', 'Bangli', 'Jembrana'];
+const AREAS = [
+  { name: 'Denpasar', hint: 'Kota Denpasar' },
+  { name: 'Canggu', hint: 'Badung' },
+  { name: 'Seminyak', hint: 'Badung' },
+  { name: 'Kuta', hint: 'Badung' },
+  { name: 'Jimbaran', hint: 'Badung' },
+  { name: 'Nusa Dua', hint: 'Badung' },
+  { name: 'Uluwatu', hint: 'Badung' },
+  { name: 'Mengwi', hint: 'Badung' },
+  { name: 'Sanur', hint: 'Denpasar' },
+  { name: 'Ubud', hint: 'Gianyar' },
+  { name: 'Gianyar', hint: 'Kab. Gianyar' },
+  { name: 'Tabanan', hint: 'Kab. Tabanan' },
+  { name: 'Klungkung', hint: 'Kab. Klungkung' },
+  { name: 'Bangli', hint: 'Kab. Bangli' },
+  { name: 'Karangasem', hint: 'Kab. Karangasem' },
+  { name: 'Buleleng', hint: 'Singaraja' },
+  { name: 'Jembrana', hint: 'Negara' },
+] as const;
 const SERVICES = ['Bangun baru', 'Renovasi', 'Desain & RAB saja', 'Pengawasan', 'Interior'];
 
 const field =
@@ -49,24 +69,33 @@ export function ContactWa() {
     .filter(Boolean)
     .join('\n');
 
-
   return (
     <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block text-sm">
             <span className="mb-1.5 block font-medium">Nama</span>
-            <input className={field} value={nama} onChange={(e) => setNama(e.target.value)} placeholder="Nama Anda" maxLength={60} />
+            <input
+              className={field}
+              value={nama}
+              onChange={(e) => setNama(e.target.value)}
+              placeholder="Nama Anda"
+              maxLength={60}
+            />
           </label>
-          <label className="block text-sm">
-            <span className="mb-1.5 block font-medium">Jenis bangunan</span>
-            <select className={field} value={jenis} onChange={(e) => setJenis(e.target.value)}>
-              <option value="">Pilih jenis</option>
-              {projectTypes.map((p) => (
-                <option key={p.label}>{p.label}</option>
-              ))}
-            </select>
-          </label>
+          <div className="block text-sm">
+            <span id="jenis-label" className="mb-1.5 block font-medium">
+              Jenis bangunan
+            </span>
+            <Select
+              id="jenis"
+              labelId="jenis-label"
+              value={jenis}
+              onChange={setJenis}
+              options={projectTypes.map((p) => p.label)}
+              placeholder="Pilih jenis"
+            />
+          </div>
         </div>
 
         <fieldset>
@@ -89,26 +118,26 @@ export function ContactWa() {
         <div>
           <span className="mb-1.5 block text-sm font-medium">Lokasi proyek</span>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <input
-              className={field}
-              list="area-bali"
+            <Combobox
               value={area}
-              onChange={(e) => setArea(e.target.value)}
-              placeholder="Pilih atau ketik, mis. Canggu, Badung"
-              maxLength={80}
-              aria-label="Lokasi proyek"
+              onChange={setArea}
+              options={AREAS}
+              placeholder="Pilih area atau ketik, mis. Canggu"
+              label="Lokasi proyek"
             />
-            <datalist id="area-bali">
-              {AREAS.map((a) => (
-                <option key={a} value={a} />
-              ))}
-            </datalist>
             <button
               type="button"
               onClick={lokasiSaya}
-              className="flex shrink-0 items-center justify-center gap-2 rounded-2xl border border-line px-4 py-3 text-sm font-medium hover:border-amber"
+              className="flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-amber px-4 py-3 text-sm font-semibold text-accent-fg hover:opacity-90"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                className="h-4 w-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
                 <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
                 <circle cx="12" cy="9.5" r="2.5" />
               </svg>
@@ -119,13 +148,22 @@ export function ContactWa() {
             {geo === 'ok' && (
               <>
                 Titik lokasi ditambahkan.{' '}
-                <button type="button" className="underline" onClick={() => { setMaps(''); setGeo('idle'); }}>
+                <button
+                  type="button"
+                  className="underline"
+                  onClick={() => {
+                    setMaps('');
+                    setGeo('idle');
+                  }}
+                >
                   Hapus
                 </button>
               </>
             )}
-            {geo === 'error' && 'Lokasi tidak bisa diambil. Izinkan akses lokasi di browser, atau ketik lokasinya.'}
-            {geo === 'idle' && 'Opsional: tambahkan titik lokasi dari perangkat Anda (Google Maps).'}
+            {geo === 'error' &&
+              'Lokasi tidak bisa diambil. Izinkan akses lokasi di browser, atau ketik lokasinya.'}
+            {geo === 'idle' &&
+              'Opsional: tambahkan titik lokasi dari perangkat Anda (Google Maps).'}
           </p>
         </div>
 
@@ -139,25 +177,31 @@ export function ContactWa() {
             maxLength={400}
           />
         </label>
-        <p className="text-xs text-muted">Data tidak disimpan di website. Pesan dikirim dari WhatsApp Anda sendiri.</p>
+        <p className="text-xs text-muted">
+          Data tidak disimpan di website. Pesan dikirim dari WhatsApp Anda sendiri.
+        </p>
       </div>
 
       {/* Pratinjau gaya WhatsApp */}
-      <div className="overflow-hidden rounded-3xl border border-line shadow-lg">
+      <div className="flex flex-col overflow-hidden rounded-3xl border border-line shadow-lg">
         <div className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f3e6c8] text-sm font-bold text-[#3a1c0b]">EC</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f3e6c8] text-sm font-bold text-[#3a1c0b]">
+            EC
+          </span>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{site.name}</p>
             <p className="text-[11px] text-white/75">{site.whatsapp[0].label}</p>
           </div>
         </div>
-        <div className="flex min-h-72 flex-col justify-end bg-[#efeae2] p-4 dark:bg-[#0b141a]">
+        <div className="flex min-h-72 flex-1 flex-col justify-end bg-[#efeae2] p-4 dark:bg-[#0b141a]">
           <p className="mx-auto mb-auto rounded-md bg-white/80 px-2 py-0.5 text-[11px] text-neutral-600 dark:bg-[#182229] dark:text-neutral-300">
             Pratinjau pesan
           </p>
           <div className="ml-auto max-w-[90%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-[13px] leading-relaxed text-neutral-900 shadow-sm dark:bg-[#005c4b] dark:text-white">
             <p className="break-words whitespace-pre-line">{pesan}</p>
-            <p className="mt-1 text-right text-[10px] text-neutral-500 dark:text-white/60">baru saja ✓✓</p>
+            <p className="mt-1 text-right text-[10px] text-neutral-500 dark:text-white/60">
+              baru saja ✓✓
+            </p>
           </div>
         </div>
         <a
