@@ -1,21 +1,12 @@
 import Image from 'next/image';
 import { FeaturedCarousel } from '@/components/FeaturedCarousel';
-import { SocialIcons } from '@/components/icons';
 import { Container, Eyebrow, SectionHeading } from '@/components/ui';
-import { ExternalLink, WhatsAppIcon } from '@/components/WhatsApp';
-import { AutoVideo } from '@/components/AutoVideo';
-import { ArrowRight, ArrowUpRight } from '@/components/icons';
-import {
-  edukasi,
-  faqs,
-  interior,
-  projectTypes,
-  reels,
-  renders,
-  services,
-  steps,
-  videos,
-} from '@/data/content';
+import { WhatsAppIcon } from '@/components/WhatsApp';
+import { ArrowRight, ArrowUpRight, SocialIcons } from '@/components/icons';
+import { ContactWa } from '@/components/ContactWa';
+import { MediaGallery } from '@/components/MediaGallery';
+import { edukasi, faqs, projectTypes, services, steps } from '@/data/content';
+import { interiorItems, videos } from '@/data/media';
 import { site } from '@/data/site';
 import { ui } from '@/i18n/ui';
 import { buildWhatsAppLink } from '@/lib/config';
@@ -309,42 +300,18 @@ export function HomeView() {
         </Container>
       </section>
 
-      {/* Proyek: video lapangan */}
+      {/* Proyek: thumbnail video, klik untuk modal + penjelasan */}
       <section id="proyek" className={section}>
         <Container>
           <SectionHeading eyebrow="Dari Lapangan" title="Proyek yang sedang kami kerjakan" />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {videos.map((v) => (
-              <li key={v.src} className="overflow-hidden rounded-3xl bg-ink text-white" data-reveal-block>
-                <AutoVideo
-                  className="aspect-video w-full object-cover"
-                  src={v.src}
-                  poster={v.poster}
-                  label={v.title}
-                />
-                <div className="p-5">
-                  <h3 className="font-semibold">{v.title}</h3>
-                  <p className="mt-1 text-sm text-white/70">{v.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <ul className="mx-auto mt-5 grid max-w-4xl gap-5 sm:grid-cols-3">
-            {reels.map((v) => (
-              <li key={v.src} className="overflow-hidden rounded-3xl bg-ink text-white" data-reveal-block>
-                <AutoVideo
-                  className="aspect-[9/14] w-full object-cover"
-                  src={v.src}
-                  poster={v.poster}
-                  label={v.title}
-                />
-                <div className="p-5">
-                  <h3 className="font-semibold">{v.title}</h3>
-                  <p className="mt-1 text-sm text-white/70">{v.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            Dokumentasi pekerjaan kami dari pondasi sampai interior. Klik untuk memutar video dan
+            membaca penjelasan tiap tahap.
+          </p>
+          <MediaGallery
+            items={videos}
+            layout="video"
+          />
         </Container>
       </section>
 
@@ -359,23 +326,10 @@ export function HomeView() {
             Kitchen set, wardrobe, backdrop TV, kamar tidur, dan ruang tamu. Kami bantu dari konsep
             desain, pemilihan material panel kayu dan marmer, sampai estimasi biayanya.
           </p>
-          <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4">
-            {[...renders, ...interior].map((img, i) => (
-              <li
-                key={img.src}
-                className={`relative overflow-hidden rounded-md ${i < 3 ? 'col-span-2 aspect-[4/3] md:col-span-2' : i < 5 ? 'col-span-2 aspect-[4/5] md:col-span-3' : 'aspect-[3/4] md:col-span-2'}`}
-                data-reveal-block
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes={i < 5 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 50vw'}
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </li>
-            ))}
-          </ul>
+          <MediaGallery
+            items={interiorItems}
+            layout="interior"
+          />
         </Container>
       </section>
 
@@ -452,46 +406,32 @@ export function HomeView() {
         </Container>
       </section>
 
-      {/* Kontak */}
+      {/* Kontak: penyusun pesan WhatsApp + pratinjau */}
       <section id="kontak" className="scroll-mt-24">
         <Container>
-          <div className="grid gap-10 rounded-md bg-surface p-8 md:grid-cols-2 md:p-14">
-            <div>
-              <Eyebrow>Kontak</Eyebrow>
-              <h2 className="mt-3 font-serif text-4xl leading-[1.1] md:text-5xl">
-                Diskusikan rencana bangunan Anda
-              </h2>
-              <p className="mt-4 leading-relaxed text-muted">
-                Melayani seluruh Bali: {site.serviceArea.slice(0, -1).join(', ')}, dan sekitarnya.
-              </p>
-              <SocialIcons tone="dark" className="mt-6" />
+          <div className="rounded-3xl bg-surface p-5 sm:p-8 md:p-12">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <Eyebrow>Kontak</Eyebrow>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
+                  Diskusikan rencana bangunan Anda
+                </h2>
+                <p className="mt-3 max-w-xl leading-relaxed text-muted">
+                  Isi seperlunya, pilih lokasi, lalu cek pratinjau pesan sebelum dikirim ke WhatsApp
+                  kami di {site.whatsapp[0].label}.
+                </p>
+              </div>
+              <div className="text-sm">
+                <a href={`mailto:${site.email}`} className="block font-semibold break-all hover:text-amber">
+                  {site.email}
+                </a>
+                <p className="mt-1 text-muted">Instagram &amp; Threads @escape_constructi0n</p>
+                <SocialIcons tone="dark" className="mt-3" />
+              </div>
             </div>
-            <dl className="space-y-5 text-sm">
-              <div>
-                <dt className="text-muted">WhatsApp</dt>
-                <dd className="mt-1 text-lg font-semibold">
-                  <ExternalLink lang="id" href={buildWhatsAppLink(t.defaultWa)} className="hover:text-amber">
-                    {site.whatsapp[0].label}
-                  </ExternalLink>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-muted">Email</dt>
-                <dd className="mt-1 text-lg font-semibold break-all">
-                  <a href={`mailto:${site.email}`} className="hover:text-amber">
-                    {site.email}
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-muted">Instagram & Threads</dt>
-                <dd className="mt-1 text-lg font-semibold">@escape_constructi0n</dd>
-              </div>
-              <div>
-                <dt className="text-muted">Area layanan</dt>
-                <dd className="mt-1 text-lg font-semibold">Seluruh Bali</dd>
-              </div>
-            </dl>
+            <div className="mt-10">
+              <ContactWa />
+            </div>
           </div>
         </Container>
       </section>
