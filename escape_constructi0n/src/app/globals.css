@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+/* Varian dark: mengikuti atribut data-theme dari tombol tema */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Palet dari logo Escape Construction: cokelat tua #3a1c0b dan krem #f3e6c8. */
+:root {
+  --bg: #fbf7ef;
+  --surface: #f1e6d0;
+  --fg: #2a1609;
+  --muted: #6b5443; /* kontras ≥ 4.5:1 di atas --bg dan --surface */
+  --line: #e6d8bd;
+  --sage: #5f6f5b;
+  --taupe: #8a6a4e;
+  --amber: #7a3b16; /* aksen cokelat logo Escape Construction */
+  --ink: #3a1c0b; /* kartu gelap & footer: cokelat tua latar logo */
+  --accent-fg: #fbf7ef;
+}
+
+/* Mode gelap: dipilih lewat tombol (data-theme) atau mengikuti sistem bila belum dipilih */
+:root[data-theme='dark'] {
+  --bg: #1c120b;
+  --surface: #2a1b10;
+  --fg: #f3e6c8;
+  --muted: #c8b394;
+  --line: #3d2a1b;
+  --sage: #a3b19d;
+  --taupe: #d2b48c;
+  --amber: #e9c98f; /* krem logo, terbaca di latar gelap */
+  --ink: #2a1709;
+  --accent-fg: #1c120b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1c120b;
+  --surface: #2a1b10;
+  --fg: #f3e6c8;
+  --muted: #c8b394;
+  --line: #3d2a1b;
+  --sage: #a3b19d;
+  --taupe: #d2b48c;
+  --amber: #e9c98f; /* krem logo, terbaca di latar gelap */
+  --ink: #2a1709;
+  --accent-fg: #1c120b;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-sage: var(--sage);
+  --color-taupe: var(--taupe);
+  --color-accent-fg: var(--accent-fg);
+  --color-amber: var(--amber);
+  --color-ink: var(--ink);
+  /* Sesuai template: --font-display 'Times New Roman', Times, serif; --font-body 'Montserrat', sans-serif */
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-sans: var(--font-montserrat), 'Montserrat', sans-serif;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Ketebalan font mengikuti griyanuansa.id: paragraf Montserrat Light (300),
+ * judul section Times New Roman Bold. Di @layer base agar kelas Tailwind
+ * (mis. font-medium, font-light) tetap bisa menimpanya.
+ */
+@layer base {
+  p {
+    font-weight: 300;
+  }
+  h2.font-serif {
+    font-weight: 700;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+}
+
+/* Animasi masuk ringan (CSS murni, tanpa JavaScript) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.9s ease-out both;
+}
+
+/* Animasi berbasis scroll hanya jika browser mendukung */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/*
+ * Muncul saat di-scroll (diatur ScrollReveal.tsx). Kelas rv-ready hanya dipasang bila JavaScript
+ * berjalan dan pengunjung tidak memilih "kurangi animasi", jadi konten tidak pernah tersembunyi permanen.
+ */
+.rv {
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--rv-delay, 0ms);
+}
+.rv-ready .rv:not(.rv-in) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Pita teks berjalan (dimatikan otomatis oleh prefers-reduced-motion di bawah) */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Garis & hover yang mengikuti warna teks (header bisa terang atau gelap) */
+.hairline {
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+.hover-tint:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+/* Ikon tombol tema */
+:root[data-theme='dark'] .ic-moon,
+:root:not([data-theme='dark']) .ic-sun {
+  display: none;
+}
+
+/* Pergantian foto halus (hero & slider kategori) */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+/* Tombol WhatsApp mengambang: berdenyut redup-nyala (mati otomatis bila reduced-motion) */
+@keyframes wa-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+.wa-pulse {
+  animation: wa-pulse 2s ease-in-out infinite;
+}
+.wa-pulse:hover {
+  animation-play-state: paused;
+  opacity: 1;
+}
