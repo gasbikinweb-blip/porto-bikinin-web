@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { LocationField } from './LocationField';
 import { Select } from './Select';
 import { WhatsAppIcon } from './WhatsApp';
 import { projectTypes } from '@/data/content';
@@ -49,16 +50,15 @@ export function HeroBookCard() {
             up
           />
         </div>
-        <label className="block text-xs font-medium">
-          Lokasi
-          <input
-            className={`${field} mt-1.5`}
+        <div className="text-xs font-medium">
+          <span className="mb-1.5 block">Lokasi</span>
+          <LocationField
             value={lokasi}
-            onChange={(e) => setLokasi(e.target.value)}
-            placeholder="mis. Canggu, Badung"
-            maxLength={80}
+            onChange={setLokasi}
+            inputClass={field}
+            placeholder="mis. Canggu, atau tempel link Maps"
           />
-        </label>
+        </div>
       </div>
       <a
         href={buildWhatsAppLink(pesan)}

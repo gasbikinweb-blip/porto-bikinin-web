@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Combobox } from './Combobox';
+import { MapsShortcut } from './LocationField';
 import { Select } from './Select';
 import { WhatsAppIcon } from './WhatsApp';
 import { projectTypes } from '@/data/content';
@@ -163,8 +164,9 @@ export function ContactWa() {
             {geo === 'error' &&
               'Lokasi tidak bisa diambil. Izinkan akses lokasi di browser, atau ketik lokasinya.'}
             {geo === 'idle' &&
-              'Opsional: tambahkan titik lokasi dari perangkat Anda (Google Maps).'}
+              'Opsional: tambahkan titik lokasi dari perangkat Anda, atau cari & salin link dari Google Maps.'}
           </p>
+          <MapsShortcut query={area} className="mt-2" />
         </div>
 
         <label className="block text-sm">

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { MapsShortcut } from './LocationField';
 import { WhatsAppIcon } from './WhatsApp';
 import type { Media } from '@/data/media';
 import { site } from '@/data/site';
@@ -435,6 +436,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
                           ? 'Titik lokasi Anda ditambahkan (Google Maps).'
                           : 'Di Google Maps: tekan lokasi → Bagikan → Salin link, lalu tempel di sini.'}
                     </p>
+                    <MapsShortcut query={loc} className="mt-2" />
                   </div>
                 )}
 
