@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MapsShortcut } from './LocationField';
 import { WhatsAppIcon } from './WhatsApp';
 import type { Media } from '@/data/media';
+import { shareUrl } from '@/data/share';
 import { site } from '@/data/site';
 import { buildWhatsAppLink } from '@/lib/config';
 
@@ -118,7 +119,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
   const go = (dir: number) => open !== null && show((open + dir + items.length) % items.length);
 
   const questions = QUESTIONS[layout];
-  const link = m ? `${site.url}/#${hash(m)}` : '';
+  const link = m ? shareUrl(hash(m)) : '';
   const pesan = m
     ? [
         `Halo ${site.name}, saya tertarik dengan "${m.title}". ${questions[q]![1]}`,

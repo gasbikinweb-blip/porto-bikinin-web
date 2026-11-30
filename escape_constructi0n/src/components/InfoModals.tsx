@@ -4,10 +4,25 @@ import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { WhatsAppIcon } from './WhatsApp';
 import { edukasi, services, steps } from '@/data/content';
+import { keys, shareUrl } from '@/data/share';
 import { site } from '@/data/site';
 import { buildWhatsAppLink } from '@/lib/config';
 
 /* ---------- Bagian bersama ---------- */
+
+/** Buka modal otomatis bila alamat berisi #<key> (dari link WhatsApp /lihat/<key>/) */
+function useOpenFromHash(keysList: string[], open: (i: number) => void) {
+  useEffect(() => {
+    const fromHash = () => {
+      const i = keysList.indexOf(window.location.hash.slice(1));
+      if (i >= 0) open(i);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
 
 /** <dialog> modal: dibuka/ditutup lewat `open`, tutup dengan Esc atau klik latar */
 function Modal({
@@ -96,6 +111,7 @@ function WaAsk({
   thumb,
   cardTitle,
   cardText,
+  link,
 }: {
   questions: readonly (readonly [string, string])[];
   /** Kalimat pembuka pesan, mis. 'Halo ..., saya membaca "X".' */
@@ -103,12 +119,16 @@ function WaAsk({
   thumb?: string;
   cardTitle: string;
   cardText: string;
+  /** Link halaman item (/lihat/...): WhatsApp menampilkannya sebagai kartu bergambar */
+  link: string;
 }) {
   const [q, setQ] = useState(0);
   const [note, setNote] = useState('');
   const pesan = [
     `${intro} ${questions[q]?.[1] ?? ''}`,
     ...(note.trim() ? [`Catatan: ${note.trim()}`] : []),
+    '',
+    link,
   ].join('\n');
   return (
     <>
@@ -248,6 +268,10 @@ const STEP_QUESTIONS = [
 
 export function StepsList() {
   const [open, setOpen] = useState<number | null>(null);
+  useOpenFromHash(
+    steps.map((x) => keys.langkah(x.title)),
+    (i) => setOpen(i),
+  );
   const s = open === null ? null : steps[open];
   const go = (d: number) =>
     setOpen((i) => (i === null ? i : (i + d + steps.length) % steps.length));
@@ -335,6 +359,7 @@ export function StepsList() {
                 intro={`Halo ${site.name}, saya melihat tahap "${s.title}" di website.`}
                 cardTitle={`Langkah ${open + 1}: ${s.title}`}
                 cardText={s.text}
+                link={shareUrl(keys.langkah(s.title))}
               />
             </div>
           </div>
@@ -355,6 +380,13 @@ const EDU_QUESTIONS = [
 export function EduGallery() {
   const [open, setOpen] = useState<number | null>(null);
   const [slide, setSlide] = useState(0);
+  useOpenFromHash(
+    edukasi.map((x) => keys.edukasi(x.title)),
+    (i) => {
+      setOpen(i);
+      setSlide(0);
+    },
+  );
   const strip = useRef<HTMLDivElement>(null);
   const e = open === null ? null : edukasi[open];
   const total = e?.slides.length ?? 0;
@@ -484,6 +516,7 @@ export function EduGallery() {
                 thumb={e.slides[0]}
                 cardTitle={e.title}
                 cardText={e.text}
+                link={shareUrl(keys.edukasi(e.title))}
               />
             </div>
           </div>
@@ -504,6 +537,10 @@ const SERVICE_QUESTIONS = [
 
 export function ServicesList() {
   const [open, setOpen] = useState<number | null>(null);
+  useOpenFromHash(
+    services.map((x) => keys.layanan(x.title)),
+    (i) => setOpen(i),
+  );
   const sv = open === null ? null : services[open];
   const go = (d: number) =>
     setOpen((i) => (i === null ? i : (i + d + services.length) % services.length));
@@ -607,6 +644,7 @@ export function ServicesList() {
                 thumb={sv.img}
                 cardTitle={sv.title}
                 cardText={sv.text}
+                link={shareUrl(keys.layanan(sv.title))}
               />
               <NavButtons go={go} n={open + 1} total={services.length} />
             </div>
