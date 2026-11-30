@@ -205,3 +205,18 @@ details > summary::-webkit-details-marker {
   animation-play-state: paused;
   opacity: 1;
 }
+
+/* Lencana teks melingkar di bagian Tentang */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow {
+    animation: none;
+  }
+}

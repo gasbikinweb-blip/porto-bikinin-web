@@ -2,26 +2,32 @@
 
 export const services = [
   {
+    img: '/images/interior/render-1.webp',
     title: 'Perencanaan & Desain',
     text: 'Konsep bangunan, denah, dan desain yang disesuaikan dengan kebutuhan, lahan, serta anggaran Anda.',
   },
   {
+    img: '/video/lubang-pondasi.webp',
     title: 'RAB & Estimasi Biaya',
     text: 'Rencana Anggaran Biaya yang rinci dan transparan, termasuk perhitungan volume pekerjaan seperti pondasi.',
   },
   {
+    img: '/video/site-inspection.webp',
     title: 'Pengawasan Konstruksi',
     text: 'Inspeksi rutin di lokasi agar pekerjaan sesuai gambar, spesifikasi material, dan jadwal.',
   },
   {
+    img: '/video/dinding-kolom.webp',
     title: 'Pelaksanaan Konstruksi',
     text: 'Bangun rumah, kost, kafe, hingga kantor, dari pondasi, struktur, sampai finishing.',
   },
   {
+    img: '/video/pasang-bata.webp',
     title: 'Renovasi',
     text: 'Perbaikan dan pengembangan bangunan lama, dari renovasi ringan sampai perubahan struktur.',
   },
   {
+    img: '/images/interior/render-2.webp',
     title: 'Desain & Pekerjaan Interior',
     text: 'Kitchen set, wardrobe, backdrop TV, kamar tidur, ruang tamu, lengkap dengan pilihan material.',
   },
@@ -29,28 +35,46 @@ export const services = [
 
 export const serviceNames = services.map((s) => s.title);
 
-export const buildingTypes = ['Rumah Tinggal', 'Kost', 'Kafe', 'Kantor', 'Renovasi', 'Interior'];
+export const projectTypes = [
+  { label: 'Rumah Tinggal', hint: 'Bangun baru' },
+  { label: 'Kost', hint: 'Properti sewa' },
+  { label: 'Kafe', hint: 'Usaha' },
+  { label: 'Kantor', hint: 'Komersial' },
+  { label: 'Renovasi', hint: 'Bangunan lama' },
+  { label: 'Interior', hint: 'Kitchen set & lainnya' },
+];
+
+const v = (name: string, title: string, text: string) => ({
+  src: `/video/${name}.mp4`,
+  poster: `/video/${name}.webp`,
+  title,
+  text,
+});
+
+// Video tegak (Reels) dan video mendatar dari dokumentasi proyek
+export const reels = [
+  v('site-inspection', 'Site Inspection', 'Inspeksi proyek pembangunan rumah di Nusa Dua, Bali.'),
+  v('pengecoran-sloof', 'Pengecoran Sloof', 'Penyiraman beton sloof untuk proyek yang sedang berjalan.'),
+  v('pembesian', 'Pembesian Dak', 'Pemasangan tulangan besi sebelum pengecoran pelat lantai.'),
+];
 
 export const videos = [
-  {
-    src: '/video/site-inspection.mp4',
-    poster: '/video/site-inspection.webp',
-    title: 'Site Inspection',
-    text: 'Inspeksi proyek pembangunan rumah di Nusa Dua, Bali.',
-  },
-  {
-    src: '/video/pengecoran-sloof.mp4',
-    poster: '/video/pengecoran-sloof.webp',
-    title: 'Pengecoran Sloof',
-    text: 'Penyiraman beton sloof untuk proyek yang sedang berjalan.',
-  },
-  {
-    src: '/video/pembesian.mp4',
-    poster: '/video/pembesian.webp',
-    title: 'Pembesian Dak',
-    text: 'Pemasangan tulangan besi sebelum pengecoran pelat lantai.',
-  },
-] as const;
+  v('galian-pondasi', 'Galian Pondasi', 'Penggalian tanah untuk pondasi bangunan.'),
+  v('lubang-pondasi', 'Lubang Pondasi', 'Galian pondasi siap untuk tahap berikutnya.'),
+  v('tulangan', 'Perakitan Tulangan', 'Tim merakit besi tulangan di lokasi proyek.'),
+  v('sloof', 'Pekerjaan Sloof', 'Pekerjaan sloof di sepanjang dinding batas.'),
+  v('dinding-kolom', 'Dinding & Kolom', 'Pemasangan dinding bata di antara kolom beton.'),
+  v('ring-balok', 'Ring Balok', 'Pekerjaan ring balok di atas pasangan dinding.'),
+  v('pasang-bata', 'Pasang Bata Lantai Atas', 'Pemasangan bata untuk dinding lantai dua.'),
+  v('panel-interior', 'Panel Dinding Interior', 'Pemasangan panel dinding pada ruang interior.'),
+  v('panel-interior-2', 'Finishing Interior', 'Hasil pemasangan panel dinding dan plafon.'),
+];
+
+export const renders = [
+  { src: '/images/interior/render-1.webp', alt: 'Render desain kitchen dan pantry' },
+  { src: '/images/interior/render-2.webp', alt: 'Render desain master bedroom dengan TV cabinet' },
+  { src: '/images/interior/render-3.webp', alt: 'Render desain master bedroom, sudut lain' },
+];
 
 const interiorAlt = [
   'Desain dapur dengan kitchen set kayu dan kabinet atas',

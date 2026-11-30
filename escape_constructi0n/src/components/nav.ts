@@ -1,7 +1,7 @@
 // Website satu halaman: menu berupa tautan ke bagian (anchor) di beranda
 const items = [
-  { href: '/#tentang', label: 'Tentang' },
   { href: '/#layanan', label: 'Layanan' },
+  { href: '/#tentang', label: 'Tentang' },
   { href: '/#proyek', label: 'Proyek' },
   { href: '/#interior', label: 'Interior' },
   { href: '/#edukasi', label: 'Edukasi' },
