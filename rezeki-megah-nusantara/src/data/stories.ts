@@ -1,0 +1,208 @@
+// Video dari Instagram @rmenconstruction, dipotong maks. 23 detik (ffmpeg) ke public/stories/.
+// Hanya video tanpa wajah orang (lihat scripts/rmen-assets/build.py).
+
+export type StoryTag = 'Rumah' | 'Interior' | 'Komersial' | 'Proses';
+
+export type Story = {
+  slug: string;
+  tag: StoryTag;
+  title: string;
+  place?: string;
+  /** true = ada /stories/[slug].mp4, poster di /stories/[slug].webp */
+  video: boolean;
+  /** true = video punya suara */
+  sound: boolean;
+  alt: string;
+};
+
+export const stories: readonly Story[] = [
+  {
+    slug: 'desain-jadi-nyata',
+    tag: 'Proses',
+    title: 'Dari Desain 3D Jadi Nyata',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video perbandingan desain 3D dengan hasil ruangan yang sudah jadi',
+  },
+  {
+    slug: 'atariki-japan-bireuen',
+    tag: 'Komersial',
+    title: 'Atariki Japan',
+    place: 'Bireuen',
+    video: true,
+    sound: true,
+    alt: 'Video restoran Atariki Japan bernuansa merah dan kayu',
+  },
+  {
+    slug: 'coffee-shop-progres',
+    tag: 'Proses',
+    title: 'Progres Coffee Shop',
+    place: 'Bireuen',
+    video: true,
+    sound: true,
+    alt: 'Video progres pembangunan coffee shop',
+  },
+  {
+    slug: 'bs-house-progres',
+    tag: 'Rumah',
+    title: 'BS House',
+    place: 'Banda Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video rumah BS House dengan fasad kayu dan lampu dinding',
+  },
+  {
+    slug: 'ruang-kerja-hitam',
+    tag: 'Interior',
+    title: 'Ruang Kerja Hitam & Kayu',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video ruang kerja bernuansa hitam dengan aksen kayu',
+  },
+  {
+    slug: 'working-room',
+    tag: 'Interior',
+    title: 'Working Room',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video desain ruang kerja yang tenang dan rapi',
+  },
+  {
+    slug: 'kos-restu-progres',
+    tag: 'Proses',
+    title: 'Progres Kos Restu',
+    place: 'Banda Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video progres pembangunan Kos Restu',
+  },
+  {
+    slug: 'dream-kitchen',
+    tag: 'Interior',
+    title: 'Dream Kitchen',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video desain dapur putih modern',
+  },
+  {
+    slug: 'x-house',
+    tag: 'Rumah',
+    title: 'X House',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video rumah dua lantai X House',
+  },
+  {
+    slug: 'tm-japandi-house',
+    tag: 'Rumah',
+    title: 'TM Japandi House',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video rumah bergaya Japandi',
+  },
+  {
+    slug: 'atariki-japan-mika',
+    tag: 'Komersial',
+    title: 'Atariki Japan Mika',
+    place: 'Langsa',
+    video: true,
+    sound: true,
+    alt: 'Video fasad restoran Atariki Japan Mika',
+  },
+  {
+    slug: 'atariki-progres-langsa',
+    tag: 'Proses',
+    title: 'Progres Atariki Langsa',
+    place: 'Langsa',
+    video: true,
+    sound: false,
+    alt: 'Video progres interior restoran Atariki di Langsa',
+  },
+  {
+    slug: 'k-house-master-bedroom',
+    tag: 'Interior',
+    title: 'K - Master Bedroom',
+    place: 'Nagan Raya',
+    video: true,
+    sound: true,
+    alt: 'Video desain master bedroom K - House',
+  },
+  {
+    slug: 'bio-care-desain',
+    tag: 'Komersial',
+    title: 'Bio-Care Laboratorium',
+    place: 'Langsa',
+    video: true,
+    sound: true,
+    alt: 'Video desain laboratorium klinik Bio-Care',
+  },
+  {
+    slug: 'biolab-progres',
+    tag: 'Proses',
+    title: 'Progres Bio-Lab',
+    place: 'Banda Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video progres renovasi Bio-Lab',
+  },
+  {
+    slug: 'ak-house',
+    tag: 'Rumah',
+    title: 'A & K House',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video interior A & K House',
+  },
+  {
+    slug: 'a-house',
+    tag: 'Proses',
+    title: 'Progres A House',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video progres pembangunan A House',
+  },
+  {
+    slug: 'msa-house',
+    tag: 'Proses',
+    title: 'Progres MSA House',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video progres renovasi MSA House',
+  },
+  {
+    slug: 'soba',
+    tag: 'Proses',
+    title: 'Progres SOBA',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video progres pembangunan proyek SOBA',
+  },
+  {
+    slug: 'pegadaian',
+    tag: 'Komersial',
+    title: 'Pegadaian',
+    place: 'Aceh',
+    video: true,
+    sound: true,
+    alt: 'Video fasad gedung Pegadaian',
+  },
+  {
+    slug: 'atariki-bireuen-progres',
+    tag: 'Proses',
+    title: 'Progres Atariki Bireuen',
+    place: 'Bireuen',
+    video: true,
+    sound: true,
+    alt: 'Video progres pembangunan Atariki Bireuen',
+  },
+];
