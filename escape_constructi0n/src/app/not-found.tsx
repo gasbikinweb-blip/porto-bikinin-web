@@ -21,7 +21,7 @@ export default function NotFound() {
       />
       <Container className="flex flex-wrap gap-3 py-12">
         <ButtonLink href={lp(lang, '/')}>{n.home}</ButtonLink>
-        <ButtonLink href="/#proyek">{n.projects}</ButtonLink>
+        <ButtonLink href="/proyek/">{n.projects}</ButtonLink>
       </Container>
     </>
   );

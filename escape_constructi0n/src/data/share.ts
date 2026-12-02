@@ -64,3 +64,24 @@ export const shareItems: ShareItem[] = [
     image: ogImage('/video/hero.webp'),
   })),
 ];
+
+// Postingan Instagram asal tiap aset (kode diambil dari nama folder di assets_baru/)
+const IG_POSTS: [match: string, code: string][] = [
+  ['/video/site-inspection', 'DfO5CoGRCwk'],
+  ['/video/pengecoran-sloof', 'Dfhc6QjRDRw'],
+  ['/video/pembesian', 'Df4anJpxge2'],
+  ['/images/interior/0', 'Df1P9pBIJJg'],
+  ['/images/edukasi/teknik-sipil/', 'DXyBe1MGdzt'],
+  ['/images/edukasi/pondasi-batu-kali/', 'DXyzxHLGfoD'],
+  ['/images/edukasi/pondasi-volume/', 'DXy0MKymR43'],
+  ['/images/edukasi/kerusakan-gempa/', 'Dckju_mIFx1'],
+  ['/images/edukasi/komponen-tangga/', 'Dcz4j0_IORJ'],
+];
+
+/** Link Instagram: ke postingan asal bila diketahui, selain itu ke profil */
+export function igLink(src: string): { href: string; post: boolean } {
+  const hit = IG_POSTS.find(([m]) => src.startsWith(m));
+  return hit
+    ? { href: `https://www.instagram.com/p/${hit[1]}/`, post: true }
+    : { href: site.social.instagram, post: false };
+}

@@ -47,5 +47,10 @@ export default async function LihatPage({ params }: { params: Promise<{ key: str
   const { key } = await params;
   const it = shareItems.find((s) => s.key === key);
   if (!it) notFound();
-  return <Redirect to={`/#${key}`} title={it.title} />;
+  const page = key.startsWith('layanan-')
+    ? '/layanan/'
+    : key.startsWith('langkah-')
+      ? '/tentang/'
+      : '/proyek/';
+  return <Redirect to={`${page}#${key}`} title={it.title} />;
 }

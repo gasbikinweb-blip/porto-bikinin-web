@@ -42,8 +42,8 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={active === item.href.slice(2) ? 'location' : undefined}
-                    className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-fg after:transition-transform ${active === item.href.slice(2) ? 'text-fg after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-fg hover:after:scale-x-100'}`}
+                    aria-current={active === item.href ? 'page' : undefined}
+                    className={`relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-fg after:transition-transform ${active === item.href ? 'text-fg after:scale-x-100' : 'text-muted after:scale-x-0 hover:text-fg hover:after:scale-x-100'}`}
                   >
                     {item.label}
                   </Link>

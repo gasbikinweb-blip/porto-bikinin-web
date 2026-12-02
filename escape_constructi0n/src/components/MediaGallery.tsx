@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { InstagramLink } from './InstagramLink';
 import { MapsShortcut } from './LocationField';
 import { WhatsAppIcon } from './WhatsApp';
 import type { Media } from '@/data/media';
@@ -506,6 +507,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
                   {copied ? 'Link tersalin ✓' : 'Salin Link'}
                 </button>
               </div>
+              <InstagramLink src={m.thumb} className="mt-2" />
               <p className="mt-3 text-[11px] leading-relaxed text-muted">
                 Pesan dikirim dari WhatsApp Anda sendiri. Survei, desain, dan RAB dibicarakan
                 setelah konsultasi.

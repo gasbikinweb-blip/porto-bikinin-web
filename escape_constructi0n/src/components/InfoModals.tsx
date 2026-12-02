@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { InstagramLink } from './InstagramLink';
 import { WhatsAppIcon } from './WhatsApp';
 import { edukasi, services, steps } from '@/data/content';
 import { keys, shareUrl } from '@/data/share';
@@ -509,6 +510,7 @@ export function EduGallery() {
                 Geser dengan panah atau tombol ← → di keyboard. Materi dari akun edukasi kami
                 @escape_civil.
               </p>
+              <InstagramLink src={e.slides[0]!} className="mt-4" />
               <WaAsk
                 key={e.title}
                 questions={EDU_QUESTIONS}

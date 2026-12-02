@@ -1,3 +1,4 @@
+// Bagian-bagian halaman (dipakai bersama oleh Beranda, Tentang, Layanan, Proyek, Kontak)
 import Image from 'next/image';
 import { HeroBookCard } from '@/components/HeroBookCard';
 import { HeroRotator } from '@/components/HeroRotator';
@@ -17,7 +18,7 @@ import { buildWhatsAppLink } from '@/lib/config';
 const t = ui.id;
 const section = 'scroll-mt-24 py-20 md:py-28';
 
-export function HomeView() {
+export function HeroSection() {
   return (
     <>
       {/* Hero: latar video, teks + tombol di kiri, kartu konsultasi di kanan, 4 keunggulan di bawah */}
@@ -135,7 +136,13 @@ export function HomeView() {
           ))}
         </ul>
       </Container>
+    </>
+  );
+}
 
+export function LayananSection() {
+  return (
+    <>
       {/* Layanan: kartu bergambar dengan tombol kontak */}
       <section id="layanan" className={section}>
         <Container>
@@ -182,7 +189,7 @@ export function HomeView() {
                 </div>
               </dl>
               <a
-                href="#proyek"
+                href="/proyek/"
                 className="mt-6 inline-flex rounded-full bg-amber px-6 py-2.5 text-sm font-semibold text-accent-fg hover:opacity-90"
               >
                 Lihat Proyek
@@ -191,7 +198,13 @@ export function HomeView() {
           </div>
         </Container>
       </section>
+    </>
+  );
+}
 
+export function TentangSection() {
+  return (
+    <>
       {/* Tentang: judul besar + lencana berputar, foto membulat + teks + tombol, angka, misi */}
       <section id="tentang" className={`${section} bg-surface/60`}>
         <Container>
@@ -200,7 +213,7 @@ export function HomeView() {
               Plan Right, Build with Confidence.
             </h2>
             <a
-              href="#kontak"
+              href="/kontak/"
               className="relative hidden h-36 w-36 shrink-0 md:block"
               aria-label="Ke bagian kontak"
             >
@@ -337,7 +350,13 @@ export function HomeView() {
           </div>
         </Container>
       </section>
+    </>
+  );
+}
 
+export function FilosofiSection() {
+  return (
+    <>
       {/* Filosofi branding: section kutipan */}
       <section className="relative isolate overflow-hidden bg-ink py-24 text-white md:py-32">
         <Image
@@ -356,7 +375,13 @@ export function HomeView() {
           </div>
         </Container>
       </section>
+    </>
+  );
+}
 
+export function ProyekSection() {
+  return (
+    <>
       {/* Proyek: thumbnail video, klik untuk modal + penjelasan */}
       <section id="proyek" className={section}>
         <Container>
@@ -368,7 +393,13 @@ export function HomeView() {
           <MediaGallery items={videos} layout="video" />
         </Container>
       </section>
+    </>
+  );
+}
 
+export function InteriorSection() {
+  return (
+    <>
       {/* Interior & material */}
       <section id="interior" className={`${section} bg-surface`}>
         <Container>
@@ -383,7 +414,13 @@ export function HomeView() {
           <MediaGallery items={interiorItems} layout="interior" />
         </Container>
       </section>
+    </>
+  );
+}
 
+export function EdukasiSection() {
+  return (
+    <>
       {/* Edukasi konstruksi */}
       <section id="edukasi" className={section}>
         <Container>
@@ -394,7 +431,13 @@ export function HomeView() {
           <EduGallery />
         </Container>
       </section>
+    </>
+  );
+}
 
+export function CaraKerjaSection() {
+  return (
+    <>
       {/* Cara kerja */}
       <section id="cara-kerja" className={`${section} bg-ink text-white`}>
         <Container>
@@ -407,7 +450,13 @@ export function HomeView() {
           <StepsList />
         </Container>
       </section>
+    </>
+  );
+}
 
+export function FaqSection() {
+  return (
+    <>
       {/* FAQ */}
       <section id="faq" className={section}>
         <Container className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:items-center">
@@ -435,7 +484,13 @@ export function HomeView() {
           </div>
         </Container>
       </section>
+    </>
+  );
+}
 
+export function KontakSection() {
+  return (
+    <>
       {/* Kontak: penyusun pesan WhatsApp + pratinjau */}
       <section id="kontak" className="scroll-mt-24">
         <Container>

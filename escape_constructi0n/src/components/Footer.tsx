@@ -19,6 +19,7 @@ export const socialLinks = [
 
 // Ikon garis sederhana (stroke) untuk daftar di footer
 const ICON: Record<string, string> = {
+  Beranda: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
   Layanan: 'M4 7h16M4 12h16M4 17h10',
   Tentang: 'M12 11v6M12 7.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
   Proyek: 'M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6',
@@ -145,7 +146,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {serviceNames.map((s) => (
                 <li key={s}>
-                  <Link href="/#layanan" className={colLink}>
+                  <Link href="/layanan/" className={colLink}>
                     <Ic name={s} />
                     {s}
                   </Link>
