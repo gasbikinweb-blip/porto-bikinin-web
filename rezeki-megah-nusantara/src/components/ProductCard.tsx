@@ -39,7 +39,9 @@ export function ProductCard({
             {product.name}
           </a>
         </h3>
-        <p className="mt-1 text-sm text-accent">{formatPrice(product.price)}</p>
+        {!['insight', 'kegiatan'].includes(product.category) && (
+          <p className="mt-1 text-sm text-accent">{formatPrice(product.price)}</p>
+        )}
       </div>
     </article>
   );

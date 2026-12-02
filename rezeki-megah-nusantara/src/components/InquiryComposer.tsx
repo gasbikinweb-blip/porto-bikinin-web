@@ -9,9 +9,22 @@ import { buildWhatsAppLink, productUrl } from '@/lib/whatsapp';
 import { WhatsAppIcon } from './icons';
 
 const topics = [
-  { id: 'harga', label: 'Tanya biaya', text: (n: string) => `saya tertarik dengan proyek seperti ${n}. Boleh info estimasi biayanya?` },
-  { id: 'custom', label: 'Desain serupa', text: (n: string) => `saya ingin desain seperti ${n}, disesuaikan dengan lahan & kebutuhan saya. Bisa dibantu?` },
-  { id: 'survei', label: 'Jadwal survei', text: (n: string) => `saya ingin jadwalkan survei gratis untuk dibuatkan ${n}.` },
+  {
+    id: 'harga',
+    label: 'Tanya biaya',
+    text: (n: string) => `saya tertarik dengan proyek seperti ${n}. Boleh info estimasi biayanya?`,
+  },
+  {
+    id: 'custom',
+    label: 'Desain serupa',
+    text: (n: string) =>
+      `saya ingin desain seperti ${n}, disesuaikan dengan lahan & kebutuhan saya. Bisa dibantu?`,
+  },
+  {
+    id: 'survei',
+    label: 'Jadwal survei',
+    text: (n: string) => `saya ingin jadwalkan survei gratis untuk dibuatkan ${n}.`,
+  },
 ] as const;
 
 const field =
@@ -35,7 +48,9 @@ export function InquiryComposer({ product }: { product: Product }) {
 
   return (
     <div className="mt-8">
-      <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">Mau tanya apa?</p>
+      <p className="text-[11px] font-semibold tracking-[0.14em] text-muted uppercase">
+        Mau tanya apa?
+      </p>
       <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Topik pertanyaan">
         {topics.map((x) => (
           <button
@@ -56,13 +71,27 @@ export function InquiryComposer({ product }: { product: Product }) {
       </div>
 
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <input className={field} value={size} onChange={(e) => setSize(e.target.value)} placeholder="Perkiraan ukuran (opsional)" aria-label="Perkiraan ukuran" />
-        <input className={field} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Catatan, mis. warna putih (opsional)" aria-label="Catatan" />
+        <input
+          className={field}
+          value={size}
+          onChange={(e) => setSize(e.target.value)}
+          placeholder="Perkiraan ukuran (opsional)"
+          aria-label="Perkiraan ukuran"
+        />
+        <input
+          className={field}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="Catatan, mis. warna putih (opsional)"
+          aria-label="Catatan"
+        />
       </div>
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line">
         <div className="flex items-center gap-2 bg-[#075e54] px-4 py-2 text-white">
-          <span className="grid size-7 place-items-center rounded-full bg-white/15 font-serif text-sm">N</span>
+          <span className="grid size-7 place-items-center rounded-full bg-white/15 font-serif text-sm">
+            N
+          </span>
           <p className="text-xs font-semibold">
             {siteConfig.name} <span className="font-normal text-white/70">· pratinjau pesan</span>
           </p>

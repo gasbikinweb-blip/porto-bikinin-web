@@ -19,17 +19,19 @@ export function Footer() {
         <div>
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="block h-8 w-6 shrink-0 bg-[url(/brand/logo-mark.png)] bg-contain bg-center bg-no-repeat sm:h-10 sm:w-7"
-            />
-            <span className="leading-none">
-              <span className="block font-serif text-base tracking-wide sm:text-lg">Rezeki Megah</span>
-              <span className="mt-0.5 block text-[9px] tracking-[0.35em] text-muted uppercase sm:text-[10px]">
-                Nusantara
+              <span
+                aria-hidden="true"
+                className="block h-8 w-6 shrink-0 bg-[url(/brand/logo-mark.png)] bg-contain bg-center bg-no-repeat sm:h-10 sm:w-7"
+              />
+              <span className="leading-none">
+                <span className="block font-serif text-base tracking-wide sm:text-lg">
+                  Rezeki Megah
+                </span>
+                <span className="mt-0.5 block text-[9px] tracking-[0.35em] text-muted uppercase sm:text-[10px]">
+                  Nusantara
+                </span>
               </span>
             </span>
-          </span>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted">{siteConfig.description}</p>
           <ul className="mt-6 flex gap-3">
@@ -81,20 +83,39 @@ export function Footer() {
           <h2 className="font-serif text-xl">Hubungi Kami</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             <li>
-              <a href={buildWhatsAppLink(generalMessage)} {...external} className="inline-flex items-center gap-2.5 hover:text-accent-strong">
+              <a
+                href={buildWhatsAppLink(generalMessage)}
+                {...external}
+                className="inline-flex items-center gap-2.5 hover:text-accent-strong"
+              >
                 <WhatsAppIcon className="size-4 text-accent" />
                 {siteConfig.waDisplay}
               </a>
             </li>
             <li>
-              <a href={siteConfig.instagram} {...external} className="inline-flex items-center gap-2.5 hover:text-accent-strong">
+              <a
+                href={siteConfig.instagram}
+                {...external}
+                className="inline-flex items-center gap-2.5 hover:text-accent-strong"
+              >
                 <InstagramIcon className="size-4 text-accent" />
                 {siteConfig.instagramHandle}
               </a>
             </li>
             <li>
-              <a href={siteConfig.mapsUrl} {...external} className="inline-flex items-center gap-2.5 hover:text-accent-strong">
-                <svg viewBox="0 0 24 24" className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <a
+                href={siteConfig.mapsUrl}
+                {...external}
+                className="inline-flex items-center gap-2.5 hover:text-accent-strong"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
                   <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
                   <circle cx="12" cy="9.5" r="2.5" />
                 </svg>
@@ -102,7 +123,14 @@ export function Footer() {
               </a>
             </li>
             <li className="inline-flex items-center gap-2.5">
-              <svg viewBox="0 0 24 24" className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                className="size-4 text-accent"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
                 <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
                 <circle cx="12" cy="9.5" r="2.5" />
               </svg>

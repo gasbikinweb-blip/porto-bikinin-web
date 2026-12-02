@@ -17,7 +17,9 @@ export function Header() {
               className="block h-8 w-6 shrink-0 bg-[url(/brand/logo-mark.png)] bg-contain bg-center bg-no-repeat sm:h-10 sm:w-7"
             />
             <span className="leading-none">
-              <span className="block font-serif text-base tracking-wide sm:text-lg">Rezeki Megah</span>
+              <span className="block font-serif text-base tracking-wide sm:text-lg">
+                Rezeki Megah
+              </span>
               <span className="mt-0.5 block text-[9px] tracking-[0.35em] text-muted uppercase sm:text-[10px]">
                 Nusantara
               </span>

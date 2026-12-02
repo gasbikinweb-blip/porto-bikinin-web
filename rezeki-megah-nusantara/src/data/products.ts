@@ -4,7 +4,14 @@
 // specs.dimensions = Lokasi, specs.colors = Lingkup pekerjaan.
 
 export type CategorySlug =
-  'rumah' | 'komersial' | 'kafe-resto' | 'kos-guesthouse' | 'interior-kamar' | 'dapur-ruang';
+  | 'rumah'
+  | 'komersial'
+  | 'kafe-resto'
+  | 'kos-guesthouse'
+  | 'interior-kamar'
+  | 'dapur-ruang'
+  | 'insight'
+  | 'kegiatan';
 
 export interface Category {
   slug: CategorySlug;
@@ -50,7 +57,11 @@ export const categories: readonly Category[] = [
     name: 'Klinik & Komersial',
     description: 'Laboratorium klinik, optik, dan ruang usaha.',
   },
-  { slug: 'kafe-resto', name: 'Kafe & Restoran', description: 'Coffee shop, warkop, dan restoran.' },
+  {
+    slug: 'kafe-resto',
+    name: 'Kafe & Restoran',
+    description: 'Coffee shop, warkop, dan restoran.',
+  },
   {
     slug: 'kos-guesthouse',
     name: 'Kos & Guesthouse',
@@ -61,7 +72,21 @@ export const categories: readonly Category[] = [
     name: 'Interior Kamar',
     description: 'Kamar tidur, master bedroom, dan walk-in closet.',
   },
-  { slug: 'dapur-ruang', name: 'Dapur & Ruang', description: 'Dapur, area wudhu, dan ruang lainnya.' },
+  {
+    slug: 'dapur-ruang',
+    name: 'Dapur & Ruang',
+    description: 'Dapur, area wudhu, dan ruang lainnya.',
+  },
+  {
+    slug: 'insight',
+    name: 'Insight & Proses',
+    description: 'Catatan proses kerja dan edukasi seputar renovasi & konstruksi.',
+  },
+  {
+    slug: 'kegiatan',
+    name: 'Tim & Kegiatan',
+    description: 'Kegiatan tim, komunitas arsitek, dan studi arsitektur.',
+  },
 ];
 
 const DB = 'Design & Build';
@@ -102,7 +127,7 @@ const raw: readonly P[] = [
     name: 'Optik Rey',
     category: 'komersial',
     year: 2026,
-    n: 4,
+    n: 5,
     status: DB,
     location: 'Banda Aceh',
     scope: ['Interior'],
@@ -158,7 +183,8 @@ const raw: readonly P[] = [
     status: DS,
     location: 'Bireuen',
     scope: ['Interior'],
-    description: 'Desain kamar tidur EH House dengan tempat tidur, lemari, dan lampu tidur yang hangat.',
+    description:
+      'Desain kamar tidur EH House dengan tempat tidur, lemari, dan lampu tidur yang hangat.',
     featured: false,
   },
   {
@@ -166,7 +192,7 @@ const raw: readonly P[] = [
     name: 'Kos Restu',
     category: 'kos-guesthouse',
     year: 2026,
-    n: 9,
+    n: 10,
     status: DB,
     location: 'Banda Aceh',
     scope: ['Interior kamar'],
@@ -244,7 +270,7 @@ const raw: readonly P[] = [
     name: 'Coffee Shop Bireuen',
     category: 'kafe-resto',
     year: 2025,
-    n: 5,
+    n: 6,
     status: DB,
     location: 'Bireuen',
     scope: ['Eksterior', 'Interior'],
@@ -340,6 +366,110 @@ const raw: readonly P[] = [
     scope: ['Eksterior', 'Interior'],
     description:
       'Renovasi eksterior dan interior rumah tinggal dengan dapur modern, ruang keluarga, dan detail panel yang rapi.',
+    featured: false,
+  },
+  {
+    slug: 'soba',
+    name: 'SOBA',
+    category: 'komersial',
+    year: 2026,
+    n: 2,
+    status: DB,
+    location: 'Aceh',
+    scope: ['Eksterior', 'Struktur'],
+    description:
+      'Proyek pembangunan dengan dinding beton ekspos dan kanopi rangka baja yang ringan dan modern. Foto diambil saat progres di lapangan.',
+    featured: false,
+  },
+  {
+    slug: 'insight-checklist-eksekusi',
+    name: 'Checklist Eksekusi Proyek',
+    category: 'insight',
+    year: 2026,
+    n: 6,
+    status: 'Insight',
+    location: 'Aceh',
+    scope: ['Pengukuran ulang', 'Koordinasi tim', 'Kontrol kualitas'],
+    description:
+      'Proyek yang berhasil dibangun dari ketelitian, koordinasi, dan konsistensi: cek ulang ukuran di lapangan, menyamakan semua tim, menyesuaikan kondisi lokasi, dan dokumentasi yang rapi.',
+    featured: false,
+  },
+  {
+    slug: 'insight-rumah-baru-bocor',
+    name: 'Rumah Baru, Kok Bocor?',
+    category: 'insight',
+    year: 2026,
+    n: 5,
+    status: 'Insight',
+    location: 'Aceh',
+    scope: ['Detail atap', 'Aliran air', 'Waterproofing'],
+    description:
+      'Bocor di rumah baru bukan karena hujan terlalu deras, tapi detail yang terlewat: detail atap, aliran air, dan waterproofing. Desain yang baik membuat rumah indah, detail yang baik membuatnya awet.',
+    featured: false,
+  },
+  {
+    slug: 'insight-kualitas-tidak-terburu',
+    name: 'Kualitas Tidak Pernah Terburu-buru',
+    category: 'insight',
+    year: 2026,
+    n: 6,
+    status: 'Insight',
+    location: 'Aceh',
+    scope: ['Pengalaman', 'Pengambilan keputusan'],
+    description:
+      'Dalam konstruksi, cara pandang berkembang dengan pengalaman. Kualitas yang bertahan lama tidak pernah dikerjakan terburu-buru, tetapi dipertimbangkan dengan matang.',
+    featured: false,
+  },
+  {
+    slug: 'insight-proses-yang-jelas',
+    name: 'Setiap Ruang Dimulai dari Proses',
+    category: 'insight',
+    year: 2025,
+    n: 8,
+    status: 'Insight',
+    location: 'Aceh',
+    scope: ['Memahami kebutuhan', 'Perencanaan', 'Eksekusi terkontrol'],
+    description:
+      'Setiap ruang tidak langsung sempurna: dimulai dari debu, keputusan, dan proses yang jelas. Memahami kebutuhan, merencanakan dengan teliti, lalu mengeksekusi dengan terkontrol.',
+    featured: false,
+  },
+  {
+    slug: 'insight-di-balik-renovasi',
+    name: 'Di Balik Setiap Renovasi',
+    category: 'insight',
+    year: 2025,
+    n: 6,
+    status: 'Insight',
+    location: 'Aceh',
+    scope: ['Struktur', 'Alur ruang', 'Kenyamanan', 'Detail'],
+    description:
+      'Renovasi lebih dari yang terlihat: struktur, alur ruang, kenyamanan, dan detail dipikirkan jauh sebelum tampilan akhir muncul.',
+    featured: false,
+  },
+  {
+    slug: 'btjarch-coffee-talk',
+    name: 'BTJARCH Coffee & Talk',
+    category: 'kegiatan',
+    year: 2026,
+    n: 2,
+    status: 'Kegiatan',
+    location: 'Banda Aceh',
+    scope: ['Komunitas arsitek', 'Diskusi'],
+    description:
+      'Perayaan 5 tahun BTJARCH Community: wadah para arsitek untuk saling terhubung, bertukar wawasan, dan membahas masa depan arsitektur yang lebih adaptif dan berkelanjutan.',
+    featured: false,
+  },
+  {
+    slug: 'rmen-trip',
+    name: 'RMEN Trip: Studi Arsitektur',
+    category: 'kegiatan',
+    year: 2026,
+    n: 11,
+    status: 'Kegiatan',
+    location: 'Indonesia',
+    scope: ['Studi arsitektur', 'Inspirasi desain'],
+    description:
+      'Perjalanan tim mengamati karya arsitektur: tangga spiral, fasad bertekstur, dan struktur gedung modern sebagai inspirasi untuk proyek-proyek berikutnya.',
     featured: false,
   },
   {

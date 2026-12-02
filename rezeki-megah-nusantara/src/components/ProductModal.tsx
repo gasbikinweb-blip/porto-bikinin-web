@@ -85,7 +85,9 @@ export function ProductModal() {
               <h2 id="judul-produk" className="mt-2 font-serif text-3xl font-medium sm:text-4xl">
                 {product.name}
               </h2>
-              <p className="mt-3 text-lg text-accent-strong">{formatPrice(product.price)}</p>
+              {!['insight', 'kegiatan'].includes(product.category) && (
+                <p className="mt-3 text-lg text-accent-strong">{formatPrice(product.price)}</p>
+              )}
               <p className="mt-5 leading-relaxed text-foreground/85">{product.description}</p>
 
               <dl className="mt-6 divide-y divide-line border-y border-line">
@@ -99,8 +101,8 @@ export function ProductModal() {
 
               <InquiryComposer key={product.slug} product={product} />
               <p className="mt-4 text-xs text-muted">
-                Desain disesuaikan dengan lahan, kebutuhan, dan anggaran Anda. Biaya final mengikuti survei
-                & RAB.
+                Desain disesuaikan dengan lahan, kebutuhan, dan anggaran Anda. Biaya final mengikuti
+                survei & RAB.
               </p>
             </div>
           </div>

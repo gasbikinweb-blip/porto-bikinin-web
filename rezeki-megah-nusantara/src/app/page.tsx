@@ -308,7 +308,11 @@ export default function HomePage() {
       </section>
 
       {/* ---------- Kontak ---------- */}
-      <section id="kontak" aria-labelledby="judul-kontak" className="scroll-mt-20 border-t border-line bg-surface/40 py-24">
+      <section
+        id="kontak"
+        aria-labelledby="judul-kontak"
+        className="scroll-mt-20 border-t border-line bg-surface/40 py-24"
+      >
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <SectionHeading
             id="judul-kontak"

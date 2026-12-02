@@ -11,7 +11,9 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { WhatsAppIcon } from './icons';
 import { VideoLightbox } from './VideoLightbox';
 
-const filters = ['Semua', 'Rumah', 'Interior', 'Komersial', 'Proses'] as const;
+const filters = ['Semua', 'Rumah', 'Interior', 'Komersial', 'Proses', 'Tim & Kegiatan'] as const;
+// Jumlah kartu yang dirender pertama kali; sisanya lewat tombol "Tampilkan lebih banyak"
+const STEP = 12;
 
 function StoryCard({ s, onOpen }: { s: Story; onOpen?: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -53,7 +55,7 @@ function StoryCard({ s, onOpen }: { s: Story; onOpen?: () => void }) {
     }
   };
 
-  const msg = `Halo ${siteConfig.name}, saya lihat "${s.title}" di website. Saya mau konsultasi untuk pesanan serupa.`;
+  const msg = `Halo ${siteConfig.name}, saya lihat "${s.title}" di website. Saya mau konsultasi untuk proyek serupa.`;
 
   return (
     <li className="animate-in w-[68vw] max-w-[250px] shrink-0 snap-start sm:w-[230px]">
@@ -142,7 +144,9 @@ function StoryCard({ s, onOpen }: { s: Story; onOpen?: () => void }) {
 export function ProjectStories() {
   const [filter, setFilter] = useState<(typeof filters)[number]>('Semua');
   const [open, setOpen] = useState<number | null>(null);
+  const [limit, setLimit] = useState(STEP);
   const list = stories.filter((s) => filter === 'Semua' || s.tag === filter);
+  const shown = list.slice(0, limit);
   const videos = list.filter((s) => s.video);
 
   return (
@@ -155,7 +159,10 @@ export function ProjectStories() {
               key={f}
               type="button"
               aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
+              onClick={() => {
+                setFilter(f);
+                setLimit(STEP);
+              }}
               className="rounded-full border border-line px-4 py-2 text-sm transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-background"
             >
               {f} <span className="ml-0.5 text-xs opacity-70">{n}</span>
@@ -164,13 +171,28 @@ export function ProjectStories() {
         })}
       </div>
       <ul className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
-        {list.map((s) => (
+        {shown.map((s) => (
           <StoryCard
             key={s.slug}
             s={s}
             onOpen={s.video ? () => setOpen(videos.findIndex((v) => v.slug === s.slug)) : undefined}
           />
         ))}
+        {list.length > shown.length && (
+          <li className="w-[68vw] max-w-[250px] shrink-0 snap-start sm:w-[230px]">
+            <button
+              type="button"
+              onClick={() => setLimit((n) => n + STEP)}
+              className="flex aspect-[9/16] w-full flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-line text-center transition-colors hover:border-accent hover:text-accent-strong"
+            >
+              <span className="grid size-14 place-items-center rounded-full bg-accent text-2xl text-background">
+                +
+              </span>
+              <span className="px-4 text-sm font-semibold">Tampilkan lebih banyak</span>
+              <span className="text-xs text-muted">{list.length - shown.length} video lainnya</span>
+            </button>
+          </li>
+        )}
       </ul>
       <VideoLightbox
         items={videos.map((s) => ({
