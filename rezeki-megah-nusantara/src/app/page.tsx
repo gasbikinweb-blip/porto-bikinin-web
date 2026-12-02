@@ -1,13 +1,14 @@
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowIcon, CheckIcon, PlusIcon } from '@/components/icons';
+import { PlusIcon } from '@/components/icons';
 import { Marquee } from '@/components/Marquee';
 import { QuoteCarousel } from '@/components/QuoteCarousel';
 import { RoomSelector } from '@/components/RoomSelector';
 import { OrderSteps } from '@/components/OrderSteps';
 import { Placeholder } from '@/components/Placeholder';
 import { ProjectStories } from '@/components/ProjectStories';
+import { ApproachSteps } from '@/components/ApproachSteps';
 import { HeroRotator } from '@/components/HeroRotator';
+import { ProjectShowcase } from '@/components/ProjectShowcase';
 import { SectionHeading } from '@/components/SectionHeading';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { getAllProducts, getCategories } from '@/data/products';
@@ -16,12 +17,6 @@ import { SurveyComposer } from '@/components/SurveyComposer';
 import { quotes } from '@/data/quotes';
 import { getRooms } from '@/data/rooms';
 import { siteConfig } from '@/lib/config';
-
-const highlights = [
-  'Design & Build: desain arsitektur, interior, hingga pembangunan oleh satu tim',
-  'Visualisasi 3D sebelum dibangun, supaya hasil akhir sesuai bayangan',
-  'Pengawasan detail di lapangan: struktur, atap, waterproofing, hingga finishing',
-];
 
 const faqs = [
   {
@@ -47,7 +42,6 @@ const faqs = [
 ];
 
 export default function HomePage() {
-  const categories = getCategories();
   const rooms = getRooms();
 
   return (
@@ -57,113 +51,39 @@ export default function HomePage() {
         <HeroRotator />
       </section>
 
-      {/* ---------- Intro ---------- */}
+      {/* ---------- Intro: pendekatan 5 tahap (interaktif) ---------- */}
       <section id="tentang" aria-labelledby="judul-intro" className="scroll-mt-20 py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading
-              id="judul-intro"
-              eyebrow="RMEN Construction"
-              title="Dirancang Matang, Dibangun Tuntas"
-              description={`${siteConfig.name} mengerjakan desain arsitektur, interior, renovasi, dan pembangunan di Provinsi Aceh sejak 2024: rumah tinggal, kafe, klinik, kos, hingga ruang usaha. Dari ide dan desain 3D, sampai bangunan siap dipakai.`}
-            />
-            <ul data-stagger className="mt-8 space-y-4">
-              {highlights.map((h) => (
-                <li key={h} className="reveal reveal-left flex gap-3 text-foreground/90">
-                  <CheckIcon className="mt-0.5 size-5 shrink-0 text-accent" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/#kontak"
-              className="reveal group mt-10 inline-flex items-center gap-2 text-sm font-semibold text-accent-strong"
-            >
-              Konsultasikan proyek Anda
-              <ArrowIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="reveal reveal-curtain relative mt-12 aspect-[4/5] overflow-hidden rounded-2xl">
-              <Image
-                src="/projects/warkop-aceh-utara/01.webp"
-                alt="WarKop & Coffee Shop di Aceh Utara"
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="absolute inset-0 transition-transform duration-700 hover:scale-105 object-cover"
-              />
-            </div>
-            <div className="reveal reveal-curtain relative aspect-[4/5] overflow-hidden rounded-2xl">
-              <Image
-                src="/projects/k-house/02.webp"
-                alt="Interior K - House di Nagan Raya"
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="absolute inset-0 transition-transform duration-700 hover:scale-105 object-cover"
-              />
-            </div>
-          </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <ApproachSteps />
         </div>
       </section>
 
+      {/* ---------- Proyek pilihan: panel gelap + 3 kartu ---------- */}
+      <ProjectShowcase />
+
       {/* ---------- Kutipan inspiratif (tampil bila data diisi) ---------- */}
       {quotes.length > 0 && (
-        <section aria-label="Kutipan inspiratif" className="relative isolate overflow-hidden py-28">
+        <section
+          aria-label="Kutipan inspiratif"
+          className="theme-dark relative isolate overflow-hidden py-32 sm:py-40"
+        >
           <Image
-            src="/projects/cafe-japandi/01.webp"
+            src="/projects/coffee-shop-bireuen/01.webp"
             alt=""
             fill
             sizes="100vw"
-            className="absolute inset-0 -z-10 opacity-30 object-cover"
+            className="absolute inset-0 -z-10 object-cover"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-page via-page/80 to-page" />
-          <div className="reveal reveal-blur px-4 pt-10 sm:px-6">
+          <div className="absolute inset-0 -z-10 bg-black/60" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-page/90 via-transparent to-page/90" />
+          <p className="reveal text-center text-xs font-semibold tracking-[0.25em] text-accent uppercase">
+            Kalimat inspirasi
+          </p>
+          <div className="reveal reveal-blur px-4 pt-20 sm:px-6">
             <QuoteCarousel quotes={quotes} />
           </div>
         </section>
       )}
-
-      {/* ---------- Kategori (marquee besar) ---------- */}
-      <section aria-labelledby="judul-kategori" className="relative isolate overflow-hidden py-20">
-        <Image
-          src="/projects/guesthouse-lhongraya/01.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="absolute inset-0 -z-10 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-background/85" />
-        <h2 id="judul-kategori" className="sr-only">
-          Kategori layanan
-        </h2>
-        <Marquee duration="35s">
-          {categories.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/?kategori=${c.slug}#portofolio`}
-              className="group flex items-center gap-8 px-8 font-serif text-5xl whitespace-nowrap text-foreground/90 transition-colors hover:text-accent-strong sm:text-7xl"
-            >
-              {c.name}
-              <span aria-hidden="true" className="text-3xl text-accent">
-                ✦
-              </span>
-            </Link>
-          ))}
-        </Marquee>
-        <Marquee duration="45s" className="mt-6 [&_.marquee-track]:[animation-direction:reverse]">
-          {['Desain 3D', 'Renovasi', 'Design & Build', 'Eksterior', 'Interior'].map((t) => (
-            <span
-              key={t}
-              className="flex items-center gap-8 px-8 font-serif text-3xl whitespace-nowrap text-foreground/40 italic sm:text-5xl"
-            >
-              {t}
-              <span aria-hidden="true" className="text-xl text-sage">
-                ✦
-              </span>
-            </span>
-          ))}
-        </Marquee>
-      </section>
 
       {/* ---------- Room select ("pilih karakter") ---------- */}
       <section
@@ -234,7 +154,11 @@ export default function HomePage() {
       </div>
 
       {/* ---------- Our Project & Delivered (sorotan IG) ---------- */}
-      <section aria-labelledby="judul-story" className="border-t border-line py-24">
+      <section
+        id="video"
+        aria-labelledby="judul-story"
+        className="scroll-mt-20 border-t border-line py-24"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
