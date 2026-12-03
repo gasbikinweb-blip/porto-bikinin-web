@@ -152,7 +152,13 @@ export function HeroRotator() {
                 className="animate-in flex flex-1 gap-4 rounded-3xl border border-white/15 bg-white/10 p-3 backdrop-blur-md"
               >
                 <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-2xl sm:w-36">
-                  <Image src={s.card} alt={s.cardTitle} fill sizes="144px" className="object-cover" />
+                  <Image
+                    src={s.card}
+                    alt={s.cardTitle}
+                    fill
+                    sizes="144px"
+                    className="object-cover"
+                  />
                 </div>
                 <div className="flex min-w-0 flex-col justify-between py-1 pr-1">
                   <div>
@@ -196,7 +202,13 @@ export function HeroRotator() {
                 aria-label={`Slide berikutnya: ${next.cardTitle}`}
                 className="relative hidden w-28 shrink-0 overflow-hidden rounded-3xl border border-white/15 sm:block"
               >
-                <Image src={next.card} alt="" fill sizes="112px" className="object-cover transition-transform duration-500 hover:scale-105" />
+                <Image
+                  src={next.card}
+                  alt=""
+                  fill
+                  sizes="112px"
+                  className="object-cover transition-transform duration-500 hover:scale-105"
+                />
               </button>
             </div>
           </div>

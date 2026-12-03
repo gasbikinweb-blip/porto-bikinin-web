@@ -63,8 +63,19 @@ export function ThemedSelect({ value, options, onChange, labelId }: Props) {
         }`}
       >
         <span className="truncate">{value}</span>
-        <svg viewBox="0 0 20 20" className={`size-4 shrink-0 text-accent transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true">
-          <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <svg
+          viewBox="0 0 20 20"
+          className={`size-4 shrink-0 text-accent transition-transform ${open ? 'rotate-180' : ''}`}
+          aria-hidden="true"
+        >
+          <path
+            d="M5 7.5l5 5 5-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </button>
       {open && (
@@ -92,7 +103,11 @@ export function ThemedSelect({ value, options, onChange, labelId }: Props) {
                 }`}
               >
                 {o}
-                {sel && <span className="text-accent" aria-hidden="true">✓</span>}
+                {sel && (
+                  <span className="text-accent" aria-hidden="true">
+                    ✓
+                  </span>
+                )}
               </li>
             );
           })}

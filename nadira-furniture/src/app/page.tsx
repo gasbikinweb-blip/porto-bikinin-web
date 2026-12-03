@@ -1,20 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowIcon, CheckIcon, PlusIcon } from '@/components/icons';
+import { ArrowIcon, CheckIcon } from '@/components/icons';
 import { Marquee } from '@/components/Marquee';
-import { QuoteCarousel } from '@/components/QuoteCarousel';
-import { RoomSelector } from '@/components/RoomSelector';
-import { OrderSteps } from '@/components/OrderSteps';
-import { Placeholder } from '@/components/Placeholder';
-import { ProjectStories } from '@/components/ProjectStories';
 import { HeroRotator } from '@/components/HeroRotator';
+import { ProductCard } from '@/components/ProductCard';
 import { SectionHeading } from '@/components/SectionHeading';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
-import { getAllProducts, getCategories } from '@/data/products';
-import { ProductCatalog } from '@/components/ProductCatalog';
-import { SurveyComposer } from '@/components/SurveyComposer';
-import { quotes } from '@/data/quotes';
-import { getRooms } from '@/data/rooms';
+import { getAllProducts, getCategories, getFeaturedProducts } from '@/data/products';
 import { siteConfig } from '@/lib/config';
 
 const highlights = [
@@ -23,32 +15,14 @@ const highlights = [
   'Survei & konsultasi gratis, ada desain 3D sebelum produksi',
 ];
 
-const faqs = [
-  {
-    q: 'Apakah desain, warna, dan ukuran bisa custom?',
-    a: 'Bisa. Semua furnitur dibuat sesuai ukuran ruang Anda. Warna dan motif HPL bebas pilih, dan Anda boleh kirim foto referensi lewat WhatsApp.',
-  },
-  {
-    q: 'Apakah survei dan konsultasi berbayar?',
-    a: 'Gratis. Tim kami datang mengukur lokasi dan memberi saran model yang cocok tanpa biaya.',
-  },
-  {
-    q: 'Pakai bahan apa?',
-    a: 'Standar kami multiplek 18 mm dengan finishing HPL original TACO: kuat, tahan lembap, dan mudah dibersihkan.',
-  },
-  {
-    q: 'Melayani daerah mana saja?',
-    a: 'Kami berbasis di Bandung dan melayani Bandung Raya. Untuk lokasi di luar itu, tanyakan dulu lewat WhatsApp.',
-  },
-  {
-    q: 'Bagaimana cara mengetahui harga?',
-    a: 'Harga dihitung per meter dan menyesuaikan model serta aksesori. Setelah survei, Anda mendapat penawaran lengkap sebelum produksi.',
-  },
-];
-
 export default function HomePage() {
-  const categories = getCategories();
-  const rooms = getRooms();
+  const all = getAllProducts();
+  // Kartu kategori: sampul = foto karya pertama di kategori itu, plus jumlah karya
+  const categories = getCategories().map((c) => {
+    const list = all.filter((p) => p.category === c.slug);
+    return { ...c, count: list.length, cover: list[0]!.images[0] };
+  });
+  const featured = getFeaturedProducts().slice(0, 6);
 
   return (
     <>
@@ -57,15 +31,15 @@ export default function HomePage() {
         <HeroRotator />
       </section>
 
-      {/* ---------- Intro ---------- */}
-      <section id="tentang" aria-labelledby="judul-intro" className="scroll-mt-20 py-24">
+      {/* ---------- Intro singkat ---------- */}
+      <section aria-labelledby="judul-intro" className="py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeading
               id="judul-intro"
               eyebrow="Nadira Furniture"
               title="Dibuat Pas, Dipasang Rapi"
-              description={`${siteConfig.name} mengerjakan interior custom di Bandung sejak 2021: kitchen set, lemari, backdrop TV, meja rias, kamar set, sampai partisi. Semua dibuat sesuai ukuran dan dipasang langsung di rumah Anda.`}
+              description={`${siteConfig.name} mengerjakan interior custom di Bandung sejak 2021. Semua dibuat sesuai ukuran ruang dan dipasang langsung di rumah Anda.`}
             />
             <ul data-stagger className="mt-8 space-y-4">
               {highlights.map((h) => (
@@ -76,10 +50,10 @@ export default function HomePage() {
               ))}
             </ul>
             <Link
-              href="/#kontak"
+              href="/tentang"
               className="reveal group mt-10 inline-flex items-center gap-2 text-sm font-semibold text-accent-strong"
             >
-              Jadwalkan survei gratis
+              Kenali Nadira lebih dekat
               <ArrowIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
@@ -90,7 +64,7 @@ export default function HomePage() {
                 alt="Kitchen set dengan minibar kisi kayu dan lampu gantung"
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className="absolute inset-0 transition-transform duration-700 hover:scale-105 object-cover"
+                className="absolute inset-0 object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
             <div className="reveal reveal-curtain relative aspect-[4/5] overflow-hidden rounded-2xl">
@@ -99,117 +73,87 @@ export default function HomePage() {
                 alt="Lemari putih dengan display lengkung berlampu"
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className="absolute inset-0 transition-transform duration-700 hover:scale-105 object-cover"
+                className="absolute inset-0 object-cover transition-transform duration-700 hover:scale-105"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---------- Kutipan inspiratif (tampil bila data diisi) ---------- */}
-      {quotes.length > 0 && (
-        <section aria-label="Kutipan inspiratif" className="relative isolate overflow-hidden py-28">
-          <Image
-            src="/projects/kitchen-set-putih-marmer/01.webp"
-            alt=""
-            fill
-            sizes="100vw"
-            className="absolute inset-0 -z-10 opacity-30 object-cover"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-b from-page via-page/80 to-page" />
-          <div className="reveal reveal-blur px-4 pt-10 sm:px-6">
-            <QuoteCarousel quotes={quotes} />
-          </div>
-        </section>
-      )}
-
-      {/* ---------- Kategori (marquee besar) ---------- */}
-      <section aria-labelledby="judul-kategori" className="relative isolate overflow-hidden py-20">
-        <Image
-          src="/projects/kitchen-set-kayu-island/01.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="absolute inset-0 -z-10 object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-background/85" />
-        <h2 id="judul-kategori" className="sr-only">
-          Kategori layanan
-        </h2>
-        <Marquee duration="35s">
-          {categories.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/?kategori=${c.slug}#portofolio`}
-              className="group flex items-center gap-8 px-8 font-serif text-5xl whitespace-nowrap text-foreground/90 transition-colors hover:text-accent-strong sm:text-7xl"
-            >
-              {c.name}
-              <span aria-hidden="true" className="text-3xl text-accent">
-                ✦
-              </span>
-            </Link>
-          ))}
-        </Marquee>
-        <Marquee duration="45s" className="mt-6 [&_.marquee-track]:[animation-direction:reverse]">
-          {['HPL TACO', 'Multiplek 18 mm', 'Lampu LED', 'Desain 3D', 'Custom Size'].map((t) => (
-            <span
-              key={t}
-              className="flex items-center gap-8 px-8 font-serif text-3xl whitespace-nowrap text-foreground/40 italic sm:text-5xl"
-            >
-              {t}
-              <span aria-hidden="true" className="text-xl text-sage">
-                ✦
-              </span>
-            </span>
-          ))}
-        </Marquee>
-      </section>
-
-      {/* ---------- Room select ("pilih karakter") ---------- */}
-      <section
-        id="layanan"
-        aria-labelledby="judul-ruang"
-        className="relative scroll-mt-20 overflow-hidden bg-surface py-24"
-      >
-        {/* Cahaya latar dekoratif */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 left-1/2 size-[600px] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+      {/* ---------- Kategori: kartu bergambar → halaman Koleksi ---------- */}
+      <section aria-labelledby="judul-kategori" className="bg-surface py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeading
-            id="judul-ruang"
-            eyebrow="Room select"
-            title="Pilih Ruang, Temukan Karaktermu"
-            description="Klik ruangan, lalu pilih karyanya untuk melihat foto dan detail bahan."
+            id="judul-kategori"
+            eyebrow="Layanan"
+            title="Apa yang Ingin Anda Buat?"
+            description="Pilih kategori untuk melihat semua karyanya di halaman Koleksi."
             align="center"
           />
-          <div className="reveal reveal-blur mt-12">
-            {rooms.length > 0 ? (
-              <RoomSelector rooms={rooms} />
-            ) : (
-              <Placeholder
-                label="Pilih ruang (isi src/data/rooms.ts)"
-                className="aspect-[16/7] rounded-3xl"
-              />
-            )}
-          </div>
+          <ul data-stagger className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {categories.map((c, i) => (
+              <li key={c.slug} className={`reveal ${i === 0 ? 'col-span-2 md:row-span-2' : ''}`}>
+                <Link
+                  href={`/koleksi?kategori=${c.slug}`}
+                  className={`theme-dark group relative block h-full overflow-hidden rounded-3xl ${
+                    i === 0 ? 'aspect-square md:aspect-auto' : 'aspect-[4/5]'
+                  }`}
+                >
+                  <Image
+                    src={c.cover.src}
+                    alt={c.cover.alt}
+                    fill
+                    sizes={
+                      i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'
+                    }
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-5">
+                    <span className="block text-xs text-foreground/70">{c.count} karya</span>
+                    <span
+                      className={`mt-1 block font-serif leading-tight ${i === 0 ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'}`}
+                    >
+                      {c.name}
+                    </span>
+                    {i === 0 && (
+                      <span className="mt-2 block max-w-xs text-sm text-foreground/80">
+                        {c.description}
+                      </span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* ---------- Portofolio (semua karya) ---------- */}
-      <section id="portofolio" aria-labelledby="judul-portofolio" className="scroll-mt-20 py-24">
+      {/* ---------- Karya unggulan ---------- */}
+      <section aria-labelledby="judul-unggulan" className="py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <SectionHeading
-            id="judul-portofolio"
-            eyebrow="Portofolio"
-            title="Karya Nadira Furniture"
-            description="Hasil pengerjaan asli di rumah pelanggan. Klik karya untuk melihat foto lengkap, lalu tanya model serupa via WhatsApp."
-            align="center"
-          />
-          <div className="mt-12">
-            <ProductCatalog products={getAllProducts()} categories={getCategories()} />
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <SectionHeading
+              id="judul-unggulan"
+              eyebrow="Karya pilihan"
+              title="Favorit Pelanggan Kami"
+              description="Klik karya untuk melihat foto lengkap dan tanya model serupa."
+            />
+            <Link
+              href="/koleksi"
+              className="reveal inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-accent"
+            >
+              Lihat {all.length} karya
+              <ArrowIcon className="size-4" />
+            </Link>
           </div>
+          <ul data-stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p) => (
+              <li key={p.slug} className="reveal">
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -233,102 +177,58 @@ export default function HomePage() {
         </Marquee>
       </div>
 
-      {/* ---------- Our Project & Delivered (sorotan IG) ---------- */}
-      <section aria-labelledby="judul-story" className="border-t border-line py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-            <SectionHeading
-              id="judul-story"
-              eyebrow="Video • Instagram"
-              title="Lihat Hasilnya Lebih Dekat"
-              description="Video asli hasil pemasangan di rumah pelanggan. Klik video untuk menonton layar penuh."
-            />
-            <a
-              href={siteConfig.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="reveal inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-accent"
+      {/* ---------- Ajakan: jelajahi halaman lain ---------- */}
+      <section aria-labelledby="judul-cta" className="py-24">
+        <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 md:grid-cols-3">
+          {[
+            {
+              href: '/galeri',
+              title: 'Lihat video hasilnya',
+              text: 'Video asli pemasangan di rumah pelanggan.',
+              img: '/projects/backdrop-tv-lengkung-led/01.webp',
+            },
+            {
+              href: '/cara-pesan',
+              title: 'Cara pesan yang mudah',
+              text: 'Survei, desain 3D, lalu pengerjaan & pemasangan.',
+              img: '/projects/kitchen-set-island-modern/02.webp',
+            },
+          ].map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              className="theme-dark group relative isolate flex min-h-64 flex-col justify-end overflow-hidden rounded-3xl p-6"
             >
-              Lihat lainnya di Instagram
-              <span className="sr-only"> (tab baru)</span>
-            </a>
-          </div>
-          <div className="mt-10">
-            <ProjectStories />
-          </div>
-        </div>
-      </section>
-
-      <OrderSteps />
-
-      {/* ---------- FAQ ---------- */}
-      <section aria-labelledby="judul-faq" className="py-24">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading id="judul-faq" eyebrow="Pertanyaan umum" title="Seputar Layanan" />
-            <div data-stagger className="mt-8 divide-y divide-line border-y border-line">
-              {faqs.map((f, i) => (
-                <details key={f.q} className="reveal reveal-left group py-5" open={i === 0}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg transition-colors group-open:text-accent-strong [&::-webkit-details-marker]:hidden">
-                    {f.q}
-                    <PlusIcon className="size-5 shrink-0 transition-transform duration-300 group-open:rotate-45" />
-                  </summary>
-                  <p className="mt-3 pr-8 text-sm leading-relaxed text-muted">{f.a}</p>
-                </details>
-              ))}
+              <Image
+                src={c.img}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 to-black/10" />
+              <span className="font-serif text-2xl">{c.title}</span>
+              <span className="mt-1 text-sm text-foreground/80">{c.text}</span>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent-strong">
+                Buka <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          ))}
+          <div id="judul-cta" className="flex flex-col justify-center rounded-3xl bg-surface p-8">
+            <h2 className="font-serif text-3xl leading-tight">Siap mewujudkan interior impian?</h2>
+            <p className="mt-3 text-sm text-muted">
+              Survei dan konsultasi gratis untuk area Bandung Raya.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <WhatsAppButton>Chat WhatsApp</WhatsAppButton>
+              <Link
+                href="/kontak"
+                className="inline-flex items-center rounded-full border border-line px-5 py-3 text-sm transition-colors hover:border-accent"
+              >
+                Kontak
+              </Link>
             </div>
           </div>
-          <div className="reveal reveal-right theme-dark relative hidden aspect-[4/5] overflow-hidden rounded-3xl lg:block">
-            <Image
-              src="/projects/lemari-kaca-walk-in/02.webp"
-              alt="Lemari kaca walk-in putih"
-              fill
-              sizes="50vw"
-              className="absolute inset-0 object-cover"
-            />
-            <div className="absolute inset-x-0 bottom-0 flex flex-wrap gap-2 bg-gradient-to-t from-black/80 to-transparent p-6 pt-20">
-              {[
-                'Dapur',
-                'Ruang Keluarga',
-                'Kamar Tidur',
-                'Kamar Anak',
-                'Kolong Tangga',
-                'Ruang Kerja',
-              ].map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-foreground/40 px-3 py-1 text-xs backdrop-blur"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- Kontak ---------- */}
-      <section id="kontak" aria-labelledby="judul-kontak" className="scroll-mt-20 border-t border-line bg-surface/40 py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <SectionHeading
-            id="judul-kontak"
-            eyebrow="Kontak"
-            title="Siap Mewujudkan Interior Impian?"
-            description="Semua pertanyaan dan pemesanan kami layani lewat WhatsApp. Survei dan konsultasi gratis untuk area Bandung Raya."
-            align="center"
-          />
-          <div className="reveal mt-10 flex flex-wrap justify-center gap-3 text-sm">
-            <WhatsAppButton>Chat {siteConfig.waDisplay}</WhatsAppButton>
-            <a
-              href={siteConfig.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full border border-line px-6 py-3 transition-colors hover:border-accent"
-            >
-              Instagram {siteConfig.instagramHandle}
-            </a>
-          </div>
-          <SurveyComposer />
         </div>
       </section>
     </>

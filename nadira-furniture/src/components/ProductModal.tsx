@@ -4,7 +4,6 @@
 // jadi bisa dibagikan (mis. /produk#produk-o-chair) dan tombol Back menutupnya.
 import { useEffect, useRef, useState } from 'react';
 import { getAllProducts, getCategory, type Product } from '@/data/products';
-import { siteConfig } from '@/lib/config';
 import { formatPrice } from '@/lib/format';
 import { ProductGallery } from './ProductGallery';
 import { InquiryComposer } from './InquiryComposer';

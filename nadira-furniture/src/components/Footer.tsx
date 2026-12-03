@@ -62,7 +62,7 @@ export function Footer() {
             {getCategories().map((c) => (
               <li key={c.slug}>
                 <Link
-                  href={`/?kategori=${c.slug}#portofolio`}
+                  href={`/koleksi?kategori=${c.slug}#portofolio`}
                   className="transition-colors hover:text-accent-strong"
                 >
                   {c.name}
@@ -76,25 +76,44 @@ export function Footer() {
           <h2 className="font-serif text-xl">Hubungi Kami</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             <li>
-              <a href={buildWhatsAppLink(generalMessage)} {...external} className="inline-flex items-center gap-2.5 hover:text-accent-strong">
+              <a
+                href={buildWhatsAppLink(generalMessage)}
+                {...external}
+                className="inline-flex items-center gap-2.5 hover:text-accent-strong"
+              >
                 <WhatsAppIcon className="size-4 text-accent" />
                 {siteConfig.waDisplay}
               </a>
             </li>
             <li>
-              <a href={siteConfig.instagram} {...external} className="inline-flex items-center gap-2.5 hover:text-accent-strong">
+              <a
+                href={siteConfig.instagram}
+                {...external}
+                className="inline-flex items-center gap-2.5 hover:text-accent-strong"
+              >
                 <InstagramIcon className="size-4 text-accent" />
                 {siteConfig.instagramHandle}
               </a>
             </li>
             <li>
-              <a href={siteConfig.threads} {...external} className="inline-flex items-center gap-2.5 hover:text-accent-strong">
+              <a
+                href={siteConfig.threads}
+                {...external}
+                className="inline-flex items-center gap-2.5 hover:text-accent-strong"
+              >
                 <ThreadsIcon className="size-4 text-accent" />
                 Threads {siteConfig.instagramHandle}
               </a>
             </li>
             <li className="inline-flex items-center gap-2.5">
-              <svg viewBox="0 0 24 24" className="size-4 text-accent" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                className="size-4 text-accent"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                aria-hidden="true"
+              >
                 <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
                 <circle cx="12" cy="9.5" r="2.5" />
               </svg>

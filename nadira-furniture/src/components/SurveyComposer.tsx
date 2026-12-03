@@ -9,7 +9,16 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { WhatsAppIcon } from './icons';
 import { ThemedSelect } from './ThemedSelect';
 
-const rooms = ['Dapur', 'Ruang Keluarga', 'Ruang Tamu', 'Kamar Tidur', 'Kamar Anak', 'Kolong Tangga', 'Ruang Kerja', 'Lainnya'];
+const rooms = [
+  'Dapur',
+  'Ruang Keluarga',
+  'Ruang Tamu',
+  'Kamar Tidur',
+  'Kamar Anak',
+  'Kolong Tangga',
+  'Ruang Kerja',
+  'Lainnya',
+];
 const areas = [
   'Kota Bandung',
   'Kab. Bandung (Soreang, Baleendah, Dayeuhkolot, dll.)',
@@ -26,9 +35,9 @@ const label = 'mb-2 block text-[11px] font-semibold tracking-[0.12em] text-muted
 export function SurveyComposer() {
   const cats = getCategories();
   const [product, setProduct] = useState(cats[0]?.name ?? 'Kitchen Set');
-  const [room, setRoom] = useState<string>(rooms[0] ?? "");
+  const [room, setRoom] = useState<string>(rooms[0] ?? '');
   const [size, setSize] = useState('');
-  const [area, setArea] = useState<string>(areas[0] ?? "");
+  const [area, setArea] = useState<string>(areas[0] ?? '');
   const [place, setPlace] = useState('');
   const [loc, setLoc] = useState('');
   const [gps, setGps] = useState<'idle' | 'busy' | 'error'>('idle');
@@ -46,7 +55,9 @@ export function SurveyComposer() {
     setGps('busy');
     navigator.geolocation.getCurrentPosition(
       (p) => {
-        setLoc(`https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`);
+        setLoc(
+          `https://maps.google.com/?q=${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`,
+        );
         setGps('idle');
       },
       () => setGps('error'),
@@ -59,7 +70,9 @@ export function SurveyComposer() {
       <span className="inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-accent-strong uppercase">
         Pembuat pesan cepat
       </span>
-      <h2 className="mt-4 font-serif text-3xl sm:text-4xl">Susun Pesan Survei Gratis ke WhatsApp</h2>
+      <h2 className="mt-4 font-serif text-3xl sm:text-4xl">
+        Susun Pesan Survei Gratis ke WhatsApp
+      </h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
         Pilih jenis interior, ruangan, perkiraan ukuran, dan kawasan Anda. Anda juga bisa
         melampirkan titik lokasi (Sharelock) agar tim survei kami lebih mudah menuju lokasi.
@@ -70,7 +83,9 @@ export function SurveyComposer() {
         <div className="order-2 lg:order-1 lg:sticky lg:top-24">
           <div className="overflow-hidden rounded-2xl border border-line">
             <div className="flex items-center gap-3 bg-[#075e54] px-5 py-3 text-white">
-              <span className="grid size-9 place-items-center rounded-full bg-white/15 font-serif text-lg">N</span>
+              <span className="grid size-9 place-items-center rounded-full bg-white/15 font-serif text-lg">
+                N
+              </span>
               <div>
                 <p className="text-sm font-semibold">{siteConfig.name}</p>
                 <p className="text-[11px] text-white/75">Pratinjau pesan otomatis</p>
@@ -82,10 +97,14 @@ export function SurveyComposer() {
               </p>
               <div className="mt-4 ml-auto max-w-[92%] rounded-xl rounded-tr-sm bg-[#d9fdd3] px-4 py-3 text-sm leading-relaxed break-words whitespace-pre-line text-neutral-900 shadow-sm">
                 {message}
-                <span className="mt-1 block text-right text-[10px] opacity-60">Pesan siap dikirim ✓✓</span>
+                <span className="mt-1 block text-right text-[10px] opacity-60">
+                  Pesan siap dikirim ✓✓
+                </span>
               </div>
             </div>
-            <p className="bg-background py-2 text-center text-[11px] text-muted">Tidak ada data yang disimpan di server</p>
+            <p className="bg-background py-2 text-center text-[11px] text-muted">
+              Tidak ada data yang disimpan di server
+            </p>
           </div>
           <a
             href={buildWhatsAppLink(message)}
@@ -105,24 +124,45 @@ export function SurveyComposer() {
         {/* Kanan: brief */}
         <div className="order-1 grid gap-5 sm:grid-cols-2 lg:order-2">
           <div>
-            <span id="sv-produk" className={label}>1. Jenis interior</span>
-            <ThemedSelect labelId="sv-produk" value={product} options={cats.map((c) => c.name)} onChange={setProduct} />
+            <span id="sv-produk" className={label}>
+              1. Jenis interior
+            </span>
+            <ThemedSelect
+              labelId="sv-produk"
+              value={product}
+              options={cats.map((c) => c.name)}
+              onChange={setProduct}
+            />
           </div>
           <div>
-            <span id="sv-ruang" className={label}>2. Ruangan</span>
+            <span id="sv-ruang" className={label}>
+              2. Ruangan
+            </span>
             <ThemedSelect labelId="sv-ruang" value={room} options={rooms} onChange={setRoom} />
           </div>
           <label className="sm:col-span-2">
             <span className={label}>3. Perkiraan ukuran (opsional)</span>
-            <input className={field} value={size} onChange={(e) => setSize(e.target.value)} placeholder="Contoh: panjang 3 m x tinggi 2,4 m" />
+            <input
+              className={field}
+              value={size}
+              onChange={(e) => setSize(e.target.value)}
+              placeholder="Contoh: panjang 3 m x tinggi 2,4 m"
+            />
           </label>
           <div className="sm:col-span-2">
-            <span id="sv-area" className={label}>4. Kawasan</span>
+            <span id="sv-area" className={label}>
+              4. Kawasan
+            </span>
             <ThemedSelect labelId="sv-area" value={area} options={areas} onChange={setArea} />
           </div>
           <label className="sm:col-span-2">
             <span className={label}>5. Kecamatan / perumahan (opsional)</span>
-            <input className={field} value={place} onChange={(e) => setPlace(e.target.value)} placeholder="Contoh: Antapani, Perum Bumi Asri" />
+            <input
+              className={field}
+              value={place}
+              onChange={(e) => setPlace(e.target.value)}
+              placeholder="Contoh: Antapani, Perum Bumi Asri"
+            />
           </label>
           <div className="sm:col-span-2">
             <span className={label}>6. Sharelock / titik lokasi (opsional)</span>
@@ -141,7 +181,9 @@ export function SurveyComposer() {
               {gps === 'busy' ? 'Mengambil lokasi…' : 'Ambil Titik Lokasi Saya'}
             </button>
             {gps === 'error' && (
-              <p className="mt-2 text-xs text-muted">Lokasi tidak bisa diambil. Silakan tempel link Google Maps secara manual.</p>
+              <p className="mt-2 text-xs text-muted">
+                Lokasi tidak bisa diambil. Silakan tempel link Google Maps secara manual.
+              </p>
             )}
           </div>
         </div>
