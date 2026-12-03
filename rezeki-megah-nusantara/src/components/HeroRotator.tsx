@@ -20,16 +20,6 @@ const slides = [
     cardText: 'Eksterior & interior rumah, dari desain sampai pembangunan.',
   },
   {
-    bg: '/projects/coffee-shop-bireuen/01.webp',
-    card: '/projects/coffee-shop-bireuen/03.webp',
-    slug: 'coffee-shop-bireuen',
-    eyebrow: 'Kafe, warkop & restoran',
-    light: 'Ruang Usaha yang Membuat Pengunjung',
-    bold: 'Betah Kembali',
-    cardTitle: 'Coffee Shop Bireuen',
-    cardText: 'Kolam, atap modern, dan area duduk semi-terbuka.',
-  },
-  {
     bg: '/projects/k-house/01.webp',
     card: '/projects/k-house/04.webp',
     slug: 'k-house',
