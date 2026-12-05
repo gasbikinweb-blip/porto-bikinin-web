@@ -47,7 +47,7 @@ export default function HomePage() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="relative isolate -mt-16 overflow-hidden sm:-mt-20">
+      <section className="theme-dark relative isolate -mt-16 overflow-hidden sm:-mt-20">
         <HeroRotator />
       </section>
 
