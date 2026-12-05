@@ -12,10 +12,6 @@ export function Header() {
       <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
         <Link href="/" className="flex items-center gap-3">
           <span className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="block h-8 w-6 shrink-0 bg-[url(/brand/logo-mark.png)] bg-contain bg-center bg-no-repeat sm:h-10 sm:w-7"
-            />
             <span className="leading-none">
               <span className="block font-serif text-base tracking-wide sm:text-lg">
                 Jagat Kitchenset

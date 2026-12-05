@@ -218,23 +218,14 @@ def main():
     r = re.sub(r'^// .*\n// .*\n', '// Pengelompokan karya per ruang untuk section "Pilih Ruang".\n// DIBUAT OTOMATIS oleh scripts/jagat-assets/build.py.\n', r, count=1)
     open('src/data/rooms.ts', 'w', encoding='utf8').write(r)
 
-    # ---------- Logo (monogram "J"), favicon, gambar preview
-    os.makedirs(f'{PUB}/brand', exist_ok=True)
+    # ---------- Favicon teks polos "JK" (klien belum punya logo; tidak membuat logo/monogram)
     font = None
-    for fp in ('C:/Windows/Fonts/georgiab.ttf', 'C:/Windows/Fonts/timesbd.ttf', 'C:/Windows/Fonts/arialbd.ttf'):
+    for fp in ('C:/Windows/Fonts/arialbd.ttf', 'C:/Windows/Fonts/segoeuib.ttf'):
         if os.path.exists(fp):
             font = fp
             break
-    mark = Image.new('RGBA', (256, 256), (0, 0, 0, 0))
-    dr = ImageDraw.Draw(mark)
-    dr.ellipse((8, 8, 248, 248), outline=(196, 154, 85, 255), width=10)
-    f = ImageFont.truetype(font, 150)
-    dr.text((128, 132), 'J', font=f, fill=(196, 154, 85, 255), anchor='mm')
-    mark.save(f'{PUB}/brand/logo-mark.png')
     icon = Image.new('RGB', (512, 512), (22, 19, 15))
-    dr = ImageDraw.Draw(icon)
-    dr.ellipse((40, 40, 472, 472), outline=(196, 154, 85), width=18)
-    dr.text((256, 266), 'J', font=ImageFont.truetype(font, 300), fill=(221, 184, 120), anchor='mm')
+    ImageDraw.Draw(icon).text((256, 262), 'JK', font=ImageFont.truetype(font, 230), fill=(221, 184, 120), anchor='mm')
     icon.save('src/app/icon.png')
     icon.resize((180, 180), Image.LANCZOS).save('src/app/apple-icon.png')
     first = products[0][0]
