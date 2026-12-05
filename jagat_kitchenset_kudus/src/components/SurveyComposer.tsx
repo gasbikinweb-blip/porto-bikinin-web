@@ -10,15 +10,16 @@ import { WhatsAppIcon } from './icons';
 import { ThemedSelect } from './ThemedSelect';
 
 const rooms = ['Dapur', 'Kamar Tidur', 'Kamar Anak', 'Ruang Keluarga', 'Ruang Kerja', 'Lainnya'];
+// 9 kecamatan di Kabupaten Kudus (Kota Kudus di atas, sisanya urut abjad)
 const areas = [
   'Kota Kudus',
-  'Jati',
   'Bae',
-  'Kaliwungu',
-  'Gebog',
   'Dawe',
-  'Mejobo',
+  'Gebog',
+  'Jati',
   'Jekulo',
+  'Kaliwungu',
+  'Mejobo',
   'Undaan',
   'Di luar Kudus (Jepara, Pati, Demak, dll.)',
 ];

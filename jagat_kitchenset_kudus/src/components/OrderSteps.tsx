@@ -18,10 +18,14 @@ const steps = [
 
 export function OrderSteps() {
   return (
-    <section aria-labelledby="cara-pesan" className="scroll-mt-20 bg-surface py-24">
+    <section
+      id="cara-pesan"
+      aria-labelledby="judul-cara-pesan"
+      className="scroll-mt-20 bg-surface py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          id="cara-pesan"
+          id="judul-cara-pesan"
           eyebrow="Alur kerja"
           title="Cara Pemesanan"
           description="Survei ~ fix desain & harga ~ produksi & pemasangan. Semua dimulai dari satu chat WhatsApp."

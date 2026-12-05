@@ -5,6 +5,39 @@ import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 import { InstagramIcon, WhatsAppIcon } from './icons';
 import { navLinks } from './nav-links';
 
+// Ikon garis kecil untuk daftar Menu & Kategori
+const ICON: Record<string, string> = {
+  Beranda: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',
+  Tentang: 'M12 11v6M12 7.5v.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
+  Layanan: 'M4 7h16M4 12h16M4 17h10',
+  Portofolio: 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4',
+  'Cara Kerja': 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  Kontak: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  'kitchen-set': 'M4 4h16v16H4zM4 10h16M10 10v10M7 7h.01M16 15v2',
+  'kamar-set': 'M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7h12v3',
+  'kamar-anak': 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z',
+  wardrobe: 'M5 3h14v18H5zM12 3v18M10 11v2M14 11v2',
+  'backdrop-tv': 'M3 5h18v11H3zM8 20h8M12 16v4',
+  lainnya: 'M4 9h16v3H4zM6 12v8M18 12v8',
+};
+
+function Ic({ d }: { d?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="size-4 shrink-0 text-accent"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={d ?? ICON.Layanan} />
+    </svg>
+  );
+}
+
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 const socials = [
@@ -51,7 +84,11 @@ export function Footer() {
           <ul className="mt-4 space-y-2 text-sm text-muted">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-accent-strong">
+                <Link
+                  href={l.href}
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-accent-strong"
+                >
+                  <Ic d={ICON[l.label]} />
                   {l.label}
                 </Link>
               </li>
@@ -66,8 +103,9 @@ export function Footer() {
               <li key={c.slug}>
                 <Link
                   href={`/?kategori=${c.slug}#portofolio`}
-                  className="transition-colors hover:text-accent-strong"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-accent-strong"
                 >
+                  <Ic d={ICON[c.slug]} />
                   {c.name}
                 </Link>
               </li>

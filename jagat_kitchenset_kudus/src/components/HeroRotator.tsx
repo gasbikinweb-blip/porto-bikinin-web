@@ -1,7 +1,7 @@
 'use client';
 
-// Hero beranda: foto penuh berganti tiap 7 detik; kiri judul, tombol & 4 keunggulan; kanan kartu kaca;
-// bawah kartu "Jelajahi Proyek" + thumbnail, penghitung vertikal, dan tombol Scroll Down.
+// Hero beranda (split): kiri judul, tombol & 4 keunggulan di latar krem;
+// kanan kolase 3 foto (1 besar + 2 kecil) yang berganti tiap 7 detik, plus navigasi slide.
 // Bila pengguna memilih "kurangi animasi", slide tidak berganti otomatis.
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
@@ -121,192 +121,164 @@ export function HeroRotator() {
   }, [i, paused, n]);
 
   const s = slides[i]!;
+  const next = slides[(i + 1) % n]!;
 
   return (
-    <>
-      {/* Latar foto penuh, berganti otomatis */}
-      <div aria-hidden="true" className="absolute inset-0 -z-20">
-        {slides.map((x, idx) => (
-          <Image
-            key={x.bg}
-            src={x.bg}
-            alt=""
-            fill
-            priority={idx === 0}
-            sizes="100vw"
-            className={`object-cover transition-[opacity,transform] duration-[1600ms] ease-out ${
-              idx === i ? 'scale-105 opacity-100' : 'scale-100 opacity-0'
-            }`}
-          />
-        ))}
-      </div>
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-black/70 to-transparent" />
-
+    <div
+      className="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-4 pt-24 pb-14 sm:px-6 sm:pt-28 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-14 lg:pb-16"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Ornamen lembut di latar */}
       <div
-        className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col px-4 pt-24 pb-6 sm:px-6 lg:pt-28"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        <div className="grid flex-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          {/* Kiri: badge, judul, deskripsi, tombol, keunggulan */}
-          <div>
-            <div key={i} aria-live="polite">
-              <p className="animate-in inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium backdrop-blur-md">
-                <Icon d={features[0].d} className="size-3.5 text-accent-strong" />
-                {s.eyebrow}
-              </p>
-              <h1
-                className="animate-in mt-5 max-w-2xl text-[2.6rem] leading-[1.05] font-semibold tracking-tight sm:text-6xl xl:text-[4.25rem]"
-                style={{ '--delay': '120ms' } as React.CSSProperties}
-              >
-                {s.light}
-                <span className="mt-1 block text-accent-strong">{s.bold}.</span>
-              </h1>
-            </div>
-            <p className="mt-5 max-w-lg leading-relaxed text-foreground/85">
-              Kitchen set, kamar set, kamar anak, wardrobe, dan backdrop TV custom: dibuat sesuai
-              ukuran ruang dan dipasang langsung di rumah Anda di Kudus.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a
-                href="#portofolio"
-                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent-strong"
-              >
-                Lihat Portofolio
-                <Arrow dir="right" />
-              </a>
-              <a
-                href="#video"
-                className="group inline-flex items-center gap-3 text-sm font-semibold"
-              >
-                <span className="grid size-11 place-items-center rounded-full border border-white/40 bg-white/10 backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-black">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="ml-0.5 size-4"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </span>
-                Tonton Video
-              </a>
-            </div>
-            <ul className="mt-8 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-              {features.map((f) => (
-                <li key={f.title}>
-                  <span className="grid size-10 place-items-center rounded-full border border-white/25 bg-white/10 backdrop-blur-md">
-                    <Icon d={f.d} />
-                  </span>
-                  <p className="mt-2.5 text-sm font-semibold">{f.title}</p>
-                  <p className="text-xs text-foreground/70">{f.text}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        aria-hidden="true"
+        className="absolute top-20 -right-40 -z-10 size-[34rem] rounded-full bg-accent/10 blur-3xl"
+      />
 
-          {/* Kanan: kartu kaca melayang (proyek slide aktif) */}
-          <div className="hidden justify-end self-start lg:flex lg:pt-10">
-            <a
-              key={`c${i}`}
-              href={`#produk-${s.slug}`}
-              className="animate-in group flex w-72 items-center gap-4 rounded-3xl border border-white/20 bg-white/10 p-4 backdrop-blur-md transition-colors hover:bg-white/15"
-            >
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15">
-                <Icon d={features[1].d} />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{s.cardTitle}</span>
-                <span className="mt-0.5 line-clamp-2 block text-xs text-foreground/75">
-                  {s.cardText}
-                </span>
-              </span>
-              <span className="transition-transform group-hover:translate-x-1">
-                <Arrow dir="right" />
-              </span>
-            </a>
+      {/* Kiri: label, judul, deskripsi, tombol, keunggulan */}
+      <div>
+        <div key={i} aria-live="polite">
+          <p className="animate-in inline-flex items-center gap-2 rounded-md bg-sage/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-sage uppercase">
+            <Icon d={features[0].d} className="size-3.5" />
+            {s.eyebrow}
+          </p>
+          <h1
+            className="animate-in mt-5 font-serif text-[2.5rem] leading-[1.05] font-bold tracking-tight sm:text-6xl xl:text-[4.1rem]"
+            style={{ '--delay': '120ms' } as React.CSSProperties}
+          >
+            {s.light} <span className="text-accent">{s.bold}.</span>
+          </h1>
+        </div>
+        <p className="mt-5 max-w-lg leading-relaxed text-muted">
+          Kitchen set, kamar set, kamar anak, wardrobe, dan backdrop TV custom: dibuat sesuai ukuran
+          ruang dan dipasang langsung di rumah Anda di Kudus.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="#portofolio"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+          >
+            Lihat Portofolio
+            <Arrow dir="right" />
+          </a>
+          <a
+            href="#video"
+            className="inline-flex items-center gap-2.5 rounded-lg border border-line px-5 py-3.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+          >
+            <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            Tonton Video
+          </a>
+        </div>
+        <ul className="mt-10 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-4">
+          {features.map((f) => (
+            <li key={f.title} className="bg-background p-4">
+              <Icon d={f.d} className="size-5 text-accent" />
+              <p className="mt-2 text-sm font-semibold">{f.title}</p>
+              <p className="text-xs text-muted">{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Kanan: kolase 1 foto besar + 2 foto kecil */}
+      <div>
+        <div className="grid grid-cols-[1.6fr_1fr] grid-rows-2 gap-3 sm:gap-4">
+          <a
+            href={`#produk-${s.slug}`}
+            className="group relative row-span-2 aspect-[4/5] overflow-hidden rounded-2xl bg-surface-2"
+            aria-label={`Lihat ${s.cardTitle}`}
+          >
+            {slides.map((x, idx) => (
+              <Image
+                key={x.bg}
+                src={x.bg}
+                alt=""
+                fill
+                priority={idx === 0}
+                sizes="(min-width: 1024px) 32vw, 60vw"
+                className={`object-cover transition-[opacity,transform] duration-[1200ms] ease-out group-hover:scale-105 ${
+                  idx === i ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12 text-white sm:p-5 sm:pt-16">
+              <span className="block text-sm font-semibold sm:text-base">{s.cardTitle}</span>
+              <span className="mt-0.5 hidden text-xs text-white/80 sm:block">{s.cardText}</span>
+            </span>
+          </a>
+          <div className="relative overflow-hidden rounded-2xl bg-surface-2">
+            <Image
+              src={s.card}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 20vw, 35vw"
+              className="object-cover"
+            />
           </div>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label={`Berikutnya: ${next.cardTitle}`}
+            className="group relative overflow-hidden rounded-2xl bg-surface-2"
+          >
+            <Image
+              src={next.bg}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 20vw, 35vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <span className="absolute inset-0 grid place-items-center bg-black/35 text-xs font-semibold text-white">
+              <span className="inline-flex items-center gap-1.5">
+                Berikutnya <Arrow dir="right" />
+              </span>
+            </span>
+          </button>
         </div>
 
-        {/* Bawah: kartu "Jelajahi Proyek" + thumbnail, penghitung vertikal, scroll down */}
-        <div className="mt-8 flex items-end justify-between gap-6">
-          <div className="flex max-w-full items-center gap-3 overflow-x-auto rounded-3xl border border-white/15 bg-black/30 p-3 backdrop-blur-md [scrollbar-width:none] sm:gap-4 sm:p-4">
-            <a
-              href="#portofolio"
-              className="flex shrink-0 items-center gap-3 pr-1 pl-1 text-sm font-semibold"
-            >
-              <span className="leading-tight">
-                Jelajahi
-                <br />
-                Proyek Kami
-              </span>
-              <Arrow dir="right" />
-            </a>
+        {/* Navigasi slide */}
+        <div
+          className="mt-5 flex items-center justify-between gap-4"
+          role="group"
+          aria-label="Navigasi slide"
+        >
+          <div className="flex gap-2">
             {slides.map((x, idx) => (
               <button
-                key={x.card}
+                key={x.slug}
                 type="button"
                 onClick={() => setI(idx)}
                 aria-label={`Tampilkan ${x.cardTitle}`}
                 aria-current={idx === i}
-                className="relative size-14 shrink-0 overflow-hidden rounded-2xl border-2 border-transparent opacity-70 transition aria-[current=true]:border-accent-strong aria-[current=true]:opacity-100 hover:opacity-100 sm:size-16"
-              >
-                <Image src={x.card} alt="" fill sizes="64px" className="object-cover" />
-              </button>
+                className="h-1.5 w-8 rounded-full bg-line transition-colors aria-[current=true]:bg-accent"
+              />
             ))}
           </div>
-
-          <div className="hidden shrink-0 flex-col items-center gap-6 sm:flex">
-            <div
-              className="flex flex-col items-center gap-2 text-xs"
-              role="group"
-              aria-label="Navigasi slide"
+          <div className="flex items-center gap-3 text-sm">
+            <span className="tabular-nums text-muted">
+              {pad(i + 1)} / {pad(n)}
+            </span>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Slide sebelumnya"
+              className="grid size-10 place-items-center rounded-lg border border-line transition-colors hover:border-accent hover:text-accent"
             >
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                aria-label="Slide sebelumnya"
-                className="hover:text-accent-strong"
-              >
-                {pad(i + 1)}
-              </button>
-              <span className="relative h-16 w-px bg-white/25">
-                <span
-                  className="absolute inset-x-0 top-0 bg-foreground transition-[height] duration-700"
-                  style={{ height: `${((i + 1) / n) * 100}%` }}
-                />
-              </span>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                aria-label="Slide berikutnya"
-                className="text-foreground/60 hover:text-accent-strong"
-              >
-                {pad(n)}
-              </button>
-            </div>
-            <a
-              href="#tentang"
-              className="flex flex-col items-center gap-2 text-xs text-foreground/80"
+              <Arrow dir="left" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Slide berikutnya"
+              className="grid size-10 place-items-center rounded-lg border border-line transition-colors hover:border-accent hover:text-accent"
             >
-              <span className="grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-black">
-                <svg
-                  viewBox="0 0 20 20"
-                  className="size-4"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M10 4v12m-5-5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              Scroll Down
-            </a>
+              <Arrow dir="right" />
+            </button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

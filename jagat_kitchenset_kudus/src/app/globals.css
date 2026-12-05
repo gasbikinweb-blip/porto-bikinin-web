@@ -1,43 +1,41 @@
 @import 'tailwindcss';
 
 /*
- * Palet warna template (sesuaikan dengan brand klien).
- * Mode gelap (default) = arang & amber. Mode terang = krem & kayu tua.
- * Tema dipasang lewat atribut data-theme di <html> (lihat public/theme-init.js).
+ * Palet Jagat: default TERANG (krem hangat + terracotta + hijau zaitun).
+ * Mode gelap (data-theme="dark") = cokelat espresso + terracotta.
  * Kelas .theme-dark memaksa palet gelap di area tertentu (teks di atas foto/video).
+ * Kontras teks utama & muted sudah dicek >= 4.5:1.
  */
-:root,
+:root {
+  color-scheme: light;
+  --page: #faf6ef;
+  --background: #faf6ef;
+  --surface: #f1eadf;
+  --surface-2: #e6dccd;
+  --foreground: #2a211b;
+  --muted: #6a5d51;
+  --accent: #b5562f;
+  --accent-strong: #933f1d;
+  --sage: #5d6b3c;
+  --line: rgb(42 33 27 / 0.13);
+}
+
+:root[data-theme='dark'] {
+  --page: #17120f;
+}
+
+:root[data-theme='dark'],
 .theme-dark {
   color-scheme: dark;
-  --background: #0e0e0d;
-  --surface: #191816;
-  --surface-2: #262420;
-  --foreground: #f2efe8;
-  --muted: #b3ab9e;
-  --accent: #b8914a;
-  --accent-strong: #d8b46c;
-  --sage: #8fae94;
-  --line: rgb(243 236 226 / 0.12);
-}
-
-:root {
-  /* Warna latar halaman; TIDAK ikut diganti .theme-dark (untuk gradasi penyambung section) */
-  --page: #0e0e0d;
-}
-
-/* Kontras teks di mode terang sudah dicek ≥ 4.5:1 terhadap latar krem */
-:root[data-theme='light'] {
-  color-scheme: light;
-  --page: #f6f4ef;
-  --background: #f6f4ef;
-  --surface: #ebe7df;
-  --surface-2: #dfd9cd;
-  --foreground: #1f1c18;
-  --muted: #625a4f;
-  --accent: #8f6a2c;
-  --accent-strong: #6c4f1e;
-  --sage: #4f6e55;
-  --line: rgb(42 33 26 / 0.14);
+  --background: #17120f;
+  --surface: #221b16;
+  --surface-2: #2f261f;
+  --foreground: #f6efe6;
+  --muted: #bcae9f;
+  --accent: #d7774d;
+  --accent-strong: #eb9a74;
+  --sage: #a3b07a;
+  --line: rgb(246 239 230 / 0.12);
 }
 
 .theme-dark {

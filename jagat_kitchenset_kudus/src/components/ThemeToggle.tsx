@@ -19,7 +19,7 @@ export function ThemeToggle() {
     const root = document.documentElement;
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sinkronisasi sekali dengan DOM
-    setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+    setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
   }, []);
 
   const toggle = () => {

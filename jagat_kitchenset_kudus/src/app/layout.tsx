@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Jost, Montserrat } from 'next/font/google';
+import { Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -9,11 +9,11 @@ import { siteConfig } from '@/lib/config';
 import './globals.css';
 
 // Font di-host sendiri saat build (tidak memanggil Google saat runtime)
-// Tipografi: Montserrat (teks, mudah dibaca) + Jost (judul, tegas & rapi ala studio interior)
-const montserrat = Montserrat({ subsets: ['latin'], variable: '--font-body' });
-const jost = Jost({
+// Tipografi: Plus Jakarta Sans (teks) + Outfit (judul sans tegas, kesan workshop modern)
+const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-body' });
+const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['500', '600', '700'],
   variable: '--font-heading',
 });
 
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // suppressHydrationWarning: atribut data-theme dipasang theme-init.js sebelum React aktif
-    <html lang="id" className={`${montserrat.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${jakarta.variable} ${outfit.variable}`} suppressHydrationWarning>
       <head>
         {/* Sengaja sinkron (blocking) agar tema terpasang sebelum halaman digambar; file kecil & lokal */}
         {/* eslint-disable-next-line @next/next/no-sync-scripts */}
