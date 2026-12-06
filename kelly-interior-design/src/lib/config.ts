@@ -28,6 +28,7 @@ export const siteConfig = {
   waNumber,
   // Tampilan nomor untuk dibaca manusia (sumber: caption Instagram, a.n. Heri)
   waDisplay: '0813-1052-0003',
+  email: 'kellykitchenset@gmail.com',
   instagram: 'https://www.instagram.com/jasa_kitchen_set_minimalis/',
   instagramHandle: '@jasa_kitchen_set_minimalis',
   threads: 'https://www.threads.net/@jasa_kitchen_set_minimalis',
@@ -36,5 +37,8 @@ export const siteConfig = {
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Jl.+Cibuntu+No.+11+Cibuntu+Tambun+Selatan+Bekasi',
   address: 'Workshop: Jl. Cibuntu No. 11, Tambun Selatan, Bekasi',
+  // Embed Google Maps dari klien (area Tambun Selatan); butuh frame-src https://www.google.com di CSP
+  mapsEmbed:
+    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3965.9447223929874!2d107.0693!3d-6.271!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698fb837da3b65%3A0xfa7d6172011f7509!2sTambun%2C%20Tambun%20Selatan%2C%20Bekasi%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1796568049699!5m2!1sen!2sid',
   hours: [{ day: 'Konsultasi & ukur', time: 'Atur jadwal via WhatsApp' }],
 } as const;

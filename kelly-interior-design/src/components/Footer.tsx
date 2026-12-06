@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { getCategories } from '@/data/products';
-import { BrandLogo } from './BrandLogo';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 import { InstagramIcon, ThreadsIcon, WhatsAppIcon } from './icons';
@@ -72,12 +71,28 @@ function PinIcon({ className }: { className?: string }) {
   );
 }
 
+function MailIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      <path d="M3 6h18v12H3zM3 7l9 6 9-6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 const socials = [
   { label: 'WhatsApp', href: buildWhatsAppLink(generalMessage), Icon: WhatsAppIcon },
   { label: 'Instagram', href: siteConfig.instagram, Icon: InstagramIcon },
   { label: 'Threads', href: siteConfig.threads, Icon: ThreadsIcon },
   { label: 'TikTok', href: siteConfig.tiktok, Icon: TikTokIcon },
   { label: 'Lokasi workshop di Google Maps', href: siteConfig.mapsUrl, Icon: PinIcon },
+  { label: 'Email', href: `mailto:${siteConfig.email}`, Icon: MailIcon },
 ];
 
 export function Footer() {
@@ -86,7 +101,12 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <BrandLogo className="h-10 sm:h-12" />
+            <span className="leading-none">
+              <span className="block font-serif text-xl tracking-wide">Kelly Interior</span>
+              <span className="mt-1 block text-[10px] tracking-[0.35em] text-muted uppercase">
+                Design
+              </span>
+            </span>
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted">{siteConfig.description}</p>
           <ul className="mt-6 flex flex-wrap gap-3">
@@ -160,6 +180,24 @@ export function Footer() {
               >
                 <InstagramIcon className="size-4 text-accent" />
                 {siteConfig.instagramHandle}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="inline-flex items-center gap-2.5 break-all hover:text-accent-strong"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-4 shrink-0 text-accent"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h18v12H3zM3 7l9 6 9-6" strokeLinejoin="round" />
+                </svg>
+                {siteConfig.email}
               </a>
             </li>
             <li>

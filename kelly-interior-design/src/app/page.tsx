@@ -47,8 +47,8 @@ export default function HomePage() {
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="theme-dark relative isolate -mt-16 overflow-hidden sm:-mt-20">
-        <HeroRotator />
+      <section className="relative isolate -mt-16 overflow-hidden sm:-mt-20">
+        <HeroRotator works={getAllProducts().length} categories={getCategories().length} />
       </section>
 
       {/* ---------- Intro: pendekatan 5 tahap (interaktif) ---------- */}
@@ -255,6 +255,36 @@ export default function HomePage() {
             >
               Instagram {siteConfig.instagramHandle}
             </a>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex items-center rounded-full border border-line px-6 py-3 transition-colors hover:border-accent"
+            >
+              {siteConfig.email}
+            </a>
+          </div>
+
+          {/* Peta lokasi workshop (embed Google Maps dari klien) */}
+          <div className="reveal mt-10 overflow-hidden rounded-3xl border border-line bg-surface">
+            <iframe
+              src={siteConfig.mapsEmbed}
+              title="Peta lokasi workshop Kelly Interior Design di Tambun Selatan, Bekasi"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="block h-72 w-full border-0 sm:h-96"
+            />
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-sm">
+              <span className="text-muted">{siteConfig.address}</span>
+              <a
+                href={siteConfig.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-accent-strong hover:underline"
+              >
+                Buka di Google Maps
+                <span className="sr-only"> (tab baru)</span>
+              </a>
+            </div>
           </div>
           <SurveyComposer />
         </div>

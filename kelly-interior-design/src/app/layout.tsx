@@ -14,6 +14,7 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-body' });
 const fraunces = Fraunces({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
   variable: '--font-heading',
 });
 
