@@ -14,3 +14,6 @@ npm-debug.log*
 assets ruang-mebel-furniture/
 scripts/ruang-mebel-assets/out.json
 informasi.txt
+
+# Cache unduhan Unsplash
+scripts/contoh-assets/cache/

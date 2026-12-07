@@ -81,7 +81,7 @@ export function ProductCatalog({ products, categories }: Props) {
             setQuery(e.target.value);
             setLimit(PAGE);
           }}
-          placeholder="Cari produk: nakas, rotan…"
+          placeholder="Cari produk: nakas, meja TV…"
           className="min-h-12 w-full rounded-full border border-line bg-background px-5 text-base outline-none transition-colors focus:border-accent"
         />
       </div>

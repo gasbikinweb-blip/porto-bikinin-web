@@ -35,7 +35,7 @@ const faqs = [
   },
   {
     q: 'Pakai bahan apa?',
-    a: 'Mayoritas produk memakai kayu jati solid, sebagian dikombinasi anyaman rotan, besi, atau stainless. Rincian bahan ada di detail tiap produk.',
+    a: 'Mayoritas produk memakai kayu jati solid, sebagian dikombinasi besi atau rotan. Rincian bahan ada di detail tiap produk.',
   },
   {
     q: 'Berapa lama pengerjaannya?',
@@ -107,8 +107,8 @@ export default function HomePage() {
           <div className="grid grid-cols-2 gap-4">
             <div className="reveal reveal-curtain relative mt-12 aspect-[4/5] overflow-hidden rounded-2xl">
               <Image
-                src="/projects/bufet-kinzy/02.webp"
-                alt="Bufet jati 3 laci dengan anyaman rotan"
+                src="/projects/bufet-tiga-laci-oak/01.webp"
+                alt="Bufet tiga laci kayu oak (foto contoh)"
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
                 className="absolute inset-0 transition-transform duration-700 hover:scale-105 object-cover"
@@ -116,8 +116,8 @@ export default function HomePage() {
             </div>
             <div className="reveal reveal-curtain relative aspect-[4/5] overflow-hidden rounded-2xl">
               <Image
-                src="/projects/nakas-jati-mid-century/03.webp"
-                alt="Nakas jati mid-century dengan laci terbuka"
+                src="/projects/nakas-kubus-rak/01.webp"
+                alt="Nakas kubus dengan rak terbuka (foto contoh)"
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
                 className="absolute inset-0 transition-transform duration-700 hover:scale-105 object-cover"
@@ -131,7 +131,7 @@ export default function HomePage() {
       {quotes.length > 0 && (
         <section aria-label="Kutipan inspiratif" className="relative isolate overflow-hidden py-28">
           <Image
-            src="/projects/sideboard-rotterdam/02.webp"
+            src="/scenes/ruang-tamu-terang.webp"
             alt=""
             fill
             sizes="100vw"
@@ -147,7 +147,7 @@ export default function HomePage() {
       {/* ---------- Kategori (marquee besar) ---------- */}
       <section aria-labelledby="judul-kategori" className="relative isolate overflow-hidden py-20">
         <Image
-          src="/projects/bufet-tv-anyaman-rotan/02.webp"
+          src="/scenes/ruang-skandinavia.webp"
           alt=""
           fill
           sizes="100vw"
@@ -172,7 +172,7 @@ export default function HomePage() {
           ))}
         </Marquee>
         <Marquee duration="45s" className="mt-6 [&_.marquee-track]:[animation-direction:reverse]">
-          {['Kayu Jati Solid', 'Anyaman Rotan', 'Handmade', 'Custom Size', 'Kirim Se-Indonesia'].map((t) => (
+          {['Kayu Jati Solid', 'Handmade', 'Custom Size', 'Kirim Se-Indonesia'].map((t) => (
             <span
               key={t}
               className="flex items-center gap-8 px-8 font-serif text-3xl whitespace-nowrap text-foreground/40 italic sm:text-5xl"
@@ -225,7 +225,7 @@ export default function HomePage() {
             id="judul-portofolio"
             eyebrow="Katalog"
             title="Semua Koleksi Contoh Furniture"
-            description="71 model furnitur kayu jati. Pilih kategori atau cari nama produk, klik untuk melihat semua foto, lalu pesan via WhatsApp."
+            description="38 contoh model furnitur kayu. Pilih kategori atau cari nama produk, klik untuk melihat semua foto, lalu pesan via WhatsApp."
             align="center"
           />
           <div className="mt-12">
@@ -301,8 +301,8 @@ export default function HomePage() {
           </div>
           <div className="reveal reveal-right theme-dark relative hidden aspect-[4/5] overflow-hidden rounded-3xl lg:block">
             <Image
-              src="/projects/credenza-merry/01.webp"
-              alt="Credenza laci kayu jati warna gelap di ruang tamu"
+              src="/projects/credenza-kisi-gelap/01.webp"
+              alt="Credenza kisi kayu gelap (foto contoh)"
               fill
               sizes="50vw"
               className="absolute inset-0 object-cover"
