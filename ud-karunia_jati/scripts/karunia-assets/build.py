@@ -57,15 +57,15 @@ def kind(i):
 def photo(job):
     src, dst = job
     im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
-    im.thumbnail((1400, 1400))
-    im.save(dst, 'WEBP', quality=78, method=6)
+    im.thumbnail((1200, 1200))
+    im.save(dst, 'WEBP', quality=72, method=6)
 
 
 def video(job):
     src, slug, cover = job
     mp4 = f'{VIDEO_OUT}/{slug}.mp4'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-t', '20', '-vf', 'scale=540:-2',
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-c:a', 'aac', '-b:a', '64k',
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-t', '15', '-vf', 'scale=480:-2,fps=24',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '33', '-c:a', 'aac', '-b:a', '48k', '-ac', '1',
                     '-movflags', '+faststart', mp4], check=True)
     tmp = f'{VIDEO_OUT}/{slug}.jpg'
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '2', '-i', mp4, '-frames:v', '1', tmp])
@@ -187,7 +187,7 @@ export type CategorySlug = {' | '.join(q(c[0]) for c in CATS)};
     s = open('src/data/stories.ts', encoding='utf-8').read()
     story_type = s[s.index('export type Story = {'):s.index('export const stories')]
     tail = s[s.index('\n];\n', s.index('export const stories')) + 4:]
-    open('src/data/stories.ts', 'w', encoding='utf-8').write(f"""// Semua video Instagram @ud.karunia_jati, dikompres ke public/stories/ (maks. 20 detik)
+    open('src/data/stories.ts', 'w', encoding='utf-8').write(f"""// Semua video Instagram @ud.karunia_jati, dikompres ke public/stories/ (maks. 15 detik)
 // oleh scripts/karunia-assets/build.py. Poster di /stories/[slug].webp.
 
 export type StoryTag = {' | '.join(q(t) for t in tags)};

@@ -1,4 +1,4 @@
-// Semua video Instagram @ud.karunia_jati, dikompres ke public/stories/ (maks. 20 detik)
+// Semua video Instagram @ud.karunia_jati, dikompres ke public/stories/ (maks. 15 detik)
 // oleh scripts/karunia-assets/build.py. Poster di /stories/[slug].webp.
 
 export type StoryTag = 'Pintu' | 'Kusen' | 'Jendela' | 'Workshop';
