@@ -20,7 +20,7 @@ const slides = [
     eyebrow: 'Furnitur kayu solid buatan pengrajin lokal',
     light: 'Furnitur Kayu Solid yang Bikin Rumah Terasa',
     bold: 'Lebih Hangat',
-    cardTitle: 'Bufet TV Oak Natural',
+    cardTitle: 'Bufet TV Prameswari',
     cardText: 'Kayu solid warna natural dengan pintu dan laci.',
   },
   {
@@ -30,7 +30,7 @@ const slides = [
     eyebrow: 'Bufet & credenza',
     light: 'Ruang Simpan Lega dengan Gaya',
     bold: 'Retro Modern',
-    cardTitle: 'Sideboard Retro',
+    cardTitle: 'Sideboard Kencana',
     cardText: 'Laci dan pintu kayu dengan kaki ramping.',
   },
   {
@@ -40,7 +40,7 @@ const slides = [
     eyebrow: 'Nakas & meja samping',
     light: 'Sudut Ruangan Lebih Rapi dan',
     bold: 'Estetik',
-    cardTitle: 'Nakas Kaki Skandinavia',
+    cardTitle: 'Nakas Senja',
     cardText: 'Rak terbuka dan kaki kayu bergaya Skandinavia.',
   },
   {
@@ -50,7 +50,7 @@ const slides = [
     eyebrow: 'Meja tamu kayu solid',
     light: 'Pusat Ruang Tamu yang',
     bold: 'Berkarakter',
-    cardTitle: 'Coffee Table Kaki Hairpin',
+    cardTitle: 'Coffee Table Rinai',
     cardText: 'Papan kayu solid dengan kaki besi hairpin.',
   },
   {
@@ -60,7 +60,7 @@ const slides = [
     eyebrow: 'Bisa custom ukuran & model',
     light: 'Dibuat Sesuai Ukuran',
     bold: 'Ruangan Anda',
-    cardTitle: 'Meja Makan Bundar Oak',
+    cardTitle: 'Meja Makan Sekar',
     cardText: 'Meja bundar kayu oak untuk 4 orang.',
   },
 ];

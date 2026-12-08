@@ -1,7 +1,7 @@
 // Konfigurasi toko. Semua nilai NEXT_PUBLIC_* BERSIFAT PUBLIK (ikut ke browser), bukan secret.
 
 // Sumber: Informasi.txt & caption Instagram @contohfurniture
-const DEFAULT_WA_NUMBER = '6281234567890';
+const DEFAULT_WA_NUMBER = '62895636495441';
 
 /**
  * Bersihkan nomor WA ke format internasional tanpa "+" dan spasi (contoh: 628123456789).
@@ -27,7 +27,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-contoh-furniture.vercel.app',
   waNumber,
   // Tampilan nomor untuk dibaca manusia
-  waDisplay: '0812-3456-7890',
+  waDisplay: '0895-6364-95441',
   instagram: 'https://www.instagram.com/',
   instagramHandle: '@contohfurniture',
   threads: 'https://www.threads.com/@contohfurniture',
