@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+npm-debug.log*
+.DS_Store
+.vercel
+.claude/
+
+# Bahan mentah (tidak dipublikasikan)
+/assets/
+/assets_baru/
+/nextjs-static-catalog-starter/
+/Contoh Template.mhtml
+/vema.studio/
+/informasi.txt
+scripts/vema-assets/cache/
+/informasi-lama-griya.txt
+/logo.jpg
