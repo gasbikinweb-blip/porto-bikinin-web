@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.vercel
+.claude/
+# Bahan mentah Instagram (± 600 MB), hasil olahan ada di public/
+/assets nvlivingwood/
+scripts/nvlw-assets/cache/
