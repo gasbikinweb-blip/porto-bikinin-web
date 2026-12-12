@@ -21,7 +21,7 @@ export const siteConfig = {
   description:
     'NV Living Wood, custom furniture kayu jati dari Troso, Jepara: kursi, sofa, set meja makan, coffee table, dan buffet. Pesan via WhatsApp.',
   // TODO: ganti dengan domain asli
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nvlivingwood.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-nvlivingwood.vercel.app',
   waNumber,
   waDisplay: '0852 2608 8179',
   waNumber2: '6281915375889',

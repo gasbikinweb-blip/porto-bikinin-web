@@ -50,6 +50,26 @@ function Ikonik() {
   );
 }
 
+// Kutipan dari caption Instagram @nvlivingwood sendiri (bukan testimoni karangan)
+function Kutipan() {
+  const bg = products.find((p) => p.slug === 'elbow-chair')?.media.find((m) => m.type === 'image');
+  return (
+    <section aria-label="Kutipan" className="relative isolate overflow-hidden bg-ink text-[#f1ebe1]">
+      {bg && <Image src={bg.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b2931]/70 via-[#0b2931]/40 to-[#0b2931]/85" />
+      <figure className="wrap reveal py-24 text-center sm:py-32 2xl:py-44">
+        <span aria-hidden="true" className="block font-display text-[clamp(4rem,3rem+5vw,9rem)] leading-[0.6] text-[#e3b448]">
+          &ldquo;
+        </span>
+        <blockquote className="mx-auto mt-4 max-w-5xl font-display text-[clamp(1.6rem,1rem+3vw,4.2rem)] leading-[1.12] font-normal tracking-[-0.01em] text-balance italic">
+          Kursi ini bukan sekadar tempat duduk, melainkan sebuah kursi elegan yang menjadi pusat perhatian di ruangan.
+        </blockquote>
+        <figcaption className="mt-8 text-xs font-semibold tracking-[0.28em] text-[#e3b448] uppercase">NV Living Wood · Jepara</figcaption>
+      </figure>
+    </section>
+  );
+}
+
 function Proses() {
   return (
     <section id="proses" className="wrap py-20 sm:py-28">
@@ -186,6 +206,7 @@ export default function Home() {
       <Hero />
       <ProdukSection />
       <Ikonik />
+      <Kutipan />
       <SorotanSection />
       <Proses />
       <Faq />
