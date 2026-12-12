@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 const head = 'font-display text-[1.35rem] font-medium text-[#f3ebe0]';
-const link = 'inline-flex min-h-9 items-center text-[0.95rem] text-[#f3ebe0]/75 transition-colors hover:text-[#c9a36a]';
+const link = 'inline-flex min-h-10 min-w-11 items-center text-[0.95rem] text-[#f3ebe0]/75 transition-colors hover:text-[#c9a36a]';
 
 export function Footer() {
   const cats = categories.filter((c) => c.id !== 'semua' && products.some((p) => p.category === c.id));

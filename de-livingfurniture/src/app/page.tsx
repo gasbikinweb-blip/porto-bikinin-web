@@ -19,7 +19,7 @@ function Usaha() {
   return (
     <section aria-labelledby="usaha-judul" className="bg-surface-2/70">
       <div className="wrap py-20 sm:py-28">
-        <div className="reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
+        <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
           <div>
             <p className="eyebrow">Untuk hunian & usaha</p>
             <h2 id="usaha-judul" className="h-section mt-4">
@@ -85,7 +85,7 @@ function stepImage(i: number) {
 function Proses() {
   return (
     <section id="proses" className="wrap py-20 sm:py-28">
-      <div className="reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
+      <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
         <div>
           <p className="eyebrow">Cara pesan</p>
           <h2 className="h-section mt-4">Lima langkah mudah, semuanya lewat WhatsApp</h2>
@@ -170,7 +170,7 @@ function Kontak() {
       <div className="grid grid-cols-1 overflow-hidden rounded-[1.75rem] bg-ink text-[#f3ebe0] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="reveal relative flex min-w-0 flex-col p-5 sm:p-10 xl:p-14">
           <p className="text-xs font-semibold tracking-[0.28em] text-gold uppercase">Kontak</p>
-          <h2 className="mt-4 font-display text-[clamp(2rem,1.2rem+3.4vw,4.4rem)] leading-[1] font-medium tracking-[-0.02em] text-balance">
+          <h2 className="mt-4 font-display text-[clamp(1.7rem,1.1rem+3.6vw,4.4rem)] [overflow-wrap:anywhere] leading-[1] font-medium tracking-[-0.02em] text-balance">
             Ceritakan furniture <em className="text-[#d9a873]">impian</em> Anda.
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-[#f3ebe0]/75">Kirim model, ukuran, atau foto referensi. Konsultasi gratis, kami bantu wujudkan dari kayu jati.</p>

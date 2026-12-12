@@ -24,7 +24,7 @@ export function TestimoniSection() {
             Ini sebagian testimoni dan bukti pembayaran pelanggan, diambil langsung dari sorotan Instagram @de.livingfurniture. Tekan salah satu
             untuk melihat lebih jelas.
           </p>
-          <dl className="mt-8 grid grid-cols-2 gap-4">
+          <dl className="mt-8 grid grid-cols-1 gap-4 min-[340px]:grid-cols-2">
             <div className="rounded-2xl bg-surface p-5 ring-1 ring-line">
               <dt className="text-sm text-muted">Bukti di sorotan</dt>
               <dd className="mt-1 font-display text-4xl text-accent-text">{testimoni.length}</dd>

@@ -86,7 +86,7 @@ export function ProdukSection() {
 
   return (
     <section id="koleksi" className="wrap py-20 sm:py-28">
-      <div className="reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
+      <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-end">
         <div>
           <p className="eyebrow">Koleksi</p>
           <h2 className="h-section mt-4 max-w-3xl">

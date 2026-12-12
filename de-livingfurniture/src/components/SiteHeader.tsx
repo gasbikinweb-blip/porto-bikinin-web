@@ -36,9 +36,9 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md border-b border-line">
-      <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">
         <a href="#beranda" className="flex min-h-11 items-center" aria-label="De Living Furniture, ke atas">
-          <Logo className="h-7 sm:h-8 [&_.leading-none]:hidden min-[520px]:[&_.leading-none]:block" />
+          <Logo className="h-6 min-[300px]:h-7 sm:h-8 [&_.leading-none]:hidden min-[520px]:[&_.leading-none]:block" />
         </a>
         <nav aria-label="Menu utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">
@@ -55,7 +55,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <a
             href={buildWhatsAppLink(generalMessage)}

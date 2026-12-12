@@ -23,7 +23,7 @@ const reasons = [
 export function TentangSection() {
   return (
     <section id="tentang" className="wrap py-20 sm:py-28">
-      <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16 2xl:gap-24">
+      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-16 2xl:gap-24">
         {/* Kolase foto */}
         <div className="reveal relative order-2 pb-8 lg:order-1">
           <div className="grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] gap-3 sm:gap-4">
@@ -68,14 +68,14 @@ export function TentangSection() {
             </p>
           </div>
 
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {reasons.map((r) => (
-              <li key={r.title} className="flex gap-4 rounded-2xl border border-line bg-surface p-4">
+              <li key={r.title} className="flex min-w-0 gap-3 rounded-2xl border border-line bg-surface p-4 min-[300px]:gap-4">
                 <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-2xl">
                   {r.icon}
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-display text-[1.2rem] leading-tight">{r.title}</span>
+                  <span className="block font-display text-[1.2rem] leading-tight [overflow-wrap:anywhere]">{r.title}</span>
                   <span className="mt-1 block text-[0.95rem] leading-relaxed text-muted">{r.text}</span>
                 </span>
               </li>

@@ -18,7 +18,7 @@ export function WorkshopSection() {
   return (
     <section id="produksi" className="bg-ink text-[#f3ebe0]">
       <div className="wrap py-20 sm:py-28">
-        <div className="reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
+        <div className="reveal grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
           <div>
             <p className="text-sm font-semibold tracking-[0.24em] text-gold uppercase">Produksi</p>
             <h2 className="h-section mt-4">
@@ -46,7 +46,7 @@ export function WorkshopSection() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-6">
+        <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-6">
           {/* Sorotan utama */}
           {f && (
             <button
