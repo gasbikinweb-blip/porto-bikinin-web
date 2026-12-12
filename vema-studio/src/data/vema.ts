@@ -21,6 +21,7 @@ export const site = {
 } as const;
 
 export const navLinks = [
+  { href: '#tentang', label: 'Tentang' },
   { href: '#karya', label: 'Karya' },
   { href: '#layanan', label: 'Layanan' },
   { href: '#sorotan', label: 'Sorotan' },
@@ -240,11 +241,11 @@ export const services = [
 
 // Alur umum. TODO: konfirmasi detail tahapan & biaya desain ke pemilik
 export const steps = [
-  { title: 'Konsultasi', text: 'Ceritakan kebutuhan, gaya yang disukai, dan ukuran ruang lewat WhatsApp.' },
-  { title: 'Plot desain', text: 'Penataan layout ruang agar alur dan fungsinya pas.' },
-  { title: 'Visual 3D', text: 'Gambaran desain 3D dengan warna dan material, bisa direvisi.' },
-  { title: 'Gambar kerja', text: 'Gambar dimensi dan detail untuk pelaksanaan.' },
-  { title: 'Wujudkan', text: 'Dikerjakan bersama tim Vema Building, Vema Interior, dan Vema Furniture.' },
+  { title: 'Konsultasi', text: 'Ceritakan kebutuhan, gaya yang disukai, dan ukuran ruang lewat WhatsApp.', karya: 'kamar-tidur', img: 0 },
+  { title: 'Plot desain', text: 'Penataan layout ruang agar alur dan fungsinya pas.', karya: 'ruang-dirsaintek-umm', img: 0 },
+  { title: 'Visual 3D', text: 'Gambaran desain 3D dengan warna dan material, bisa direvisi.', karya: 'rumah-klasik-modern', img: 0 },
+  { title: 'Gambar kerja', text: 'Gambar dimensi dan detail untuk pelaksanaan.', karya: 'resepsionis-al-mawaa', img: 1 },
+  { title: 'Wujudkan', text: 'Dikerjakan bersama tim Vema Building, Vema Interior, dan Vema Furniture.', karya: 'kitchen-set', img: 0 },
 ] as const;
 
 // Jawaban tidak memuat harga/durasi karangan; detail diarahkan ke konsultasi.

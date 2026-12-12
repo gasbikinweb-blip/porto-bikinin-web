@@ -5,7 +5,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { KaryaSection } from '@/components/KaryaSection';
 import { LayananSection } from '@/components/LayananSection';
 import { SorotanSection } from '@/components/SorotanSection';
+import { TentangSection } from '@/components/TentangSection';
 import { WaComposer } from '@/components/WaComposer';
+import { InstagramIcon, ThreadsIcon, WhatsAppIcon } from '@/components/icons';
 import { faqs, karya, site, steps } from '@/data/vema';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
@@ -71,20 +73,58 @@ function Kutipan() {
 
 function Proses() {
   return (
-    <section id="proses" className="wrap py-20 sm:py-28">
-      <div className="reveal max-w-2xl">
-        <p className="eyebrow">Proses</p>
-        <h2 className="h-section mt-4">Cara kami bekerja</h2>
+    <section id="proses" className="relative overflow-hidden bg-ink text-white">
+      <div className="wrap py-20 sm:py-28">
+        <div className="reveal grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="eyebrow !text-white/55">Proses</p>
+            <h2 className="h-section mt-4">
+              Cara kami <span className="text-accent">bekerja</span>
+            </h2>
+          </div>
+          <p className="max-w-md leading-relaxed text-white/70 lg:justify-self-end">
+            Lima langkah dari obrolan pertama sampai ruang Anda benar-benar jadi. Semua bisa dimulai lewat WhatsApp.
+          </p>
+        </div>
+
+        <ol className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 xl:gap-5">
+          {/* Garis penghubung antar langkah (layar lebar) */}
+          <span aria-hidden="true" className="absolute top-6 right-[10%] left-[10%] hidden border-t-2 border-dashed border-white/20 lg:block" />
+          {steps.map((s, i) => {
+            const img = karya.find((k) => k.slug === s.karya)?.images[s.img];
+            return (
+              <li key={s.title} className="reveal group relative flex flex-col" style={{ '--reveal-delay': `${i * 90}ms` } as React.CSSProperties}>
+                <span className="relative z-10 grid size-12 place-items-center rounded-full bg-accent font-display text-lg font-extrabold text-accent-ink ring-8 ring-ink">
+                  {i + 1}
+                </span>
+                <div className="mt-5 flex flex-1 flex-col overflow-hidden rounded-[1.25rem] bg-white/[0.06] ring-1 ring-white/10 transition duration-500 group-hover:bg-white/[0.1] group-hover:ring-accent/60">
+                  {img && (
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image src={img.thumb} alt="" fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-xl font-bold tracking-tight">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/70">{s.text}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className="reveal mt-12 flex flex-col items-start gap-4 rounded-[1.25rem] border border-white/15 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <p className="font-display text-lg font-bold sm:text-xl">Siap mulai dari langkah pertama?</p>
+          <a
+            href={buildWhatsAppLink(generalMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition hover:brightness-105"
+          >
+            Konsultasi via WhatsApp<span className="sr-only"> (tab baru)</span>
+          </a>
+        </div>
       </div>
-      <ol className="mt-12 grid gap-px overflow-hidden rounded-[1.5rem] bg-line sm:grid-cols-2 lg:grid-cols-5" data-stagger>
-        {steps.map((s, i) => (
-          <li key={s.title} className="reveal flex flex-col bg-background p-6 lg:min-h-64">
-            <span className="grid size-11 place-items-center rounded-full bg-accent font-display font-bold text-accent-ink">{i + 1}</span>
-            <h3 className="mt-6 font-display text-xl font-bold tracking-tight lg:mt-auto">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
-          </li>
-        ))}
-      </ol>
     </section>
   );
 }
@@ -124,37 +164,53 @@ const kontakTopics = [
 function Kontak() {
   return (
     <section id="kontak" className="wrap pb-20 sm:pb-28">
-      <div className="grid overflow-hidden rounded-[1.75rem] bg-accent text-accent-ink lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div className="reveal flex flex-col p-6 sm:p-10 xl:p-14">
-          <p className="text-xs font-bold tracking-[0.18em] uppercase opacity-70">Kontak</p>
+      <div className="grid overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#e0570a] via-[#c4470a] to-[#9e3606] text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="reveal relative flex flex-col p-6 sm:p-10 xl:p-14">
+          <span aria-hidden="true" className="logo-mask pointer-events-none absolute -right-[10%] -bottom-[6%] block aspect-[551/210] w-[80%] text-white/[0.07]" />
+          <p className="text-xs font-bold tracking-[0.2em] text-white/75 uppercase">Kontak</p>
           <h2 className="mt-4 font-display text-[clamp(2rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.04em] text-balance">
-            Need an architect? Ngobrol dulu yuk.
+            Need an architect? <span className="text-[#ffd9bf]">Ngobrol dulu yuk.</span>
           </h2>
-          <p className="mt-5 max-w-md leading-relaxed opacity-80">
+          <p className="mt-5 max-w-md leading-relaxed text-white/85">
             Ceritakan ruang yang ingin Anda wujudkan. Kami di {site.city}, siap membantu dari konsultasi sampai pengerjaan.
           </p>
-          <dl className="mt-auto grid gap-5 pt-10 sm:grid-cols-2">
+          <div className="relative mt-auto grid gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
             <div>
-              <dt className="text-xs font-bold tracking-[0.14em] uppercase opacity-60">WhatsApp</dt>
-              <dd className="mt-1">
-                <a href={buildWhatsAppLink(generalMessage)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-display text-xl font-bold underline decoration-2 underline-offset-4">
-                  {siteConfig.waDisplay}
-                  <span className="sr-only"> (tab baru)</span>
-                </a>
-              </dd>
+              <p className="text-xs font-bold tracking-[0.16em] text-white/70 uppercase">WhatsApp</p>
+              <a
+                href={buildWhatsAppLink(generalMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-5 font-display text-lg font-bold whitespace-nowrap text-[#9e3606] shadow-lg shadow-black/10 transition hover:bg-[#fff3ea]"
+              >
+                <WhatsAppIcon className="size-5 text-wa" />
+                {siteConfig.waDisplay}
+                <span className="sr-only"> (tab baru)</span>
+              </a>
             </div>
             <div>
-              <dt className="text-xs font-bold tracking-[0.14em] uppercase opacity-60">Sosial media</dt>
-              <dd className="mt-1 flex flex-wrap gap-x-4">
-                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                  Instagram<span className="sr-only"> (tab baru)</span>
-                </a>
-                <a href={site.threads} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                  Threads<span className="sr-only"> (tab baru)</span>
-                </a>
-              </dd>
+              <p className="text-xs font-bold tracking-[0.16em] text-white/70 uppercase">Sosial media</p>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {[
+                  { href: site.instagram, label: 'Instagram', Icon: InstagramIcon },
+                  { href: site.threads, label: 'Threads', Icon: ThreadsIcon },
+                ].map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 text-sm font-semibold backdrop-blur transition hover:bg-white hover:text-[#9e3606]"
+                    >
+                      <Icon className="size-5" />
+                      {label}
+                      <span className="sr-only"> (tab baru)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </dl>
+          </div>
         </div>
         <div className="reveal bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem] xl:p-10">
           <p className="font-display text-xl font-bold">Tulis pesan Anda</p>
@@ -186,12 +242,13 @@ export default function Home() {
         }}
       />
       <Hero />
+      <TentangSection />
       <KaryaSection />
       <LayananSection />
       <SorotanSection />
+      <Kutipan />
       <Grup />
       <InspirasiSection />
-      <Kutipan />
       <Proses />
       <Faq />
       <Kontak />

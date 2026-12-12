@@ -47,7 +47,7 @@ export function SiteHeader() {
                 <a
                   href={l.href}
                   aria-current={active === l.href ? 'location' : undefined}
-                  className="flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground aria-[current=location]:bg-foreground aria-[current=location]:text-background"
+                  className="relative flex min-h-11 items-center px-3.5 text-sm font-medium text-muted transition-colors after:absolute after:inset-x-3.5 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 aria-[current=location]:font-semibold aria-[current=location]:text-foreground aria-[current=location]:after:scale-x-100"
                 >
                   {l.label}
                 </a>
