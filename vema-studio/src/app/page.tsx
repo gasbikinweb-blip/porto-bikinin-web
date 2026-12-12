@@ -14,7 +14,7 @@ import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 function Grup() {
   return (
-    <section aria-labelledby="grup-judul" className="wrap pb-20 sm:pb-28">
+    <section aria-labelledby="grup-judul" className="wrap py-20 sm:py-28">
       <div className="reveal grid gap-8 rounded-[1.75rem] border border-line p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:items-center">
         <div>
           <p className="eyebrow">Grup Vema</p>
@@ -163,9 +163,9 @@ const kontakTopics = [
 
 function Kontak() {
   return (
-    <section id="kontak" className="wrap pb-20 sm:pb-28">
-      <div className="grid overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#e0570a] via-[#c4470a] to-[#9e3606] text-white lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div className="reveal relative flex flex-col p-6 sm:p-10 xl:p-14">
+    <section id="kontak" className="wrap py-20 sm:py-28">
+      <div className="grid overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#e0570a] via-[#c4470a] to-[#9e3606] text-white grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="reveal relative flex min-w-0 flex-col p-5 sm:p-10 xl:p-14">
           <span aria-hidden="true" className="logo-mask pointer-events-none absolute -right-[10%] -bottom-[6%] block aspect-[551/210] w-[80%] text-white/[0.07]" />
           <p className="text-xs font-bold tracking-[0.2em] text-white/75 uppercase">Kontak</p>
           <h2 className="mt-4 font-display text-[clamp(2rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.04em] text-balance">
@@ -181,7 +181,7 @@ function Kontak() {
                 href={buildWhatsAppLink(generalMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-5 font-display text-lg font-bold whitespace-nowrap text-[#9e3606] shadow-lg shadow-black/10 transition hover:bg-[#fff3ea]"
+                className="mt-2 inline-flex min-h-12 items-center gap-3 rounded-full bg-white px-4 font-display text-base font-bold whitespace-nowrap min-[360px]:px-5 min-[360px]:text-lg text-[#9e3606] shadow-lg shadow-black/10 transition hover:bg-[#fff3ea]"
               >
                 <WhatsAppIcon className="size-5 text-wa" />
                 {siteConfig.waDisplay}
@@ -212,7 +212,7 @@ function Kontak() {
             </div>
           </div>
         </div>
-        <div className="reveal bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem] xl:p-10">
+        <div className="reveal min-w-0 bg-background p-4 text-foreground sm:p-8 lg:m-3 lg:rounded-[1.4rem] xl:p-10">
           <p className="font-display text-xl font-bold">Tulis pesan Anda</p>
           <p className="mt-1 text-sm text-muted">Pilih topik, isi seperlunya, lalu kirim ke WhatsApp kami.</p>
           <div className="-mt-4">
@@ -245,12 +245,12 @@ export default function Home() {
       <TentangSection />
       <KaryaSection />
       <LayananSection />
-      <SorotanSection />
-      <Kutipan />
       <Grup />
+      <SorotanSection />
       <InspirasiSection />
       <Proses />
       <Faq />
+      <Kutipan />
       <Kontak />
     </>
   );

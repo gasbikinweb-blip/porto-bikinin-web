@@ -1,208 +1,154 @@
 'use client';
 
-// Sorotan ala story Instagram: lingkaran sorotan + penampil story (progress bar, auto lanjut,
-// ketuk kiri/kanan, panah keyboard, Esc untuk tutup). Video tanpa suara, dikompres 480px.
+// Galeri video desain per kategori (kamar tidur, kitchen set, dll) dari sorotan Instagram.
+// Tab kategori, satu video besar di depan, sisanya grid. Klik = pop-up: galeri di kiri, penjelasan di kanan.
 import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { DetailModal } from './DetailModal';
+import { WhatsAppIcon } from './icons';
 import { sorotan } from '@/data/vema';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { siteConfig } from '@/lib/config';
 
-const IMAGE_MS = 5000;
+type Cat = (typeof sorotan)[number];
 
-function Viewer({ start, onClose }: { start: number; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [h, setH] = useState(start);
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const group = sorotan[h];
-  const item = group?.items[i];
-
-  useEffect(() => {
-    const d = ref.current;
-    if (d && !d.open) {
-      d.showModal();
-      document.documentElement.style.overflow = 'hidden';
-    }
-  }, []);
-
-  const next = useCallback(() => {
-    if (!group) return;
-    if (i < group.items.length - 1) setI(i + 1);
-    else if (h < sorotan.length - 1) {
-      setH(h + 1);
-      setI(0);
-    } else ref.current?.close();
-  }, [group, h, i]);
-
-  const prev = useCallback(() => {
-    if (i > 0) setI(i - 1);
-    else if (h > 0) {
-      const ph = sorotan[h - 1];
-      setH(h - 1);
-      setI((ph?.items.length ?? 1) - 1);
-    }
-  }, [h, i]);
-
-  // Foto: lanjut otomatis setelah 5 detik
-  useEffect(() => {
-    if (!item || item.type !== 'image' || paused) return;
-    const t = setTimeout(next, IMAGE_MS);
-    return () => clearTimeout(t);
-  }, [item, paused, next]);
-
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (paused) v.pause();
-    else void v.play().catch(() => {});
-  }, [paused, item]);
-
-  if (!group || !item) return null;
-
+function VideoModal({ cat, start, onClose }: { cat: Cat | null; start: number; onClose: () => void }) {
+  const images = (cat?.items ?? []).map((it, i) => ({
+    src: it.src,
+    thumb: it.poster,
+    video: it.type === 'video',
+    badge: it.type === 'video' ? 'Video' : undefined,
+    alt: `${cat?.name} – ${it.type === 'video' ? 'video' : 'gambar'} ${i + 1}`,
+  }));
+  const nVideo = images.filter((m) => m.video).length;
   return (
-    <dialog
-      ref={ref}
-      onClose={() => {
-        document.documentElement.style.overflow = '';
-        onClose();
-      }}
-      onClick={(e) => e.target === e.currentTarget && ref.current?.close()}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') next();
-        if (e.key === 'ArrowLeft') prev();
-        if (e.key === ' ') {
-          e.preventDefault();
-          setPaused((p) => !p);
-        }
-      }}
-      aria-label={`Sorotan ${group.name}`}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-black/95 p-0 text-white backdrop:bg-black/80"
-    >
-      <div className="flex h-full items-center justify-center gap-4 p-0 sm:p-6">
-        <button
-          type="button"
-          onClick={prev}
-          className="hidden size-12 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white/20 md:grid"
-        >
-          <span className="sr-only">Sebelumnya</span>
-          <span aria-hidden="true">←</span>
-        </button>
-
-        <div className="relative aspect-[9/16] h-full max-h-full w-full overflow-hidden bg-neutral-900 sm:h-[min(100%,56rem)] sm:w-auto sm:rounded-2xl">
-          {item.type === 'video' ? (
-            <video
-              key={item.src}
-              ref={videoRef}
-              src={item.src}
-              poster={item.poster}
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              onEnded={next}
-              className="absolute inset-0 size-full object-contain"
-            />
-          ) : (
-            <Image key={item.src} src={item.src} alt={`Sorotan ${group.name}`} fill sizes="(min-width: 640px) 32rem, 100vw" className="fade-swap object-contain" />
-          )}
-
-          {/* Progress & judul */}
-          <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/70 to-transparent p-3 pb-10">
-            <div className="flex gap-1">
-              {group.items.map((it, n) => (
-                <span key={it.src} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/30">
-                  <span
-                    key={`${h}-${i}-${n}`}
-                    className="block h-full origin-left bg-white"
-                    style={
-                      n < i
-                        ? { transform: 'scaleX(1)' }
-                        : n > i
-                          ? { transform: 'scaleX(0)' }
-                          : {
-                              animation: `story-fill ${it.type === 'image' ? IMAGE_MS / 1000 : 15}s linear forwards`,
-                              animationPlayState: paused ? 'paused' : 'running',
-                            }
-                    }
-                  />
+    <DetailModal key={`${cat?.slug}-${start}`} open={!!cat} onClose={onClose} images={images} initial={start} labelledBy="modal-video" portrait>
+      {cat && (
+        <>
+          <span className="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-text">{cat.name}</span>
+          <h3 id="modal-video" className="mt-4 font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.4rem)] leading-tight font-bold tracking-tight text-balance">
+            {cat.title}
+          </h3>
+          <p className="mt-4 leading-relaxed text-muted">{cat.text}</p>
+          <ul className="mt-5 grid gap-2.5 border-y border-line py-4 text-sm">
+            {cat.points.map((p) => (
+              <li key={p} className="flex gap-2.5">
+                <span aria-hidden="true" className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-accent text-[10px] text-accent-ink">
+                  ✓
                 </span>
-              ))}
-            </div>
-            <div className="mt-3 flex items-center gap-3">
-              <span className="relative size-9 overflow-hidden rounded-full ring-2 ring-[#ff6600]">
-                <Image src={group.items[0]!.poster} alt="" fill sizes="36px" className="object-cover" />
-              </span>
-              <p className="min-w-0 flex-1 truncate text-sm font-semibold">
-                {group.name} <span className="font-normal text-white/60">· vema.studio</span>
-              </p>
-              <button
-                type="button"
-                onClick={() => setPaused((p) => !p)}
-                className="grid size-10 place-items-center rounded-full bg-white/10 text-sm hover:bg-white/20"
-              >
-                <span className="sr-only">{paused ? 'Putar' : 'Jeda'}</span>
-                <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
-              </button>
-              <button type="button" onClick={() => ref.current?.close()} className="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20">
-                <span className="sr-only">Tutup</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Area ketuk kiri/kanan (HP) */}
-          <button type="button" onClick={prev} className="absolute top-24 bottom-0 left-0 w-1/3" tabIndex={-1} aria-hidden="true" />
-          <button type="button" onClick={next} className="absolute top-24 right-0 bottom-0 w-2/3" tabIndex={-1} aria-hidden="true" />
-        </div>
-
-        <button
-          type="button"
-          onClick={next}
-          className="hidden size-12 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white/20 md:grid"
-        >
-          <span className="sr-only">Berikutnya</span>
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    </dialog>
+                {p}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-muted">
+            {nVideo} video{images.length - nVideo ? ` · ${images.length - nVideo} gambar` : ''}. Gunakan panah atau gambar kecil untuk berpindah.
+          </p>
+          <a
+            href={buildWhatsAppLink(`Halo ${siteConfig.name}, saya melihat video desain ${cat.name.toLowerCase()} di website dan ingin konsultasi.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition hover:brightness-105 sm:w-auto"
+          >
+            <WhatsAppIcon className="size-5" />
+            Konsultasi desain {cat.name.toLowerCase()}
+            <span className="sr-only"> (tab baru)</span>
+          </a>
+        </>
+      )}
+    </DetailModal>
   );
 }
 
 export function SorotanSection() {
-  const [open, setOpen] = useState<number | null>(null);
-  return (
-    <section id="sorotan" className="wrap py-20 sm:py-28">
-      <div className="reveal flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="eyebrow">Sorotan</p>
-          <h2 className="h-section mt-4 max-w-2xl">Tur singkat desain kami</h2>
-        </div>
-        <p className="max-w-sm leading-relaxed text-muted">Video story dari Instagram, dikelompokkan per ruang. Ketuk untuk memutar.</p>
-      </div>
+  const [tab, setTab] = useState(sorotan[0]!.slug);
+  const [open, setOpen] = useState<{ slug: string; i: number } | null>(null);
+  const cur = sorotan.find((c) => c.slug === tab) ?? sorotan[0]!;
+  const vIdx = cur.items.findIndex((it) => it.type === 'video');
+  const fIdx = vIdx < 0 ? 0 : vIdx;
+  const f = cur.items[fIdx];
+  const total = sorotan.reduce((n, c) => n + c.items.filter((i) => i.type === 'video').length, 0);
 
-      <ul className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(min(100%,9rem),1fr))] gap-4 sm:gap-5">
-        {sorotan.map((g, n) => {
-          const first = g.items[0]!;
-          return (
-            <li key={g.slug}>
-              <button type="button" onClick={() => setOpen(n)} className="group block w-full text-left">
-                <span className="relative block aspect-[9/14] overflow-hidden rounded-2xl bg-surface-2 ring-1 ring-line">
-                  <Image src={first.poster} alt="" fill sizes="(min-width: 1024px) 14vw, 45vw" className="object-cover transition duration-700 group-hover:scale-105" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 grid size-9 place-items-center rounded-full bg-accent text-xs text-accent-ink shadow">▶</span>
-                  <span className="absolute inset-x-3 bottom-3 text-white">
-                    <span className="block font-display text-base leading-tight font-bold">{g.name}</span>
-                    <span className="mt-0.5 block text-xs text-white/75">{g.items.length} story</span>
-                  </span>
-                </span>
+  return (
+    <section id="sorotan" className="bg-ink text-white">
+      <div className="wrap py-20 sm:py-28">
+        <div className="reveal grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="eyebrow !text-white/55">Video desain</p>
+            <h2 className="h-section mt-4">
+              Tur singkat <span className="text-accent">desain kami</span>
+            </h2>
+          </div>
+          <p className="max-w-md leading-relaxed text-white/70 lg:justify-self-end">
+            {total} video dari sorotan Instagram, dikelompokkan per ruang. Pilih kategori, lalu tekan video untuk melihat lebih jelas beserta penjelasannya.
+          </p>
+        </div>
+
+        <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-10 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
+          <div className="flex w-max gap-2" role="tablist" aria-label="Kategori video">
+            {sorotan.map((c) => (
+              <button
+                key={c.slug}
+                type="button"
+                role="tab"
+                aria-selected={tab === c.slug}
+                onClick={() => setTab(c.slug)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 text-sm font-semibold whitespace-nowrap transition hover:border-accent aria-selected:border-accent aria-selected:bg-accent aria-selected:text-accent-ink"
+              >
+                {c.name}
+                <span className="text-xs opacity-70 tabular-nums">{c.items.length}</span>
               </button>
-            </li>
-          );
-        })}
-      </ul>
-      {open !== null && <Viewer start={open} onClose={() => setOpen(null)} />}
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-6">
+          {f && (
+            <button
+              type="button"
+              onClick={() => setOpen({ slug: cur.slug, i: fIdx })}
+              className="group relative block aspect-[9/14] overflow-hidden rounded-[1.5rem] bg-ink-2 text-left sm:aspect-[4/3] lg:aspect-auto lg:min-h-[36rem]"
+            >
+              {f.type === 'video' ? (
+                <video key={f.src} src={f.src} poster={f.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 size-full object-cover" />
+              ) : (
+                <Image src={f.poster} alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              )}
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-5 pt-24 sm:p-7 sm:pt-28">
+                <span className="block font-display text-[clamp(1.4rem,1.1rem+1vw,2.1rem)] leading-tight font-bold">{cur.title}</span>
+                <span className="mt-2 line-clamp-3 block max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">{cur.text}</span>
+                <span className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink">▶ Putar & lihat detail</span>
+              </span>
+            </button>
+          )}
+
+          <ul className="grid grid-cols-2 gap-3 self-start sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4">
+            {cur.items.map((it, i) =>
+              i === fIdx ? null : (
+                <li key={it.src}>
+                  <button
+                    type="button"
+                    onClick={() => setOpen({ slug: cur.slug, i })}
+                    className="group relative block aspect-[9/14] w-full overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-white/10"
+                  >
+                    <Image src={it.poster} alt={`${cur.name} ${i + 1}`} fill sizes="(min-width: 1280px) 12vw, (min-width: 640px) 30vw, 45vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                    {it.type === 'video' && (
+                      <span aria-hidden="true" className="absolute top-2 left-2 grid size-8 place-items-center rounded-full bg-accent text-[10px] text-accent-ink shadow">
+                        ▶
+                      </span>
+                    )}
+                  </button>
+                </li>
+              ),
+            )}
+            {cur.items.length === 1 && (
+              <li className="col-span-full rounded-2xl border border-dashed border-white/20 p-5 text-sm text-white/60">
+                Kategori ini berisi 1 video. Pilih kategori lain di atas untuk melihat lebih banyak.
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+      <VideoModal cat={open ? (sorotan.find((c) => c.slug === open.slug) ?? null) : null} start={open?.i ?? 0} onClose={() => setOpen(null)} />
     </section>
   );
 }

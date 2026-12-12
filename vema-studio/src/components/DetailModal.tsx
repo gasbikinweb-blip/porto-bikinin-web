@@ -5,7 +5,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export type ModalImage = { src: string; thumb: string; alt: string; badge?: string };
+export type ModalImage = { src: string; thumb: string; alt: string; badge?: string; video?: boolean };
 
 export function DetailModal({
   open,
@@ -78,7 +78,11 @@ export function DetailModal({
             {/* Galeri */}
             <div className="min-w-0 p-3 sm:p-4 md:sticky md:top-0 md:self-start md:p-5 md:pr-0">
               <div className={`relative overflow-hidden rounded-[1.25rem] bg-surface-2 ${portrait ? 'aspect-[4/5] md:aspect-auto md:h-[min(68dvh,46rem)]' : 'aspect-[4/3]'}`}>
-                <Image key={img.src} src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={`fade-swap ${portrait ? 'object-contain' : 'object-cover'}`} />
+                {img.video ? (
+                  <video key={img.src} src={img.src} poster={img.thumb} controls autoPlay playsInline aria-label={img.alt} className="fade-swap absolute inset-0 size-full bg-black object-contain" />
+                ) : (
+                  <Image key={img.src} src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className={`fade-swap ${portrait ? 'object-contain' : 'object-cover'}`} />
+                )}
                 <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1 text-xs text-white backdrop-blur">
                   {img.badge ? `${img.badge} · ` : ''}
                   {idx + 1}/{n}
@@ -114,7 +118,14 @@ export function DetailModal({
                       }`}
                     >
                       <Image src={im.thumb} alt="" fill sizes="72px" className="object-cover" />
-                      <span className="sr-only">Lihat foto {i + 1}</span>
+                      {im.video && (
+                        <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-black/30 text-xs text-white">
+                          ▶
+                        </span>
+                      )}
+                      <span className="sr-only">
+                        Lihat {im.video ? 'video' : 'foto'} {i + 1}
+                      </span>
                     </button>
                   ))}
                 </div>

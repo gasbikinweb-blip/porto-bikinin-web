@@ -24,7 +24,7 @@ export const navLinks = [
   { href: '#tentang', label: 'Tentang' },
   { href: '#karya', label: 'Karya' },
   { href: '#layanan', label: 'Layanan' },
-  { href: '#sorotan', label: 'Sorotan' },
+  { href: '#sorotan', label: 'Video' },
   { href: '#proses', label: 'Proses' },
   { href: '#kontak', label: 'Kontak' },
 ] as const;
@@ -203,10 +203,69 @@ export const inspirasi = [
 
 export const testimoni = posts.De3KwHMSsY8;
 
-/** Sorotan (highlight story Instagram), urutan tampil */
+// Galeri video per kategori (dari sorotan Instagram). Penjelasan bersifat umum dan menggambarkan isi videonya,
+// tanpa angka, nama, atau klaim yang tidak bisa dibuktikan. TODO: minta pemilik mengecek.
+const videoInfo: Record<string, { name: string; title: string; text: string; points: string[] }> = {
+  'kamar-tidur': {
+    name: 'Kamar tidur',
+    title: 'Kamar tidur yang tenang dan rapi',
+    text: 'Pilihan desain kamar tidur dari yang minimalis sampai kamar anak bertema. Penataan tempat tidur, lemari, meja, dan pencahayaan dibuat agar ruang terasa lega dan nyaman untuk istirahat.',
+    points: ['Kamar utama & kamar anak', 'Lemari & meja menyatu dengan desain', 'Pilihan konsep "this or that" untuk dibandingkan'],
+  },
+  'kitchen-set': {
+    name: 'Kitchen set',
+    title: 'Kitchen set yang enak dipakai memasak',
+    text: 'Desain dapur dan kitchen set dengan alur kerja yang efisien: area simpan, area masak, dan area cuci ditata supaya praktis dan tetap bersih dilihat.',
+    points: ['Kabinet atas & bawah sesuai ukuran dapur', 'Kombinasi warna putih, kayu, hingga abu', 'Bisa dilanjutkan pengerjaannya bersama grup Vema'],
+  },
+  'ruang-makan': {
+    name: 'Ruang makan',
+    title: 'Ruang makan untuk berkumpul',
+    text: 'Desain ruang makan yang hangat untuk keluarga, dari meja makan, pencahayaan gantung, sampai dekorasi dinding yang serasi dengan ruang di sekitarnya.',
+    points: ['Penataan meja & kursi makan', 'Lampu gantung sebagai titik fokus', 'Menyatu dengan dapur atau ruang keluarga'],
+  },
+  'backdrop-tv': {
+    name: 'Backdrop TV',
+    title: 'Backdrop TV yang membuat ruang naik kelas',
+    text: 'Dinding TV dirancang sebagai pusat perhatian ruang keluarga, lengkap dengan rak, kabinet, dan permainan material agar rapi sekaligus fungsional.',
+    points: ['Rak & kabinet penyimpanan', 'Panel dinding dan pencahayaan', 'Dari desain sampai hasil jadi'],
+  },
+  'vila-mojokerto': {
+    name: 'Vila Mojokerto',
+    title: 'Interior vila di Mojokerto',
+    text: 'Tur visual interior sebuah vila di Mojokerto dengan nuansa klasik yang elegan: panel dinding, tirai, dan perabot yang dipilih untuk suasana mewah namun tetap hangat.',
+    points: ['Nuansa klasik elegan', 'Panel dinding & detail dekoratif', 'Visual 3D per ruang'],
+  },
+  apotek: {
+    name: 'Apotek',
+    title: 'Desain interior apotek',
+    text: 'Interior apotek yang bersih dan mudah dikenali: rak obat tertata, meja layanan yang jelas, dan warna brand yang konsisten agar pelanggan nyaman.',
+    points: ['Rak display tertata', 'Meja layanan & ruang konsultasi', 'Warna sesuai identitas usaha'],
+  },
+  'kamar-mandi': {
+    name: 'Kamar mandi',
+    title: 'Kamar mandi yang bersih dan praktis',
+    text: 'Desain kamar mandi dengan pembagian area basah dan kering, kabinet wastafel, serta pilihan keramik yang membuat ruang kecil terasa lebih luas.',
+    points: ['Area basah & kering', 'Kabinet wastafel', 'Pemilihan keramik & warna'],
+  },
+  'ruang-tamu': {
+    name: 'Ruang tamu',
+    title: 'Ruang tamu yang menyambut',
+    text: 'Pilihan konsep ruang tamu untuk dibandingkan, dari penataan sofa, rak, sampai warna dinding yang membuat tamu betah.',
+    points: ['Perbandingan dua konsep', 'Penataan sofa & rak'],
+  },
+  tangga: {
+    name: 'Tangga',
+    title: 'Ruang bawah tangga yang berguna',
+    text: 'Ruang di bawah tangga dimanfaatkan menjadi rak dan area simpan, sehingga tidak ada sudut rumah yang terbuang.',
+    points: ['Rak & lemari bawah tangga', 'Hemat ruang'],
+  },
+};
+
+/** Sorotan (highlight story Instagram) per kategori, urutan tampil */
 export const sorotan = ['kamar-tidur', 'kitchen-set', 'ruang-makan', 'backdrop-tv', 'vila-mojokerto', 'apotek', 'kamar-mandi', 'ruang-tamu', 'tangga']
-  .map((k) => ({ slug: k, ...highlights[k]! }))
-  .filter((h) => h.items?.length);
+  .filter((k) => highlights[k]?.items.length)
+  .map((k) => ({ slug: k, ...videoInfo[k]!, items: highlights[k]!.items }));
 
 export const services = [
   {
