@@ -3,8 +3,12 @@ import { Hero } from '@/components/Hero';
 import { JsonLd } from '@/components/JsonLd';
 import { ProdukSection } from '@/components/ProdukSection';
 import { SorotanSection } from '@/components/SorotanSection';
+import { TentangSection } from '@/components/TentangSection';
+import { TestimoniSection } from '@/components/TestimoniSection';
+import { WorkshopSection } from '@/components/WorkshopSection';
 import { WaComposer } from '@/components/WaComposer';
-import { faqs, products, site, steps } from '@/data/nvlw';
+import { faqs, products, site, sorotan, steps, workshop } from '@/data/nvlw';
+import { WhatsAppIcon } from '@/components/icons';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
@@ -70,22 +74,60 @@ function Kutipan() {
   );
 }
 
+// Foto tiap langkah diambil dari aset nyata (produk, workshop, test produk, pengiriman)
+function stepImage(i: number) {
+  const fromStory = (slug: string) => [...workshop, ...sorotan].find((x) => x.slug === slug)?.items.find((it) => it.type === 'image')?.poster
+    ?? [...workshop, ...sorotan].find((x) => x.slug === slug)?.items[0]?.poster;
+  const product = (slug: string) => products.find((p) => p.slug === slug)?.media.find((m) => m.type === 'image')?.thumb;
+  return [product('wishbone-chair'), product('hiroshima-chair'), fromStory('prosess'), fromStory('test-produk'), fromStory('shipping')][i];
+}
+
 function Proses() {
   return (
     <section id="proses" className="wrap py-20 sm:py-28">
-      <div className="reveal max-w-2xl">
-        <p className="eyebrow">Cara pesan</p>
-        <h2 className="h-section mt-4">Lima langkah, semuanya lewat WhatsApp</h2>
+      <div className="reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-end">
+        <div>
+          <p className="eyebrow">Cara pesan</p>
+          <h2 className="h-section mt-4">Lima langkah mudah, semuanya lewat WhatsApp</h2>
+        </div>
+        <p className="text-[1.05rem] leading-relaxed text-muted">Tidak perlu daftar akun atau isi formulir panjang. Cukup kirim pesan, tim kami yang membantu sampai barang tiba.</p>
       </div>
-      <ol className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-        {steps.map((s, i) => (
-          <li key={s.title} className="reveal relative border-t-2 border-ink pt-5 dark:border-accent">
-            <span className="font-display text-[clamp(2.2rem,1.6rem+1.6vw,3.2rem)] leading-none text-accent-text">{String(i + 1).padStart(2, '0')}</span>
-            <h3 className="mt-3 text-lg font-bold">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
-          </li>
-        ))}
+      <ol className="relative mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 xl:gap-5">
+        <span aria-hidden="true" className="absolute top-7 right-[10%] left-[10%] hidden border-t-2 border-dashed border-line lg:block" />
+        {steps.map((s, i) => {
+          const img = stepImage(i);
+          return (
+            <li key={s.title} className="reveal group relative flex flex-col">
+              <span className="relative z-10 grid size-14 place-items-center rounded-full bg-ink font-display text-xl text-gold ring-8 ring-background dark:bg-accent dark:text-accent-ink">
+                {i + 1}
+              </span>
+              <div className="mt-5 flex flex-1 flex-col overflow-hidden rounded-[1.25rem] bg-surface ring-1 ring-line transition duration-500 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/10">
+                {img && (
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
+                    <Image src={img} alt="" fill sizes="(min-width: 1024px) 18vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition duration-700 group-hover:scale-105" />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-[1.4rem] leading-tight">{s.title}</h3>
+                  <p className="mt-2 text-[0.98rem] leading-relaxed text-muted">{s.text}</p>
+                </div>
+              </div>
+            </li>
+          );
+        })}
       </ol>
+      <div className="reveal mt-12 flex flex-col items-start gap-4 rounded-[1.5rem] bg-ink p-6 text-[#f1ebe1] sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <p className="font-display text-[clamp(1.3rem,1.1rem+0.8vw,1.9rem)]">Mulai dari langkah pertama sekarang?</p>
+        <a
+          href={buildWhatsAppLink(generalMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-14 items-center gap-3 rounded-full bg-wa px-7 text-base font-semibold text-white transition hover:brightness-110"
+        >
+          <WhatsAppIcon className="size-6" />
+          Chat WhatsApp<span className="sr-only"> (tab baru)</span>
+        </a>
+      </div>
     </section>
   );
 }
@@ -204,8 +246,11 @@ export default function Home() {
         }}
       />
       <Hero />
+      <TentangSection />
       <ProdukSection />
       <Ikonik />
+      <WorkshopSection />
+      <TestimoniSection />
       <Kutipan />
       <SorotanSection />
       <Proses />

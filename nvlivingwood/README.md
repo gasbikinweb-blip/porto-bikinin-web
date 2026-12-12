@@ -14,7 +14,7 @@ Next.js 16 (App Router, `output: 'export'`), TypeScript strict, Tailwind CSS v4.
 npm install
 npm run dev                          # pengembangan
 npm run build                        # hasil statis di out/
-python scripts/nvlw-assets/build.py  # olah ulang foto & video dari "assets nvlivingwood/" (butuh Pillow & ffmpeg)
+python scripts/nvlw-assets/build.py  # olah ulang foto & video dari "assets nvlivingwood/" (butuh Pillow & ffmpeg; video dipertahankan suaranya)
 ```
 
 ## Struktur konten

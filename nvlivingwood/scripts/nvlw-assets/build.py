@@ -1,6 +1,6 @@
 # Olah aset Instagram @nvlivingwood ("assets nvlivingwood/nvlivingwood", tidak di-commit) menjadi file web:
-#   post  : foto -> public/produk/<kode>/NN.webp (1080) + NN-thumb.webp (480); video -> NN.mp4 (540px, maks 20 dtk, tanpa audio) + poster
-#   sorotan: public/sorotan/<slug>/NN.(webp|mp4) (480px, maks 15 dtk)
+#   post  : foto -> public/produk/<kode>/NN.webp (1080) + NN-thumb.webp (480); video -> NN.mp4 (540px, maks 20 dtk, audio AAC mono 64k) + poster
+#   sorotan: public/sorotan/<slug>/NN.(webp|mp4) (480px, maks 15 dtk, audio dipertahankan bila ada)
 # lalu menulis src/data/media.generated.ts. Jalankan: python scripts/nvlw-assets/build.py
 import os, re, json, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -13,9 +13,13 @@ for d in ('produk', 'sorotan'):
     shutil.rmtree(os.path.join(PUB, d), ignore_errors=True)
 
 jobs = []
+def has_audio(src):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', src], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
 def video(src, dst_noext, width, maxs):
     def run():
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-t', str(maxs), '-an', '-vf', f"scale='min({width},iw)':-2",
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-t', str(maxs), '-c:a', 'aac', '-b:a', '64k', '-ac', '1', '-vf', f"scale='min({width},iw)':-2",
                         '-c:v', 'libx264', '-crf', '30', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', dst_noext + '.mp4'], check=False)
         jpg = dst_noext + '.jpg'
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0.5', '-i', src, '-frames:v', '1', '-vf', f"scale='min({width},iw)':-2", jpg])
@@ -43,7 +47,7 @@ for folder in sorted(os.listdir(SRC)):
             src = os.path.join(path, f); base = f'{n:02d}'
             if f.lower().endswith('.mp4'):
                 video(src, os.path.join(out, base), 480, 15)
-                items.append({'type': 'video', 'src': f'/sorotan/{slug}/{base}.mp4', 'poster': f'/sorotan/{slug}/{base}.webp'})
+                items.append({'type': 'video', 'src': f'/sorotan/{slug}/{base}.mp4', 'poster': f'/sorotan/{slug}/{base}.webp', 'audio': has_audio(src)})
             else:
                 im = ImageOps.exif_transpose(Image.open(src)).convert('RGB'); im.thumbnail((720, 1280))
                 im.save(os.path.join(out, base + '.webp'), quality=76)
@@ -57,7 +61,7 @@ for folder in sorted(os.listdir(SRC)):
             src = os.path.join(path, f); base = f'{n:02d}'
             if f.lower().endswith('.mp4'):
                 video(src, os.path.join(out, base), 540, 20)
-                media.append({'type': 'video', 'src': f'/produk/{code}/{base}.mp4', 'thumb': f'/produk/{code}/{base}.webp'})
+                media.append({'type': 'video', 'src': f'/produk/{code}/{base}.mp4', 'thumb': f'/produk/{code}/{base}.webp', 'audio': has_audio(src)})
             else:
                 im = ImageOps.exif_transpose(Image.open(src)).convert('RGB')
                 big = im.copy(); big.thumbnail((1080, 1600)); big.save(os.path.join(out, base + '.webp'), quality=80)
@@ -68,12 +72,12 @@ for folder in sorted(os.listdir(SRC)):
         link = re.search(r'Link\s*: (\S+)', cap).group(1)
         posts[code] = {'date': date, 'link': link, 'media': media}
 
-with ThreadPoolExecutor(max_workers=6) as ex:
+with ThreadPoolExecutor(max_workers=4) as ex:
     list(ex.map(lambda j: j(), jobs))
 
 ts = ('// DIBUAT OTOMATIS oleh scripts/nvlw-assets/build.py dari aset Instagram @nvlivingwood. Jangan diedit manual.\n\n'
-      'export type Media = { type: "image" | "video"; src: string; thumb: string };\n'
-      'export type HighlightItem = { type: "image" | "video"; src: string; poster: string };\n\n'
+      'export type Media = { type: "image" | "video"; src: string; thumb: string; audio?: boolean };\n'
+      'export type HighlightItem = { type: "image" | "video"; src: string; poster: string; audio?: boolean };\n\n'
       f'export const posts: Record<string, {{ date: string; link: string; media: Media[] }}> = {json.dumps(posts, indent=2)};\n\n'
       f'export const highlights: Record<string, {{ name: string; items: HighlightItem[] }}> = {json.dumps(highlights, indent=2, ensure_ascii=False)};\n')
 open(os.path.join(ROOT, 'src', 'data', 'media.generated.ts'), 'w', encoding='utf8').write(ts)

@@ -1,14 +1,14 @@
 // Hero: panel teal tua seperti logo, judul serif besar, kolase 3 foto produk + video workshop,
 // lalu pita foto produk yang terus bergeser.
 import Image from 'next/image';
-import { products, site, sorotan } from '@/data/nvlw';
+import { products, site, sorotan, workshop } from '@/data/nvlw';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
 const covers = products.map((p) => ({ slug: p.slug, name: p.name, img: p.media.find((m) => m.type === 'image') })).filter((c) => c.img);
 const pick = (slug: string) => covers.find((c) => c.slug === slug) ?? covers[0]!;
-const workshopVideo = sorotan.find((s) => s.slug === 'workshop')?.items.find((i) => i.type === 'video');
+const workshopVideo = workshop[0]?.items.find((i) => i.type === 'video');
 const totalFoto = products.reduce((n, p) => n + p.media.filter((m) => m.type === 'image').length, 0);
-const totalVideo = products.reduce((n, p) => n + p.media.filter((m) => m.type === 'video').length, 0) + sorotan.reduce((n, s) => n + s.items.filter((i) => i.type === 'video').length, 0);
+const totalVideo = products.reduce((n, p) => n + p.media.filter((m) => m.type === 'video').length, 0) + [...sorotan, ...workshop].reduce((n, s) => n + s.items.filter((i) => i.type === 'video').length, 0);
 
 function Tile({ slug, className, sizes, eager }: { slug: string; className: string; sizes: string; eager?: boolean }) {
   const c = pick(slug);
@@ -80,7 +80,7 @@ export function Hero() {
           <Tile slug="wishbone-chair" className="row-span-2 aspect-[3/4.4] sm:aspect-auto" sizes="(min-width: 1024px) 26vw, 50vw" eager />
           <Tile slug="sofa-311-coffee-table" className="aspect-square sm:aspect-[4/3.4]" sizes="(min-width: 1024px) 26vw, 50vw" eager />
           {workshopVideo ? (
-            <a href="#sorotan" className="relative block overflow-hidden rounded-[1.25rem] bg-ink-2">
+            <a href="#workshop" className="relative block overflow-hidden rounded-[1.25rem] bg-ink-2">
               <video src={workshopVideo.src} poster={workshopVideo.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" className="absolute inset-0 size-full object-cover" />
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-3 pt-10 text-sm font-medium text-white">
                 <span aria-hidden="true" className="mr-1.5 inline-block size-2 rounded-full bg-gold" />

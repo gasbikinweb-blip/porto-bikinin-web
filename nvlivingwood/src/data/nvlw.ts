@@ -14,7 +14,10 @@ export const site = {
 } as const;
 
 export const navLinks = [
+  { href: '#tentang', label: 'Tentang' },
   { href: '#koleksi', label: 'Koleksi' },
+  { href: '#workshop', label: 'Workshop' },
+  { href: '#testimoni', label: 'Testimoni' },
   { href: '#sorotan', label: 'Sorotan' },
   { href: '#proses', label: 'Cara pesan' },
   { href: '#kontak', label: 'Kontak' },
@@ -209,34 +212,123 @@ export const products: ProductFull[] = list.map((p) => {
   return { ...p, media, link: ps[0]?.link ?? site.instagram, date };
 });
 
-const highlightOrder = ['workshop', 'prosess', 'test-produk', 'shipping', 'testimoni', 'project-home', 'office', 'visit', 'activity', 'ifex-26', 'malaysia', 'afrika-selatan', 'license', 'kayu'];
-const highlightNames: Record<string, string> = {
-  workshop: 'Workshop',
-  prosess: 'Proses',
-  'test-produk': 'Test produk',
-  shipping: 'Pengiriman',
-  testimoni: 'Testimoni',
-  'project-home': 'Project home',
-  office: 'Office',
-  visit: 'Kunjungan',
-  activity: 'Aktivitas',
-  'ifex-26': 'IFEX 2026',
-  malaysia: 'Malaysia',
-  'afrika-selatan': 'Afrika Selatan',
-  license: 'Legalitas',
-  kayu: 'Kayu',
-};
+// Penjelasan tiap sorotan. Kalimat umum yang menggambarkan isi foto/video, tanpa angka, nama,
+// atau klaim yang tidak bisa dibuktikan. TODO: minta pemilik mengecek & melengkapi.
+type Story = { slug: string; name: string; title: string; text: string; points: string[] };
+const stories: Story[] = [
+  {
+    slug: 'workshop',
+    name: 'Workshop',
+    title: 'Workshop kami di Troso, Jepara',
+    text: 'Di sinilah setiap furniture NV Living Wood dibuat. Tim pengrajin kami mengerjakan kayu jati dari bentuk kasar sampai menjadi kursi, sofa, dan meja yang siap dipakai.',
+    points: ['Dikerjakan langsung oleh tim pengrajin kami', 'Kayu jati diolah di workshop sendiri', 'Pesanan custom dikerjakan sesuai ukuran yang disepakati'],
+  },
+  {
+    slug: 'prosess',
+    name: 'Proses produksi',
+    title: 'Dari kayu jati sampai siap dikirim',
+    text: 'Setiap produk melewati beberapa tahap: pembentukan komponen, perakitan rangka, penghalusan, finishing, lalu pemasangan jok atau anyaman rotan sesuai model.',
+    points: ['Pembentukan & perakitan rangka', 'Penghalusan permukaan sebelum finishing', 'Pemasangan jok kain atau anyaman rotan'],
+  },
+  {
+    slug: 'test-produk',
+    name: 'Test produk',
+    title: 'Dicoba dulu sebelum dikirim',
+    text: 'Sebelum dikemas, produk dicek dan dicoba langsung oleh tim kami untuk memastikan kokoh, nyaman diduduki, dan rapi finishingnya.',
+    points: ['Cek kekokohan rangka', 'Cek kenyamanan duduk', 'Cek kerapian finishing & jok'],
+  },
+  {
+    slug: 'shipping',
+    name: 'Pengiriman',
+    title: 'Dikemas rapi, dikirim ke tujuan',
+    text: 'Furniture dikemas dengan pelindung agar aman di perjalanan, lalu dimuat untuk dikirim ke alamat pelanggan.',
+    points: ['Dikemas dengan pelindung', 'Pemuatan barang didokumentasikan', 'Detail ekspedisi dibahas saat pemesanan'],
+  },
+  {
+    slug: 'project-home',
+    name: 'Project home',
+    title: 'Furniture kami di rumah pelanggan',
+    text: 'Contoh furniture NV Living Wood setelah terpasang di rumah, menyatu dengan ruang dan dekorasi pemiliknya.',
+    points: ['Hasil nyata setelah terpasang', 'Bisa jadi inspirasi penataan ruang'],
+  },
+  {
+    slug: 'office',
+    name: 'Office',
+    title: 'Kantor & showroom',
+    text: 'Tempat kami menerima tamu dan menampilkan sebagian koleksi. Silakan kabari lewat WhatsApp sebelum berkunjung.',
+    points: [`Showroom: ${site.showroom}`, 'Kabari dulu sebelum datang'],
+  },
+  {
+    slug: 'visit',
+    name: 'Kunjungan',
+    title: 'Kunjungan ke workshop',
+    text: 'Pelanggan dan rekan bisnis yang datang untuk melihat langsung proses pembuatan dan kualitas kayu jati kami.',
+    points: ['Melihat proses pembuatan secara langsung', 'Diskusi model & ukuran di tempat'],
+  },
+  {
+    slug: 'activity',
+    name: 'Aktivitas',
+    title: 'Keseharian tim NV Living Wood',
+    text: 'Potret kegiatan sehari-hari tim kami, dari workshop sampai persiapan pesanan.',
+    points: ['Dokumentasi kegiatan tim'],
+  },
+  {
+    slug: 'ifex-26',
+    name: 'IFEX 2026',
+    title: 'Di pameran IFEX 2026',
+    text: 'Dokumentasi kami di IFEX 2026, pameran furniture dan kerajinan internasional di Indonesia.',
+    points: ['Pameran furniture internasional', 'Bertemu pelaku industri furniture'],
+  },
+  {
+    slug: 'malaysia',
+    name: 'Malaysia',
+    title: 'Bersama pelanggan dari Malaysia',
+    text: 'Dokumentasi pesanan dan kerja sama NV Living Wood dengan pelanggan dari Malaysia.',
+    points: ['Melayani pesanan luar negeri'],
+  },
+  {
+    slug: 'afrika-selatan',
+    name: 'Afrika Selatan',
+    title: 'Bersama pelanggan dari Afrika Selatan',
+    text: 'Dokumentasi pesanan dan kerja sama NV Living Wood dengan pelanggan dari Afrika Selatan.',
+    points: ['Melayani pesanan luar negeri'],
+  },
+  {
+    slug: 'license',
+    name: 'Legalitas',
+    title: 'Legalitas usaha',
+    text: 'Dokumen legalitas usaha NV Living Wood.',
+    points: ['Usaha terdaftar'],
+  },
+  {
+    slug: 'kayu',
+    name: 'Kayu jati',
+    title: 'Bahan utama: kayu jati',
+    text: 'Kayu jati dipilih karena kuat, tahan lama, dan seratnya indah. Inilah bahan dasar hampir semua produk kami.',
+    points: ['Kuat & tahan lama', 'Serat kayu yang khas'],
+  },
+];
 
-export const sorotan = [...highlightOrder, ...Object.keys(highlights).filter((k) => !highlightOrder.includes(k))]
-  .filter((k) => highlights[k]?.items.length)
-  .map((k) => ({ slug: k, name: highlightNames[k] ?? highlights[k]!.name, items: highlights[k]!.items }));
+const withItems = (st: Story) => ({ ...st, items: highlights[st.slug]?.items ?? [] });
+
+/** Galeri workshop: gabungan sorotan Workshop & Proses */
+export const workshop = ['workshop', 'prosess', 'test-produk'].map((k) => stories.find((x) => x.slug === k)!).map(withItems);
+
+/** Sorotan lainnya (tanpa workshop, proses, test produk & testimoni yang punya section sendiri) */
+export const sorotan = stories
+  .filter((st) => !['workshop', 'prosess', 'test-produk'].includes(st.slug))
+  .map(withItems)
+  .filter((st) => st.items.length);
+
+/** Testimoni: tangkapan layar chat & bukti transfer dari sorotan Instagram (dipublikasikan sendiri oleh NV Living Wood) */
+export const testimoni = highlights.testimoni?.items ?? [];
 
 export const steps = [
   { title: 'Pilih model', text: 'Pilih model dari koleksi atau kirim foto referensi desain Anda.' },
   { title: 'Konsultasi', text: 'Diskusikan ukuran, finishing, dan kain jok lewat WhatsApp.' },
   { title: 'Produksi', text: 'Dikerjakan pengrajin kayu jati di workshop kami di Jepara.' },
-  { title: 'Cek kualitas', text: 'Produk dicek sebelum dikemas, seperti di sorotan "Test produk".' },
-  { title: 'Kirim', text: 'Dikemas dan dikirim ke alamat Anda. Lihat sorotan "Pengiriman".' },
+  { title: 'Cek kualitas', text: 'Produk dicoba dan dicek sebelum dikemas.' },
+  { title: 'Kirim', text: 'Dikemas rapi lalu dikirim ke alamat Anda.' },
 ] as const;
 
 export const faqs = [

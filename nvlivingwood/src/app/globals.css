@@ -61,6 +61,8 @@
 }
 
 html {
+  /* Dasar 17px: lebih nyaman dibaca, terutama untuk pengunjung yang lebih senior */
+  font-size: 106.25%;
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
   -webkit-text-size-adjust: 100%;
@@ -114,7 +116,7 @@ body {
 }
 
 .eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;

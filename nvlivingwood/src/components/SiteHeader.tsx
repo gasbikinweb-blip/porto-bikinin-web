@@ -40,14 +40,14 @@ export function SiteHeader() {
         <a href="#beranda" className="flex min-h-11 items-center" aria-label="NV Living Wood, ke atas">
           <Logo className="h-10 sm:h-11 [&_.leading-none]:hidden min-[360px]:[&_.leading-none]:block" />
         </a>
-        <nav aria-label="Menu utama" className="hidden lg:block">
+        <nav aria-label="Menu utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   aria-current={active === l.href ? 'location' : undefined}
-                  className="flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground aria-[current=location]:bg-foreground aria-[current=location]:text-background"
+                  className="relative flex min-h-11 items-center px-3 text-[0.95rem] font-medium text-muted transition-colors after:absolute after:inset-x-3 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100 aria-[current=location]:font-semibold aria-[current=location]:text-foreground aria-[current=location]:after:scale-x-100"
                 >
                   {l.label}
                 </a>
@@ -71,7 +71,7 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="menu-hp"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 place-items-center rounded-full border border-line lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-line xl:hidden"
           >
             <span className="sr-only">{open ? 'Tutup menu' : 'Buka menu'}</span>
             <svg
@@ -88,7 +88,7 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
-      <nav id="menu-hp" aria-label="Menu HP" hidden={!open} className="border-t border-line lg:hidden">
+      <nav id="menu-hp" aria-label="Menu HP" hidden={!open} className="border-t border-line xl:hidden">
         <ul className="wrap py-2">
           {navLinks.map((l, i) => (
             <li key={l.href}>

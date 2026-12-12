@@ -1,7 +1,7 @@
 // DIBUAT OTOMATIS oleh scripts/nvlw-assets/build.py dari aset Instagram @nvlivingwood. Jangan diedit manual.
 
-export type Media = { type: "image" | "video"; src: string; thumb: string };
-export type HighlightItem = { type: "image" | "video"; src: string; poster: string };
+export type Media = { type: "image" | "video"; src: string; thumb: string; audio?: boolean };
+export type HighlightItem = { type: "image" | "video"; src: string; poster: string; audio?: boolean };
 
 export const posts: Record<string, { date: string; link: string; media: Media[] }> = {
   "DVAhmwLkkby": {
@@ -22,7 +22,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DVAiJGGElwQ/01.mp4",
-        "thumb": "/produk/DVAiJGGElwQ/01.webp"
+        "thumb": "/produk/DVAiJGGElwQ/01.webp",
+        "audio": true
       }
     ]
   },
@@ -60,7 +61,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DVDCob4ktcS/01.mp4",
-        "thumb": "/produk/DVDCob4ktcS/01.webp"
+        "thumb": "/produk/DVDCob4ktcS/01.webp",
+        "audio": true
       }
     ]
   },
@@ -108,7 +110,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DVFkZFREgZc/01.mp4",
-        "thumb": "/produk/DVFkZFREgZc/01.webp"
+        "thumb": "/produk/DVFkZFREgZc/01.webp",
+        "audio": true
       }
     ]
   },
@@ -156,7 +159,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DVImJvRkv3O/01.mp4",
-        "thumb": "/produk/DVImJvRkv3O/01.webp"
+        "thumb": "/produk/DVImJvRkv3O/01.webp",
+        "audio": true
       }
     ]
   },
@@ -204,7 +208,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DVKtFYwknc6/01.mp4",
-        "thumb": "/produk/DVKtFYwknc6/01.webp"
+        "thumb": "/produk/DVKtFYwknc6/01.webp",
+        "audio": true
       }
     ]
   },
@@ -247,7 +252,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DVfezHekj9C/01.mp4",
-        "thumb": "/produk/DVfezHekj9C/01.webp"
+        "thumb": "/produk/DVfezHekj9C/01.webp",
+        "audio": true
       }
     ]
   },
@@ -300,7 +306,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DVprSBFEgEJ/01.mp4",
-        "thumb": "/produk/DVprSBFEgEJ/01.webp"
+        "thumb": "/produk/DVprSBFEgEJ/01.webp",
+        "audio": true
       }
     ]
   },
@@ -337,7 +344,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DV0e231kvhy/01.mp4",
-        "thumb": "/produk/DV0e231kvhy/01.webp"
+        "thumb": "/produk/DV0e231kvhy/01.webp",
+        "audio": true
       }
     ]
   },
@@ -370,7 +378,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DXvdbI7yTJH/01.mp4",
-        "thumb": "/produk/DXvdbI7yTJH/01.webp"
+        "thumb": "/produk/DXvdbI7yTJH/01.webp",
+        "audio": true
       }
     ]
   },
@@ -428,7 +437,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DX5-8hYy1xR/01.mp4",
-        "thumb": "/produk/DX5-8hYy1xR/01.webp"
+        "thumb": "/produk/DX5-8hYy1xR/01.webp",
+        "audio": true
       }
     ]
   },
@@ -486,7 +496,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DYTzmJIyvKM/01.mp4",
-        "thumb": "/produk/DYTzmJIyvKM/01.webp"
+        "thumb": "/produk/DYTzmJIyvKM/01.webp",
+        "audio": true
       }
     ]
   },
@@ -570,7 +581,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/Da1qtTmS0ce/01.mp4",
-        "thumb": "/produk/Da1qtTmS0ce/01.webp"
+        "thumb": "/produk/Da1qtTmS0ce/01.webp",
+        "audio": true
       }
     ]
   },
@@ -592,7 +604,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DbGEZUsS61g/01.mp4",
-        "thumb": "/produk/DbGEZUsS61g/01.webp"
+        "thumb": "/produk/DbGEZUsS61g/01.webp",
+        "audio": true
       }
     ]
   },
@@ -640,7 +653,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DcdFjKSAeVr/01.mp4",
-        "thumb": "/produk/DcdFjKSAeVr/01.webp"
+        "thumb": "/produk/DcdFjKSAeVr/01.webp",
+        "audio": true
       }
     ]
   },
@@ -712,7 +726,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/Dcuv7SKSv7J/01.mp4",
-        "thumb": "/produk/Dcuv7SKSv7J/01.webp"
+        "thumb": "/produk/Dcuv7SKSv7J/01.webp",
+        "audio": true
       }
     ]
   },
@@ -780,7 +795,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DdLN0_mSRn6/01.mp4",
-        "thumb": "/produk/DdLN0_mSRn6/01.webp"
+        "thumb": "/produk/DdLN0_mSRn6/01.webp",
+        "audio": true
       }
     ]
   },
@@ -849,7 +865,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/Dfd6fq5g3VL/01.mp4",
-        "thumb": "/produk/Dfd6fq5g3VL/01.webp"
+        "thumb": "/produk/Dfd6fq5g3VL/01.webp",
+        "audio": true
       }
     ]
   },
@@ -932,7 +949,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/DfoOeVZy0AJ/01.mp4",
-        "thumb": "/produk/DfoOeVZy0AJ/01.webp"
+        "thumb": "/produk/DfoOeVZy0AJ/01.webp",
+        "audio": true
       }
     ]
   },
@@ -994,7 +1012,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/Dfqi09JS7iq/01.mp4",
-        "thumb": "/produk/Dfqi09JS7iq/01.webp"
+        "thumb": "/produk/Dfqi09JS7iq/01.webp",
+        "audio": true
       }
     ]
   },
@@ -1114,7 +1133,8 @@ export const posts: Record<string, { date: string; link: string; media: Media[] 
       {
         "type": "video",
         "src": "/produk/Df1GqqfSyH6/01.mp4",
-        "thumb": "/produk/Df1GqqfSyH6/01.webp"
+        "thumb": "/produk/Df1GqqfSyH6/01.webp",
+        "audio": true
       }
     ]
   }
@@ -1137,12 +1157,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/activity/03.mp4",
-        "poster": "/sorotan/activity/03.webp"
+        "poster": "/sorotan/activity/03.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/activity/04.mp4",
-        "poster": "/sorotan/activity/04.webp"
+        "poster": "/sorotan/activity/04.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1217,7 +1239,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/activity/19.mp4",
-        "poster": "/sorotan/activity/19.webp"
+        "poster": "/sorotan/activity/19.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1227,7 +1250,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/activity/21.mp4",
-        "poster": "/sorotan/activity/21.webp"
+        "poster": "/sorotan/activity/21.webp",
+        "audio": false
       },
       {
         "type": "image",
@@ -1257,22 +1281,26 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/activity/27.mp4",
-        "poster": "/sorotan/activity/27.webp"
+        "poster": "/sorotan/activity/27.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/activity/28.mp4",
-        "poster": "/sorotan/activity/28.webp"
+        "poster": "/sorotan/activity/28.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/activity/29.mp4",
-        "poster": "/sorotan/activity/29.webp"
+        "poster": "/sorotan/activity/29.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/activity/30.mp4",
-        "poster": "/sorotan/activity/30.webp"
+        "poster": "/sorotan/activity/30.webp",
+        "audio": true
       }
     ]
   },
@@ -1292,7 +1320,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/afrika-selatan/03.mp4",
-        "poster": "/sorotan/afrika-selatan/03.webp"
+        "poster": "/sorotan/afrika-selatan/03.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1302,7 +1331,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/afrika-selatan/05.mp4",
-        "poster": "/sorotan/afrika-selatan/05.webp"
+        "poster": "/sorotan/afrika-selatan/05.webp",
+        "audio": true
       }
     ]
   },
@@ -1312,7 +1342,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/ifex-26/01.mp4",
-        "poster": "/sorotan/ifex-26/01.webp"
+        "poster": "/sorotan/ifex-26/01.webp",
+        "audio": true
       }
     ]
   },
@@ -1337,7 +1368,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/malaysia/01.mp4",
-        "poster": "/sorotan/malaysia/01.webp"
+        "poster": "/sorotan/malaysia/01.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1362,17 +1394,20 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/malaysia/06.mp4",
-        "poster": "/sorotan/malaysia/06.webp"
+        "poster": "/sorotan/malaysia/06.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/malaysia/07.mp4",
-        "poster": "/sorotan/malaysia/07.webp"
+        "poster": "/sorotan/malaysia/07.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/malaysia/08.mp4",
-        "poster": "/sorotan/malaysia/08.webp"
+        "poster": "/sorotan/malaysia/08.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1422,12 +1457,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/malaysia/18.mp4",
-        "poster": "/sorotan/malaysia/18.webp"
+        "poster": "/sorotan/malaysia/18.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/malaysia/19.mp4",
-        "poster": "/sorotan/malaysia/19.webp"
+        "poster": "/sorotan/malaysia/19.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1437,7 +1474,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/malaysia/21.mp4",
-        "poster": "/sorotan/malaysia/21.webp"
+        "poster": "/sorotan/malaysia/21.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1452,22 +1490,26 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/office/01.mp4",
-        "poster": "/sorotan/office/01.webp"
+        "poster": "/sorotan/office/01.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/office/02.mp4",
-        "poster": "/sorotan/office/02.webp"
+        "poster": "/sorotan/office/02.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/office/03.mp4",
-        "poster": "/sorotan/office/03.webp"
+        "poster": "/sorotan/office/03.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/office/04.mp4",
-        "poster": "/sorotan/office/04.webp"
+        "poster": "/sorotan/office/04.webp",
+        "audio": false
       },
       {
         "type": "image",
@@ -1482,7 +1524,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/project-home/01.mp4",
-        "poster": "/sorotan/project-home/01.webp"
+        "poster": "/sorotan/project-home/01.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1497,42 +1540,50 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/prosess/01.mp4",
-        "poster": "/sorotan/prosess/01.webp"
+        "poster": "/sorotan/prosess/01.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/02.mp4",
-        "poster": "/sorotan/prosess/02.webp"
+        "poster": "/sorotan/prosess/02.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/03.mp4",
-        "poster": "/sorotan/prosess/03.webp"
+        "poster": "/sorotan/prosess/03.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/04.mp4",
-        "poster": "/sorotan/prosess/04.webp"
+        "poster": "/sorotan/prosess/04.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/05.mp4",
-        "poster": "/sorotan/prosess/05.webp"
+        "poster": "/sorotan/prosess/05.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/06.mp4",
-        "poster": "/sorotan/prosess/06.webp"
+        "poster": "/sorotan/prosess/06.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/07.mp4",
-        "poster": "/sorotan/prosess/07.webp"
+        "poster": "/sorotan/prosess/07.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/08.mp4",
-        "poster": "/sorotan/prosess/08.webp"
+        "poster": "/sorotan/prosess/08.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1542,47 +1593,56 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/prosess/10.mp4",
-        "poster": "/sorotan/prosess/10.webp"
+        "poster": "/sorotan/prosess/10.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/11.mp4",
-        "poster": "/sorotan/prosess/11.webp"
+        "poster": "/sorotan/prosess/11.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/12.mp4",
-        "poster": "/sorotan/prosess/12.webp"
+        "poster": "/sorotan/prosess/12.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/13.mp4",
-        "poster": "/sorotan/prosess/13.webp"
+        "poster": "/sorotan/prosess/13.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/14.mp4",
-        "poster": "/sorotan/prosess/14.webp"
+        "poster": "/sorotan/prosess/14.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/15.mp4",
-        "poster": "/sorotan/prosess/15.webp"
+        "poster": "/sorotan/prosess/15.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/16.mp4",
-        "poster": "/sorotan/prosess/16.webp"
+        "poster": "/sorotan/prosess/16.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/17.mp4",
-        "poster": "/sorotan/prosess/17.webp"
+        "poster": "/sorotan/prosess/17.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/18.mp4",
-        "poster": "/sorotan/prosess/18.webp"
+        "poster": "/sorotan/prosess/18.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1597,47 +1657,56 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/prosess/21.mp4",
-        "poster": "/sorotan/prosess/21.webp"
+        "poster": "/sorotan/prosess/21.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/22.mp4",
-        "poster": "/sorotan/prosess/22.webp"
+        "poster": "/sorotan/prosess/22.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/23.mp4",
-        "poster": "/sorotan/prosess/23.webp"
+        "poster": "/sorotan/prosess/23.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/24.mp4",
-        "poster": "/sorotan/prosess/24.webp"
+        "poster": "/sorotan/prosess/24.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/25.mp4",
-        "poster": "/sorotan/prosess/25.webp"
+        "poster": "/sorotan/prosess/25.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/26.mp4",
-        "poster": "/sorotan/prosess/26.webp"
+        "poster": "/sorotan/prosess/26.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/27.mp4",
-        "poster": "/sorotan/prosess/27.webp"
+        "poster": "/sorotan/prosess/27.webp",
+        "audio": false
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/28.mp4",
-        "poster": "/sorotan/prosess/28.webp"
+        "poster": "/sorotan/prosess/28.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/29.mp4",
-        "poster": "/sorotan/prosess/29.webp"
+        "poster": "/sorotan/prosess/29.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1652,12 +1721,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/prosess/32.mp4",
-        "poster": "/sorotan/prosess/32.webp"
+        "poster": "/sorotan/prosess/32.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/prosess/33.mp4",
-        "poster": "/sorotan/prosess/33.webp"
+        "poster": "/sorotan/prosess/33.webp",
+        "audio": true
       }
     ]
   },
@@ -1667,7 +1738,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/shipping/01.mp4",
-        "poster": "/sorotan/shipping/01.webp"
+        "poster": "/sorotan/shipping/01.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1687,12 +1759,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/shipping/05.mp4",
-        "poster": "/sorotan/shipping/05.webp"
+        "poster": "/sorotan/shipping/05.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/shipping/06.mp4",
-        "poster": "/sorotan/shipping/06.webp"
+        "poster": "/sorotan/shipping/06.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1702,7 +1776,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/shipping/08.mp4",
-        "poster": "/sorotan/shipping/08.webp"
+        "poster": "/sorotan/shipping/08.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1747,12 +1822,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/shipping/17.mp4",
-        "poster": "/sorotan/shipping/17.webp"
+        "poster": "/sorotan/shipping/17.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/shipping/18.mp4",
-        "poster": "/sorotan/shipping/18.webp"
+        "poster": "/sorotan/shipping/18.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1762,12 +1839,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/shipping/20.mp4",
-        "poster": "/sorotan/shipping/20.webp"
+        "poster": "/sorotan/shipping/20.webp",
+        "audio": false
       },
       {
         "type": "video",
         "src": "/sorotan/shipping/21.mp4",
-        "poster": "/sorotan/shipping/21.webp"
+        "poster": "/sorotan/shipping/21.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1797,7 +1876,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/shipping/27.mp4",
-        "poster": "/sorotan/shipping/27.webp"
+        "poster": "/sorotan/shipping/27.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1837,7 +1917,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/test-produk/04.mp4",
-        "poster": "/sorotan/test-produk/04.webp"
+        "poster": "/sorotan/test-produk/04.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1847,12 +1928,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/test-produk/06.mp4",
-        "poster": "/sorotan/test-produk/06.webp"
+        "poster": "/sorotan/test-produk/06.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/test-produk/07.mp4",
-        "poster": "/sorotan/test-produk/07.webp"
+        "poster": "/sorotan/test-produk/07.webp",
+        "audio": false
       },
       {
         "type": "image",
@@ -1872,7 +1955,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/test-produk/11.mp4",
-        "poster": "/sorotan/test-produk/11.webp"
+        "poster": "/sorotan/test-produk/11.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -1932,7 +2016,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/testimoni/10.mp4",
-        "poster": "/sorotan/testimoni/10.webp"
+        "poster": "/sorotan/testimoni/10.webp",
+        "audio": false
       },
       {
         "type": "image",
@@ -1947,12 +2032,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/testimoni/13.mp4",
-        "poster": "/sorotan/testimoni/13.webp"
+        "poster": "/sorotan/testimoni/13.webp",
+        "audio": false
       },
       {
         "type": "video",
         "src": "/sorotan/testimoni/14.mp4",
-        "poster": "/sorotan/testimoni/14.webp"
+        "poster": "/sorotan/testimoni/14.webp",
+        "audio": false
       },
       {
         "type": "image",
@@ -1962,7 +2049,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/testimoni/16.mp4",
-        "poster": "/sorotan/testimoni/16.webp"
+        "poster": "/sorotan/testimoni/16.webp",
+        "audio": false
       },
       {
         "type": "image",
@@ -1987,12 +2075,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/testimoni/21.mp4",
-        "poster": "/sorotan/testimoni/21.webp"
+        "poster": "/sorotan/testimoni/21.webp",
+        "audio": false
       },
       {
         "type": "video",
         "src": "/sorotan/testimoni/22.mp4",
-        "poster": "/sorotan/testimoni/22.webp"
+        "poster": "/sorotan/testimoni/22.webp",
+        "audio": false
       }
     ]
   },
@@ -2007,22 +2097,26 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/visit/02.mp4",
-        "poster": "/sorotan/visit/02.webp"
+        "poster": "/sorotan/visit/02.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/visit/03.mp4",
-        "poster": "/sorotan/visit/03.webp"
+        "poster": "/sorotan/visit/03.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/visit/04.mp4",
-        "poster": "/sorotan/visit/04.webp"
+        "poster": "/sorotan/visit/04.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/visit/05.mp4",
-        "poster": "/sorotan/visit/05.webp"
+        "poster": "/sorotan/visit/05.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -2037,47 +2131,56 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/workshop/01.mp4",
-        "poster": "/sorotan/workshop/01.webp"
+        "poster": "/sorotan/workshop/01.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/02.mp4",
-        "poster": "/sorotan/workshop/02.webp"
+        "poster": "/sorotan/workshop/02.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/03.mp4",
-        "poster": "/sorotan/workshop/03.webp"
+        "poster": "/sorotan/workshop/03.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/04.mp4",
-        "poster": "/sorotan/workshop/04.webp"
+        "poster": "/sorotan/workshop/04.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/05.mp4",
-        "poster": "/sorotan/workshop/05.webp"
+        "poster": "/sorotan/workshop/05.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/06.mp4",
-        "poster": "/sorotan/workshop/06.webp"
+        "poster": "/sorotan/workshop/06.webp",
+        "audio": false
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/07.mp4",
-        "poster": "/sorotan/workshop/07.webp"
+        "poster": "/sorotan/workshop/07.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/08.mp4",
-        "poster": "/sorotan/workshop/08.webp"
+        "poster": "/sorotan/workshop/08.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/workshop/09.mp4",
-        "poster": "/sorotan/workshop/09.webp"
+        "poster": "/sorotan/workshop/09.webp",
+        "audio": true
       }
     ]
   },
@@ -2097,7 +2200,8 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/kayu/03.mp4",
-        "poster": "/sorotan/kayu/03.webp"
+        "poster": "/sorotan/kayu/03.webp",
+        "audio": true
       },
       {
         "type": "image",
@@ -2122,12 +2226,14 @@ export const highlights: Record<string, { name: string; items: HighlightItem[] }
       {
         "type": "video",
         "src": "/sorotan/kayu/08.mp4",
-        "poster": "/sorotan/kayu/08.webp"
+        "poster": "/sorotan/kayu/08.webp",
+        "audio": true
       },
       {
         "type": "video",
         "src": "/sorotan/kayu/09.mp4",
-        "poster": "/sorotan/kayu/09.webp"
+        "poster": "/sorotan/kayu/09.webp",
+        "audio": true
       },
       {
         "type": "image",
