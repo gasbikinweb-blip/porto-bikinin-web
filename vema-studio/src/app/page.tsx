@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Hero } from '@/components/Hero';
 import { InspirasiSection } from '@/components/InspirasiSection';
 import { JsonLd } from '@/components/JsonLd';
@@ -5,7 +6,7 @@ import { KaryaSection } from '@/components/KaryaSection';
 import { LayananSection } from '@/components/LayananSection';
 import { SorotanSection } from '@/components/SorotanSection';
 import { WaComposer } from '@/components/WaComposer';
-import { faqs, site, steps } from '@/data/vema';
+import { faqs, karya, site, steps } from '@/data/vema';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink, generalMessage } from '@/lib/whatsapp';
 
@@ -41,6 +42,29 @@ function Grup() {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+// Kutipan dari caption Instagram @vema.studio sendiri (bukan testimoni karangan)
+function Kutipan() {
+  const bg = karya.find((k) => k.slug === 'japandi')?.images[0];
+  return (
+    <section aria-label="Kutipan" className="relative isolate overflow-hidden bg-ink text-white">
+      {bg && <Image src={bg.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-25" />}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/80 via-ink/50 to-ink/90" />
+      <figure className="wrap reveal py-24 text-center sm:py-32 2xl:py-44">
+        <span aria-hidden="true" className="block font-display text-[clamp(4rem,3rem+5vw,9rem)] leading-[0.6] font-extrabold text-accent">
+          &ldquo;
+        </span>
+        <blockquote className="mx-auto mt-4 max-w-5xl font-display text-[clamp(1.6rem,1rem+3vw,4.2rem)] leading-[1.1] font-bold tracking-[-0.03em] text-balance">
+          Tidak ada ruang yang sia-sia kalau desainnya tepat.
+        </blockquote>
+        <p className="mx-auto mt-6 max-w-2xl text-[clamp(1rem,0.9rem+0.4vw,1.25rem)] leading-relaxed text-white/70">
+          Jepang mengajarkan kesederhanaan yang mindful, Skandinavia mengajarkan kehangatan yang fungsional.
+        </p>
+        <figcaption className="mt-8 text-xs font-bold tracking-[0.24em] text-accent uppercase">Vema Studio · Malang</figcaption>
+      </figure>
     </section>
   );
 }
@@ -167,6 +191,7 @@ export default function Home() {
       <SorotanSection />
       <Grup />
       <InspirasiSection />
+      <Kutipan />
       <Proses />
       <Faq />
       <Kontak />

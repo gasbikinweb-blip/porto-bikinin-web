@@ -110,20 +110,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Pita oranye berjalan */}
-      <div className="overflow-hidden bg-accent py-3 text-accent-ink" aria-hidden="true">
-        <div className="marquee-x flex w-max gap-8 font-display text-[clamp(1rem,0.8rem+0.8vw,1.5rem)] font-bold whitespace-nowrap">
-          {[0, 1].map((r) =>
-            ['Rumah klasik modern', 'Japandi', 'Kitchen set', 'Smart class', 'Ruang dekan', 'Minimarket', 'Cafe', 'Perpustakaan', 'Fasad kantor'].map(
-              (t) => (
-                <span key={t + r} className="flex items-center gap-8">
-                  {t} <span className="text-[0.7em]">✦</span>
-                </span>
-              ),
-            ),
-          )}
-        </div>
-      </div>
     </section>
   );
 }

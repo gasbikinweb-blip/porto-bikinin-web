@@ -21,7 +21,7 @@ export const siteConfig = {
   description:
     'Vema Studio, jasa arsitek & desain interior di Malang: desain rumah, kitchen set, interior kantor, kampus, sekolah, cafe, dan toko. Konsultasi via WhatsApp.',
   // TODO: ganti dengan domain asli
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://vema-studio.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-vema-studio.vercel.app',
   waNumber,
   waDisplay: '0813 3837 8575',
 } as const;
