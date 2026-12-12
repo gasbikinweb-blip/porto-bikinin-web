@@ -24,7 +24,7 @@ export function Hero() {
   return (
     <section id="beranda" className="relative overflow-hidden bg-ink text-[#f3ebe0]">
       {/* Monogram DLF besar sebagai latar */}
-      <span aria-hidden="true" className="mark-mask pointer-events-none absolute -top-[6%] -right-[8%] block aspect-[677/228] w-[62%] text-gold opacity-[0.06]" />
+      <span aria-hidden="true" className="mark-mask pointer-events-none absolute -top-[6%] -right-[8%] block aspect-[661/173] w-[62%] text-gold opacity-[0.06]" />
 
       <div className="wrap relative grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14 lg:py-20 2xl:py-28">
         <div>

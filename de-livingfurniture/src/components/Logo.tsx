@@ -1,15 +1,24 @@
-// Logo De Living Furniture: monogram "DLF" seperti di foto produk mereka, dalam kotak walnut tua,
-// plus nama lengkap. Dibuat dengan teks (belum ada file logo asli dari pemilik). TODO: ganti bila ada logo resmi.
-export function Logo({ className = 'h-11', light = false }: { className?: string; light?: boolean }) {
+import Image from 'next/image';
+
+// Logo asli De Living Furniture (dari Logo.jpg pemilik, latar dihapus): monogram DLF + titik emas.
+// Versi hitam untuk tema terang, versi krem untuk tema gelap / latar gelap (light = selalu krem).
+export function Logo({ className = 'h-11', light = false, full = false }: { className?: string; light?: boolean; full?: boolean }) {
+  const dark = full ? '/brand/logo-dark.png' : '/brand/mark-dark.png';
+  const cream = full ? '/brand/logo-light.png' : '/brand/mark-light.png';
+  const [w, h] = full ? [549, 247] : [661, 173];
+  const alt = full ? 'De Living Furniture, ready for your project' : '';
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="grid aspect-square h-full place-items-center rounded-xl bg-[#2a1d14] font-display text-[0.95rem] font-semibold tracking-[0.04em] text-[#e8d3b0] ring-1 ring-[#c9a36a]/40">
-        DLF
+    <span className={`inline-flex items-center gap-3 ${className}`}>
+      <span className={`relative block shrink-0 ${full ? 'w-full' : 'h-full'}`} style={{ aspectRatio: `${w}/${h}` }}>
+        {!light && <Image src={dark} alt={alt} width={w} height={h} className={`${full ? 'h-auto w-full' : 'h-full w-auto'} dark:hidden`} priority />}
+        <Image src={cream} alt={light ? alt : ''} width={w} height={h} className={`${full ? 'h-auto w-full' : 'h-full w-auto'} ${light ? '' : 'hidden dark:block'}`} priority />
       </span>
-      <span className="leading-none">
-        <span className="block font-display text-[1.05rem] font-semibold tracking-[0.04em] whitespace-nowrap">De Living Furniture</span>
-        <span className={`mt-1 block text-[0.62rem] tracking-[0.28em] uppercase ${light ? 'text-[#f3ebe0]/60' : 'text-muted'}`}>custom furniture · jepara</span>
-      </span>
+      {!full && (
+        <span className="border-l border-current/20 pl-3 leading-none">
+          <span className="block text-[0.78rem] font-bold tracking-[0.18em] whitespace-nowrap uppercase">De.Living Furniture</span>
+          <span className={`mt-1.5 block text-[0.58rem] tracking-[0.26em] whitespace-nowrap uppercase ${light ? 'text-[#f3ebe0]/60' : 'text-muted'}`}>Ready for your project</span>
+        </span>
+      )}
     </span>
   );
 }

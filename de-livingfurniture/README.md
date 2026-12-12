@@ -22,5 +22,5 @@ npm run assets     # olah ulang foto & video dari "assets rezeki-megah-nusantara
 - Bahan mentah Instagram tidak di-commit (lihat `.gitignore`); hasil kompresi ada di `public/produk` dan `public/sorotan`.
 - Data produk, sorotan, FAQ: `src/data/delf.ts`. Nama, ukuran, dan material diambil dari caption; produk tanpa caption diberi nama sesuai fotonya.
 - Poster "Promo Hemat" (berisi harga promo) sengaja tidak ditampilkan.
-- Logo berupa monogram teks "DLF" karena belum ada file logo asli. Alamat lengkap belum ada, hanya "Jepara, Jawa Tengah".
+- Logo asli dari pemilik (`Logo.jpg` di folder aset) dipotong & dihapus latarnya jadi `public/brand/` (versi gelap & krem). Alamat lengkap belum ada, hanya "Jepara, Jawa Tengah".
 - Penjelasan sorotan bersifat umum (TODO: minta pemilik mengecek).

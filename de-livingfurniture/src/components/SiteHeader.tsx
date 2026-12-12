@@ -38,7 +38,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md border-b border-line">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
         <a href="#beranda" className="flex min-h-11 items-center" aria-label="De Living Furniture, ke atas">
-          <Logo className="h-10 sm:h-11 [&_.leading-none]:hidden min-[430px]:[&_.leading-none]:block" />
+          <Logo className="h-7 sm:h-8 [&_.leading-none]:hidden min-[520px]:[&_.leading-none]:block" />
         </a>
         <nav aria-label="Menu utama" className="hidden xl:block">
           <ul className="flex items-center gap-1">

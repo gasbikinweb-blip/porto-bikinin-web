@@ -19,7 +19,7 @@ export function Footer() {
     <footer className="border-t border-[#f3ebe0]/10 bg-ink text-[#f3ebe0]">
       <div className="wrap grid gap-x-10 gap-y-12 pt-16 pb-14 sm:grid-cols-2 lg:grid-cols-4 lg:pt-20">
         <div>
-          <Logo className="h-12" light />
+          <Logo className="w-44 sm:w-52" light full />
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-[#f3ebe0]/75">
             De Living Furniture: custom furniture kayu jati dari Jepara untuk rumah, villa, cafe, resto, dan hotel. Bebas custom desain, ukuran,
             dan warna, konsultasi gratis via WhatsApp.

@@ -10,6 +10,11 @@ import { categories, products, type Category, type ProductFull } from '@/data/de
 import { produkUrl } from '@/lib/whatsapp';
 
 const catLabel = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<Category, string>;
+// Tampil 10 produk dulu, sisanya lewat tombol "Muat lebih banyak" (10 per klik) supaya halaman tidak terlalu panjang
+const PAGE = 10;
+// Produk yang hanya berisi video memakai poster video sebagai sampul
+const shownProducts = products.filter((p) => p.media.length);
+
 const usedCats = categories.filter((c) => c.id === 'semua' || products.some((p) => p.category === c.id));
 
 const topics = [
@@ -58,7 +63,10 @@ function ProdukModal({ p, onClose }: { p: ProductFull | null; onClose: () => voi
 export function ProdukSection() {
   const [cat, setCat] = useState<Category | 'semua'>('semua');
   const [openSlug, setOpenSlug] = useState<string | null>(null);
-  const list = cat === 'semua' ? products : products.filter((p) => p.category === cat);
+  const [shown, setShown] = useState(PAGE);
+  const list = cat === 'semua' ? shownProducts : shownProducts.filter((p) => p.category === cat);
+  const visible = list.slice(0, shown);
+  const sisa = list.length - visible.length;
   const current = products.find((p) => p.slug === openSlug) ?? null;
 
   useEffect(() => {
@@ -82,7 +90,7 @@ export function ProdukSection() {
         <div>
           <p className="eyebrow">Koleksi</p>
           <h2 className="h-section mt-4 max-w-3xl">
-            Furniture jati, dari kursi <em className="text-accent-text">ikonik</em> sampai satu set ruang tamu
+            Dari set meja makan sampai dipan, <em className="text-accent-text">semua kayu jati</em>
           </h2>
         </div>
         <p className="leading-relaxed text-muted">Klik produk untuk melihat semua foto, video, dan spesifikasinya, lalu tanyakan langsung lewat WhatsApp.</p>
@@ -91,13 +99,16 @@ export function ProdukSection() {
       <div className="no-scrollbar -mx-[clamp(1rem,4vw,3rem)] mt-10 overflow-x-auto px-[clamp(1rem,4vw,3rem)]">
         <div className="flex w-max gap-2" role="group" aria-label="Filter kategori">
           {usedCats.map((c) => {
-            const n = c.id === 'semua' ? products.length : products.filter((p) => p.category === c.id).length;
+            const n = shownProducts.filter((p) => c.id === 'semua' || p.category === c.id).length;
             return (
               <button
                 key={c.id}
                 type="button"
                 aria-pressed={cat === c.id}
-                onClick={() => setCat(c.id)}
+                onClick={() => {
+                  setCat(c.id);
+                  setShown(PAGE);
+                }}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-medium whitespace-nowrap transition hover:border-foreground aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-[#f3ebe0] dark:aria-pressed:border-accent dark:aria-pressed:bg-accent dark:aria-pressed:text-accent-ink"
               >
                 {c.label}
@@ -109,8 +120,8 @@ export function ProdukSection() {
       </div>
 
       <ul className="mt-8 grid grid-cols-1 gap-x-4 gap-y-9 min-[400px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-live="polite">
-        {list.map((p) => {
-          const cover = p.media.find((m) => m.type === 'image');
+        {visible.map((p) => {
+          const cover = p.media.find((m) => m.type === 'image') ?? p.media[0];
           const second = p.media.filter((m) => m.type === 'image')[1];
           const nVideo = p.media.filter((m) => m.type === 'video').length;
           if (!cover) return null;
@@ -146,6 +157,29 @@ export function ProdukSection() {
           );
         })}
       </ul>
+      <div className="mt-12 flex flex-col items-center gap-3 text-center">
+        <p className="text-sm text-muted" aria-live="polite">
+          Menampilkan {visible.length} dari {list.length} produk
+        </p>
+        <div aria-hidden="true" className="h-1 w-48 overflow-hidden rounded-full bg-surface-2">
+          <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(visible.length / Math.max(list.length, 1)) * 100}%` }} />
+        </div>
+        {sisa > 0 ? (
+          <button
+            type="button"
+            onClick={() => setShown((n) => n + PAGE)}
+            className="mt-2 inline-flex min-h-13 items-center gap-2 rounded-full bg-ink px-7 text-base font-semibold text-[#f3ebe0] transition hover:opacity-90 dark:bg-accent dark:text-accent-ink"
+          >
+            Muat lebih banyak <span className="opacity-70">(+{Math.min(PAGE, sisa)})</span>
+          </button>
+        ) : (
+          list.length > PAGE && (
+            <a href="#koleksi" onClick={() => setShown(PAGE)} className="mt-2 inline-flex min-h-12 items-center rounded-full border border-line px-6 text-sm font-semibold transition hover:border-foreground">
+              Tampilkan lebih sedikit ↑
+            </a>
+          )
+        )}
+      </div>
       <ProdukModal key={openSlug ?? 'tutup'} p={current} onClose={close} />
     </section>
   );
