@@ -1,0 +1,386 @@
+// Data katalog Busr Mebel. 28 Produk furnitur ready-stock dan custom.
+// Spesifikasi (ukuran, material, warna) sengaja tidak dicantumkan: tertera di foto & dikonfirmasi via WhatsApp.
+
+export type CategorySlug =
+  | 'meja-kerja'
+  | 'kursi-ergonomis'
+  | 'lemari-penyimpanan'
+  | 'sofa-lounge'
+  | 'meja-meeting'
+  | 'custom-furniture';
+
+export interface Category {
+  slug: CategorySlug;
+  name: string;
+  description: string;
+}
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+}
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  category: CategorySlug;
+  description: string;
+  /** Minimal satu gambar; gambar pertama dipakai sebagai sampul */
+  images: readonly [ProductImage, ...ProductImage[]];
+  /** Harga dalam Rupiah. Kosongkan untuk "Hubungi kami untuk penawaran" */
+  price?: number;
+  featured: boolean;
+  isCustomizable: boolean;
+}
+
+export const categories: readonly Category[] = [
+  {
+    slug: 'meja-kerja',
+    name: 'Meja Kerja & Kantor',
+    description: 'Meja direktur, manajer, workstation kantor, dan meja kerja rumah tangga yang ergonomis dan kokoh.',
+  },
+  {
+    slug: 'kursi-ergonomis',
+    name: 'Kursi & Barstool',
+    description: 'Kursi kerja ergonomis, kursi makan kayu solid, cantilever chrome, hingga barchair modern.',
+  },
+  {
+    slug: 'lemari-penyimpanan',
+    name: 'Lemari & Rak Penyimpanan',
+    description: 'Rak buku, display terbuka, credenza, dan laci penyimpanan presisi dari kayu solid dan HPL.',
+  },
+  {
+    slug: 'sofa-lounge',
+    name: 'Sofa & Lounge Chair',
+    description: 'Sofa modular lengkung, armchair klasik, kursi santai outdoor anyaman, hingga bench panjang.',
+  },
+  {
+    slug: 'meja-meeting',
+    name: 'Meja Meeting & Resepsionis',
+    description: 'Meja rapat konferensi, meja resepsionis front desk, dan meja makan oval berkapasitas besar.',
+  },
+  {
+    slug: 'custom-furniture',
+    name: 'Custom Furniture & Outdoor',
+    description: 'Pembuatan furnitur custom sesuai ukuran denah ruangan (dipan kamar, meja kopi, dining outdoor).',
+  },
+];
+
+// Helper pembuat daftar gambar
+function makeImages(slug: string, count: number, name: string): readonly [ProductImage, ...ProductImage[]] {
+  const list: ProductImage[] = [];
+  for (let i = 1; i <= count; i++) {
+    const pad = String(i).padStart(2, '0');
+    list.push({
+      src: `/products/${slug}/${pad}.webp`,
+      alt: `${name} - Foto ${i} tampak detail buatan Busr Mebel`,
+    });
+  }
+  return list as unknown as readonly [ProductImage, ...ProductImage[]];
+}
+
+const products: readonly Product[] = [
+  {
+    id: '001',
+    slug: 'rak-jati-bersiluet',
+    name: 'Rak Jati Bersiluet dengan Laci',
+    category: 'lemari-penyimpanan',
+    description: 'Rak multifungsi dari kayu jati solid bersiluet ramping berundak modern. Dilengkapi rak terbuka beraksen lengkung manis dan laci bawah luas untuk penyimpanan tertutup.',
+    images: makeImages('rak-jati-bersiluet', 5, 'Rak Jati Bersiluet dengan Laci'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '002',
+    slug: 'set-meja-bundar',
+    name: 'Set Meja Kopi Bundar Bertingkat',
+    category: 'meja-meeting',
+    description: 'Set meja bundar memikat dengan kaki tebal melengkung kokoh. Desain dua tingkat dinamis memadukan serat kayu jati alami dengan gaya modern kontemporer.',
+    images: makeImages('set-meja-bundar', 5, 'Set Meja Kopi Bundar Bertingkat'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '003',
+    slug: 'kursi-makan-neva',
+    name: 'Kursi Makan Neva Curve',
+    category: 'kursi-ergonomis',
+    description: 'Kursi makan bergaya scandinavian dengan sandaran lengkung ergonomis presisi tinggi. Mengalir mulus dari sandaran tangan hingga kaki ramping.',
+    images: makeImages('kursi-makan-neva', 6, 'Kursi Makan Neva Curve'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '004',
+    slug: 'barchair-jati-minimalis',
+    name: 'Kursi Bar Jati Modern Minimalis',
+    category: 'kursi-ergonomis',
+    description: 'Kursi bar ramping dengan pijakan kaki kokoh dan dudukan ergonomis. Cocok untuk island kitchen residensial, kafe komersial, maupun pantry kantor.',
+    images: makeImages('barchair-jati-minimalis', 4, 'Kursi Bar Jati Modern Minimalis'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '005',
+    slug: 'kursi-santai-paduan-rangka-jati',
+    name: 'Kursi Santai Paduan Rangka Jati & Fabric',
+    category: 'sofa-lounge',
+    description: 'Kursi santai lounge dengan konstruksi rangka kayu jati terbuka berpadu bantalan empuk berlapis kain tenun premium yang adem dan nyaman.',
+    images: makeImages('kursi-santai-paduan-rangka-jati', 5, 'Kursi Santai Paduan Rangka Jati & Fabric'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '006',
+    slug: 'meja-kopi-stella-noir',
+    name: 'Meja Kopi Stella Noir Solid',
+    category: 'custom-furniture',
+    description: 'Meja kopi geometris eksklusif dengan finishing gelap rustic noir. Menonjolkan siluet arsitektural yang berani sebagai centerpiece ruang tamu atau lounge kantor.',
+    images: makeImages('meja-kopi-stella-noir', 6, 'Meja Kopi Stella Noir Solid'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '007',
+    slug: 'kursi-makan-viridian-emerald',
+    name: 'Kursi Makan Viridian Emerald Upholstered',
+    category: 'kursi-ergonomis',
+    description: 'Kursi makan elegan dengan balutan kain beludru velvet hijau emerald tua dan kaki kayu jati ramping. Menghadirkan atmosfer mewah pada ruang makan dan restoran.',
+    images: makeImages('kursi-makan-viridian-emerald', 5, 'Kursi Makan Viridian Emerald Upholstered'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '008',
+    slug: 'kursi-santai-anyaman-lipat-outdoor',
+    name: 'Kursi Santai Anyaman Lipat Outdoor',
+    category: 'sofa-lounge',
+    description: 'Kursi santai outdoor model lipat praktis berbahan rangka jati oven anti-cuaca dipadu anyaman webbing sintetis tahan UV untuk area teras dan pool side.',
+    images: makeImages('kursi-santai-anyaman-lipat-outdoor', 6, 'Kursi Santai Anyaman Lipat Outdoor'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '009',
+    slug: 'kursi-makan-aster',
+    name: 'Kursi Makan Aster Solid Wood',
+    category: 'kursi-ergonomis',
+    description: 'Kursi makan dengan struktur konstruksi tradisional tangguh tanpa banyak ornamen, mengutamakan kenyamanan duduk lama dan durabilitas pemakaian harian.',
+    images: makeImages('kursi-makan-aster', 5, 'Kursi Makan Aster Solid Wood'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '010',
+    slug: 'kursi-makan-solenne-curve',
+    name: 'Kursi Makan Solenne Curve Velvet',
+    category: 'kursi-ergonomis',
+    description: 'Kursi berstruktur kontemporer dengan lekukan punggung melingkar berbalut kain velvet lembut. Konstruksi kaki padat kokoh dengan bantalan super empuk.',
+    images: makeImages('kursi-makan-solenne-curve', 6, 'Kursi Makan Solenne Curve Velvet'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '011',
+    slug: 'set-meja-makan-outdoor-anyaman-jati',
+    name: 'Set Meja Makan Outdoor Anyaman Jati',
+    category: 'custom-furniture',
+    description: 'Paket meja makan taman outdoor lengkap beserta 4-6 kursi anyaman sintetis tahan air dan panas matahari. Ideal untuk teras villa, kafe alfresco, dan rooftop.',
+    images: makeImages('set-meja-makan-outdoor-anyaman-jati', 5, 'Set Meja Makan Outdoor Anyaman Jati'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '012',
+    slug: 'kursi-bar-jati-teak-counter-stool',
+    name: 'Kursi Bar Jati Teak Counter Stool',
+    category: 'kursi-ergonomis',
+    description: 'Bangku bar tinggi dengan lekukan sadel anatomis yang pas di panggul, dilengkapi footrest kokoh bersambungan mortise-tenon.',
+    images: makeImages('kursi-bar-jati-teak-counter-stool', 5, 'Kursi Bar Jati Teak Counter Stool'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '013',
+    slug: 'set-kursi-santai-outdoor-jati',
+    name: 'Set Kursi Santai Outdoor Jati & Meja Teras',
+    category: 'sofa-lounge',
+    description: 'Set dua kursi santai sudut rendah dengan meja samping bundar. Didesain untuk kenyamanan bersantai maksimal di balkon maupun taman.',
+    images: makeImages('set-kursi-santai-outdoor-jati', 6, 'Set Kursi Santai Outdoor Jati & Meja Teras'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '014',
+    slug: 'kursi-santai-lounge-chair-ottoman',
+    name: 'Kursi Santai Lounge Chair & Ottoman',
+    category: 'sofa-lounge',
+    description: 'Pasangan kursi santai bersudut rebah santai dilengkapi bangku tumpuan kaki (ottoman). Memberikan relaksasi sempurna saat membaca dan bersantai.',
+    images: makeImages('kursi-santai-lounge-chair-ottoman', 5, 'Kursi Santai Lounge Chair & Ottoman'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '015',
+    slug: 'dipan-tempat-tidur-jati-bedframe',
+    name: 'Dipan Tempat Tidur Jati Bedframe Minimalis',
+    category: 'custom-furniture',
+    description: 'Tempat tidur kayu jati bergaya minimalis modern dengan headboard bilah kayu teratur dan konstruksi ambalan kokoh tanpa derit.',
+    images: makeImages('dipan-tempat-tidur-jati-bedframe', 6, 'Dipan Tempat Tidur Jati Bedframe Minimalis'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '016',
+    slug: 'kursi-santai-anyaman-tali-jati',
+    name: 'Kursi Santai Anyaman Tali Jati',
+    category: 'sofa-lounge',
+    description: 'Sentuhan kriya lokal kontemporer: rangka kayu jati berpadu anyaman tali tambang poliester padat berpola silang ergonomis yang sejuk digunakan.',
+    images: makeImages('kursi-santai-anyaman-tali-jati', 5, 'Kursi Santai Anyaman Tali Jati'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '017',
+    slug: 'meja-kerja-jati-teak-desk',
+    name: 'Meja Kerja Jati Teak Desk Kantor',
+    category: 'meja-kerja',
+    description: 'Meja kerja kayu jati dark finish dengan potongan sudut beveled halus dan panel samping padat. Memberikan kesan wibawa, kokoh, dan stabilitas tinggi di ruang kerja eksekutif.',
+    images: makeImages('meja-kerja-jati-teak-desk', 5, 'Meja Kerja Jati Teak Desk Kantor'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '018',
+    slug: 'armchair-klasik-eropa',
+    name: 'Armchair Klasik Eropa Ukir Jati',
+    category: 'sofa-lounge',
+    description: 'Kursi santai bergaya klasik Eropa dengan ukiran motif bunga halus khas tangan perajin mebel berpengalaman. Rangka kokoh berbalut kain velvet putih bersih dengan bantal pelengkap.',
+    images: makeImages('armchair-klasik-eropa', 5, 'Armchair Klasik Eropa Ukir Jati'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '019',
+    slug: 'meja-makan-jati-peanut',
+    name: 'Meja Makan Jati Peanut Organic Shape',
+    category: 'meja-meeting',
+    description: 'Meja berdesain organik kurva peanut (kacang) yang dinamis dan bersahabat. Sangat pas untuk meja meeting kolaboratif santai maupun ruang makan keluarga estetik.',
+    images: makeImages('meja-makan-jati-peanut', 4, 'Meja Makan Jati Peanut Organic Shape'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '020',
+    slug: 'kursi-cantilever-chrome-bauhaus',
+    name: 'Kursi Cantilever Chrome Bauhaus',
+    category: 'kursi-ergonomis',
+    description: 'Memadukan gaya arsitektur mid-century Bauhaus dengan kenyamanan kekinian. Rangka pipa besi tubular berlapis krom berkilau dipadu jok velvet oranye terracotta berdaya pantul elastis.',
+    images: makeImages('kursi-cantilever-chrome-bauhaus', 5, 'Kursi Cantilever Chrome Bauhaus'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '021',
+    slug: 'meja-kerja-eksekutif-volo',
+    name: 'Meja Kerja Eksekutif Volo Granite & Teak',
+    category: 'meja-kerja',
+    description: 'Meja arsitektural floating design yang memadukan kehangatan kayu jati pilihan, top granit tile hitam elegan, serta kaki tumpuan baja stainless industri. Tersedia celah laci bawah lapang.',
+    images: makeImages('meja-kerja-eksekutif-volo', 6, 'Meja Kerja Eksekutif Volo Granite & Teak'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '022',
+    slug: 'kursi-makan-jati-geometris',
+    name: 'Kursi Makan Jati Geometris Minimal',
+    category: 'kursi-ergonomis',
+    description: 'Desain kursi makan tegas dengan garis-garis siluet geometris bersih. Dihaluskan hingga ke setiap sudut agar nyaman disentuh dan kokoh diduduki bertahun-tahun.',
+    images: makeImages('kursi-makan-jati-geometris', 5, 'Kursi Makan Jati Geometris Minimal'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '023',
+    slug: 'bangku-santai-jati-bench',
+    name: 'Bangku Santai Jati Solid Bench',
+    category: 'sofa-lounge',
+    description: 'Bangku panjang serbaguna berkonstruksi tebal tanpa sandaran. Fleksibel ditaruh di lorong koridor kantor, foyer hotel, galeri, maupun meja makan panjang.',
+    images: makeImages('bangku-santai-jati-bench', 5, 'Bangku Santai Jati Solid Bench'),
+    featured: false,
+    isCustomizable: true,
+  },
+  {
+    id: '024',
+    slug: 'meja-kopi-the-kuro-low',
+    name: 'Meja Kopi The Kuro Low Rustic Black',
+    category: 'custom-furniture',
+    description: 'Meja kopi jati solid berprofil rendah dengan top tepian beveled halus yang ditopang dua kaki balok kokoh. Finishing rustic black menonjolkan tekstur urat kayu yang dalam.',
+    images: makeImages('meja-kopi-the-kuro-low', 4, 'Meja Kopi The Kuro Low Rustic Black'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '025',
+    slug: 'tempat-tidur-jati-tailored-serenity',
+    name: 'Tempat Tidur Jati Tailored Serenity',
+    category: 'custom-furniture',
+    description: 'Tempat tidur jati dengan proporsi rapi dan visual melayang yang ringan. Dilengkapi sandaran headboard empuk berlapis kain tenun natural lembut.',
+    images: makeImages('tempat-tidur-jati-tailored-serenity', 5, 'Tempat Tidur Jati Tailored Serenity'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '026',
+    slug: 'kursi-geometris-rosso',
+    name: 'Kursi Geometris Rosso Terrazzo Art',
+    category: 'kursi-ergonomis',
+    description: 'Kreasi unik perpaduan siluet kayu jati geometris bersudut lengkung dengan aksen corak terrazzo merah terra-rossa pada dudukan dan sandaran. Statment piece bernilai seni tinggi.',
+    images: makeImages('kursi-geometris-rosso', 7, 'Kursi Geometris Rosso Terrazzo Art'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '027',
+    slug: 'sofa-modular-aera-curve',
+    name: 'Sofa Modular Aera Curve Sectional',
+    category: 'sofa-lounge',
+    description: 'Sofa lengkung modular modern yang fleksibel disusun sesuai denah ruangan. Busa density tinggi dibalut kain tenun lembut berdaya tahan gesek tinggi untuk ruang tunggu kantor atau lounge.',
+    images: makeImages('sofa-modular-aera-curve', 5, 'Sofa Modular Aera Curve Sectional'),
+    featured: true,
+    isCustomizable: true,
+  },
+  {
+    id: '028',
+    slug: 'meja-resepsionis-atrium',
+    name: 'Meja Resepsionis Kantor Atrium V-Shape',
+    category: 'meja-meeting',
+    description: 'Sambut klien dan tamu dengan meja resepsionis asimetris berbahan kayu jati berdesain V-shape mewah. Memberi area kerja super lega dengan rak penyimpanan praktis di balik meja.',
+    images: makeImages('meja-resepsionis-atrium', 6, 'Meja Resepsionis Kantor Atrium V-Shape'),
+    featured: true,
+    isCustomizable: true,
+  },
+];
+
+export function getAllProducts(): readonly Product[] {
+  return products;
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return products.find((p) => p.slug === slug);
+}
+
+export function getFeaturedProducts(): readonly Product[] {
+  return products.filter((p) => p.featured);
+}
+
+/** Kategori yang memiliki minimal satu produk */
+export function getCategories(): readonly Category[] {
+  return categories.filter((c) => products.some((p) => p.category === c.slug));
+}
+
+export function getCategory(slug: CategorySlug): Category {
+  const found = categories.find((c) => c.slug === slug);
+  return (found ?? categories[0])!;
+}

@@ -1,0 +1,10 @@
+# Konfigurasi Netlify. Di Netlify isi Base directory = dms-jepara.
+# Security header dibaca dari public/_headers (vercel.json tidak berlaku di Netlify).
+[build]
+  command = "npm run build"
+  publish = "out"
+  # Lewati build bila tidak ada perubahan di folder ini
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+[build.environment]
+  NODE_VERSION = "22"
