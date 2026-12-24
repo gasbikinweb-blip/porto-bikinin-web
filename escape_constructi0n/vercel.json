@@ -54,45 +54,11 @@
     }
   ],
   "redirects": [
-    {
-      "source": "/layanan/kitchen-set-furnitur",
-      "destination": "/layanan/desain-interior/",
-      "permanent": true
-    },
-    {
-      "source": "/layanan/kitchen-set-furnitur/",
-      "destination": "/layanan/desain-interior/",
-      "permanent": true
-    },
-    {
-      "source": "/layanan/renovasi",
-      "destination": "/layanan/kontraktor/",
-      "permanent": true
-    },
-    {
-      "source": "/layanan/renovasi/",
-      "destination": "/layanan/kontraktor/",
-      "permanent": true
-    },
-    {
-      "source": "/en/layanan/kitchen-set-furnitur",
-      "destination": "/en/layanan/desain-interior/",
-      "permanent": true
-    },
-    {
-      "source": "/en/layanan/kitchen-set-furnitur/",
-      "destination": "/en/layanan/desain-interior/",
-      "permanent": true
-    },
-    {
-      "source": "/en/layanan/renovasi",
-      "destination": "/en/layanan/kontraktor/",
-      "permanent": true
-    },
-    {
-      "source": "/en/layanan/renovasi/",
-      "destination": "/en/layanan/kontraktor/",
-      "permanent": true
-    }
+    { "source": "/tentang", "destination": "/#tentang", "permanent": false },
+    { "source": "/tentang/", "destination": "/#tentang", "permanent": false },
+    { "source": "/layanan", "destination": "/#layanan", "permanent": false },
+    { "source": "/layanan/", "destination": "/#layanan", "permanent": false },
+    { "source": "/proyek", "destination": "/pekerjaan/", "permanent": false },
+    { "source": "/proyek/", "destination": "/pekerjaan/", "permanent": false }
   ]
 }

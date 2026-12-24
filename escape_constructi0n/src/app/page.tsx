@@ -6,7 +6,7 @@ export const metadata = pageMeta({
   description:
     'Escape Construction melayani perencanaan, desain, RAB, pengawasan, dan pelaksanaan konstruksi di seluruh Bali: rumah, kost, kafe, kantor, renovasi, dan interior.',
   path: '/',
-  image: '/og/video-hero.jpg',
+  image: '/og/rumah.jpg',
 });
 
 export default function Page() {

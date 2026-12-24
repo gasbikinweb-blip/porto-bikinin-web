@@ -193,7 +193,7 @@ export const faqs = [
   },
   {
     q: 'Bagaimana cara memulai konsultasi?',
-    a: 'Ada dua cara. Pertama, klik layanan, proyek, desain interior, atau langkah kerja yang Anda minati: akan muncul detail beserta pilihan pertanyaan dan pratinjau pesan, lalu tekan "Kirim via WhatsApp". Kedua, isi formulir singkat di bagian Kontak atau kartu Konsultasi Gratis di halaman atas. Setelah itu kami jadwalkan diskusi dan survei lokasi.',
+    a: 'Ada dua cara. Pertama, buka salah satu dari 100 pekerjaan di katalog atau rancang rumah di Beranda, lalu tekan tombol WhatsApp; pesannya sudah terisi. Kedua, isi formulir singkat di halaman Kontak. Setelah itu kami jadwalkan diskusi dan survei lokasi.',
   },
 ] as const;
 

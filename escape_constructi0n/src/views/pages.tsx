@@ -1,52 +1,33 @@
-// Susunan tiap halaman (Paket Pro: 5 halaman). Setiap bagian hanya tampil di SATU halaman;
-// Beranda berisi ringkasan singkat yang mengarahkan ke halaman lengkapnya.
+// Susunan tiap halaman (Paket Bulan: 3 halaman, 100 pekerjaan). Tiap bagian hanya tampil di satu halaman.
 import Image from 'next/image';
 import Link from 'next/link';
+import { Katalog } from '@/components/Katalog';
 import { MediaGallery } from '@/components/MediaGallery';
 import { PageBanner } from '@/components/PageBanner';
+import { StudioRumah } from '@/components/StudioRumah';
 import { ArrowRight } from '@/components/icons';
-import { Container, Eyebrow, SectionHeading } from '@/components/ui';
-import { projectTypes, services } from '@/data/content';
-import { videos } from '@/data/media';
-import { keys } from '@/data/share';
-import { site } from '@/data/site';
-import { buildWhatsAppLink } from '@/lib/config';
+import { Container } from '@/components/ui';
+import { pekerjaan, videos } from '@/data/media';
+import { kelompok } from '@/data/pekerjaan';
 import {
   CaraKerjaSection,
   EdukasiSection,
   FaqSection,
-  FilosofiSection,
-  HeroSection,
-  InteriorSection,
   KontakSection,
   LayananSection,
-  ProyekSection,
   TentangSection,
 } from './sections';
-import {
-  ChannelsSection,
-  DeliverablesSection,
-  EduAccountSection,
-  GalleryStats,
-  HomeCtaBand,
-  HomeEduTeaser,
-  InstagramSection,
-  PackagesSection,
-  PrepSection,
-  PromiseSection,
-  SimilarProjectCta,
-  StagesTimeline,
-  ValuesSection,
-  WhyPlanSection,
-} from './extra';
+import { ChannelsSection, HomeCtaBand, PrepSection } from './extra';
 
 const section = 'scroll-mt-24 py-20 md:py-28';
+const judul = 'text-3xl font-bold tracking-tight md:text-4xl';
+const lapangan = videos.slice(0, 6);
 
 function MoreLink({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-2 rounded-full border border-fg/30 px-6 py-3 text-sm font-semibold transition-colors hover:border-amber hover:bg-amber hover:text-accent-fg"
+      className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-fg/30 px-6 py-3 text-sm font-semibold transition-colors hover:border-amber hover:bg-amber hover:text-accent-fg md:self-auto"
     >
       {children}
       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -56,168 +37,54 @@ function MoreLink({ href, children }: { href: string; children: string }) {
 
 /* ---------------- Beranda ---------------- */
 
-/** Ringkasan 6 layanan: kartu ringkas tanpa gambar; klik membuka detail di halaman Layanan */
-function HomeServicesSummary() {
+const SAMPUL: Record<string, string> = {
+  perencanaan: 'desain-3d-eksterior',
+  pondasi: 'pondasi-batu-kali',
+  struktur: 'pelat-lantai',
+  dinding: 'pagar-tembok',
+  atap: 'atap-limasan',
+  instalasi: 'tandon-air',
+  interior: 'ruang-tamu',
+};
+
+/** Tujuh kelompok pekerjaan; masing-masing membuka katalog yang sudah tersaring */
+function KelompokSection() {
   return (
     <section className={section}>
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <Eyebrow>Layanan Kami</Eyebrow>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-              Satu tim, dari rencana sampai serah terima
-            </h2>
+            <h2 className={judul}>100 pekerjaan yang bisa Anda tanyakan</h2>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+              Dari ukur lahan sampai ruang tamu. Sebagian berupa foto dan video proyek kami, sisanya
+              model 3D yang bisa Anda putar untuk melihat cara kerjanya.
+            </p>
           </div>
-          <MoreLink href="/layanan/">Semua layanan</MoreLink>
+          <MoreLink href="/pekerjaan/">Buka katalog</MoreLink>
         </div>
-        <ol className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <li key={s.title} className="bg-bg" data-reveal-block>
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+          {kelompok.map((k, i) => (
+            <li key={k.id} className={i === 0 ? 'col-span-2 md:col-span-1 lg:col-span-2' : ''}>
               <Link
-                href={`/layanan/#${keys.layanan(s.title)}`}
-                className="group flex h-full flex-col p-6 transition-colors hover:bg-surface md:p-7"
+                href={`/pekerjaan/#kelompok-${k.id}`}
+                className={`group relative block h-full overflow-hidden rounded-3xl bg-[#ebe3d7] text-[#2b1d14] ${i === 0 ? 'min-h-52' : 'aspect-square lg:aspect-[4/5]'}`}
               >
-                <span className="font-serif text-3xl text-amber">
-                  {String(i + 1).padStart(2, '0')}
+                <span className="absolute inset-x-0 top-12 bottom-0 md:top-16">
+                  <Image
+                    src={`/images/kerja/${SAMPUL[k.id]}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </span>
-                <span className="mt-3 text-lg font-semibold">{s.title}</span>
-                <span className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.text}</span>
-                <span className="mt-4 text-xs font-semibold text-amber group-hover:underline">
-                  Lihat detail →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </section>
-  );
-}
-
-/** Cuplikan profil: foto + 1 paragraf + tautan ke halaman Tentang */
-function HomeAboutTeaser() {
-  return (
-    <section className={`${section} bg-surface/60`}>
-      <Container className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl" data-reveal-block>
-          <Image
-            src="/video/tulangan.webp"
-            alt="Tim Escape Construction merakit tulangan di lokasi proyek"
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div data-reveal-block>
-          <Eyebrow>Tentang {site.name}</Eyebrow>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
-            Setiap bangunan berkualitas berawal dari perencanaan yang tepat
-          </h2>
-          <p className="mt-5 leading-relaxed text-muted">
-            Kami bergerak di bidang jasa konstruksi, perencanaan bangunan, dan desain arsitektur di
-            Bali, dengan mengutamakan transparansi biaya, ketepatan teknis, dan komunikasi yang baik
-            dengan klien.
-          </p>
-          <div className="mt-7">
-            <MoreLink href="/tentang/">Kenali kami lebih dekat</MoreLink>
-          </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function HomePageView() {
-  return (
-    <>
-      <HeroSection />
-      <HomeServicesSummary />
-      <WhyPlanSection />
-      <HomeAboutTeaser />
-      <section className={section}>
-        <Container>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Dari Lapangan" title="Proyek terbaru kami" />
-            <MoreLink href="/proyek/">Semua proyek &amp; galeri</MoreLink>
-          </div>
-          <MediaGallery items={videos.slice(0, 6)} layout="video" />
-        </Container>
-      </section>
-      <HomeEduTeaser />
-      <HomeCtaBand />
-    </>
-  );
-}
-
-/* ---------------- Tentang ---------------- */
-
-export function TentangPageView() {
-  return (
-    <>
-      <PageBanner
-        eyebrow="Tentang Kami"
-        title="Membangun ruang & harapan, berawal dari perencanaan yang tepat"
-        intro="Perusahaan jasa konstruksi, perencanaan bangunan, dan desain arsitektur di Bali yang mengutamakan perencanaan matang, biaya transparan, dan kualitas pekerjaan."
-        image="/video/sloof.webp"
-      />
-      <TentangSection />
-      <ValuesSection />
-      <FilosofiSection />
-      <PromiseSection />
-      <EduAccountSection />
-    </>
-  );
-}
-
-/* ---------------- Layanan ---------------- */
-
-const BUILD_IMG: Record<string, string> = {
-  'Rumah Tinggal': '/images/interior/render-2.webp',
-  Kost: '/video/pasang-bata.webp',
-  Kafe: '/images/interior/render-1.webp',
-  Kantor: '/video/dinding-kolom.webp',
-  Renovasi: '/video/panel-interior-2.webp',
-  Interior: '/images/interior/06.webp',
-};
-
-/** Jenis bangunan yang dikerjakan: kartu bergambar, klik langsung konsultasi via WhatsApp */
-function BuildingTypesSection() {
-  return (
-    <section className={`${section} bg-surface/60`}>
-      <Container>
-        <SectionHeading eyebrow="Jenis Bangunan" title="Bangunan yang kami kerjakan" />
-        <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-          Dari hunian pribadi sampai ruang usaha. Pilih jenis bangunan Anda untuk langsung
-          berkonsultasi.
-        </p>
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
-          {projectTypes.map((p) => (
-            <li key={p.label} data-reveal-block>
-              <a
-                href={buildWhatsAppLink(
-                  `Halo ${site.name}, saya ingin konsultasi untuk proyek ${p.label.toLowerCase()}.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-ink text-white"
-              >
-                <Image
-                  src={BUILD_IMG[p.label] ?? '/video/hero.webp'}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 33vw, 50vw"
-                  className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 p-4 md:p-6">
-                  <span className="block text-[11px] text-white/70 md:text-xs">{p.hint}</span>
-                  <span className="mt-0.5 block text-lg font-semibold md:text-2xl">{p.label}</span>
-                  <span className="mt-2 hidden text-xs font-semibold text-white/80 group-hover:underline sm:block">
-                    Konsultasi via WhatsApp →
+                <span className="absolute inset-x-0 top-0 p-4 md:p-6">
+                  <span className="block leading-snug font-bold md:text-lg">{k.label}</span>
+                  <span className="mt-0.5 block text-sm">
+                    {pekerjaan.filter((m) => m.grup === k.id).length} pekerjaan
                   </span>
                 </span>
-                <span className="sr-only"> (WhatsApp, tab baru)</span>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -226,42 +93,57 @@ function BuildingTypesSection() {
   );
 }
 
-export function LayananPageView() {
+export function HomePageView() {
   return (
     <>
-      <PageBanner
-        eyebrow="Layanan"
-        title="Dari rencana sampai serah terima"
-        intro="Perencanaan, desain & gambar kerja, RAB, pelaksanaan, pengawasan, hingga renovasi. Klik setiap layanan untuk melihat detail dan langsung bertanya lewat WhatsApp."
-        image="/video/dinding-kolom.webp"
-      />
+      <StudioRumah />
+      <section className={section}>
+        <Container>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <h2 className={judul}>Yang asli, langsung dari lapangan</h2>
+              <p className="mt-4 max-w-2xl leading-relaxed text-muted">
+                Rekaman tim kami saat menggali, merakit besi, mengecor, dan memasang dinding.
+              </p>
+            </div>
+            <MoreLink href="/pekerjaan/">Lihat semua</MoreLink>
+          </div>
+          <MediaGallery items={lapangan} layout="video" />
+        </Container>
+      </section>
+      <div className="bg-surface/60">
+        <KelompokSection />
+      </div>
       <LayananSection />
-      <PackagesSection />
-      <BuildingTypesSection />
-      <DeliverablesSection />
       <CaraKerjaSection />
+      <TentangSection />
+      <div className="pt-20 md:pt-28">
+        <HomeCtaBand />
+      </div>
     </>
   );
 }
 
-/* ---------------- Proyek ---------------- */
+/* ---------------- Pekerjaan ---------------- */
 
-export function ProyekPageView() {
+export function PekerjaanPageView() {
   return (
     <>
       <PageBanner
-        eyebrow="Proyek & Galeri"
-        title="Dokumentasi pekerjaan kami"
-        intro="Video proyek dari pondasi sampai finishing, desain interior beserta material pilihan, dan materi edukasi konstruksi."
+        eyebrow="Pekerjaan"
+        title="100 pekerjaan, dari tanah sampai finishing"
+        intro="Buka salah satu untuk melihat penjelasan, satuan di RAB, dan apa yang menentukan biayanya. Model bertanda Ilustrasi 3D bisa diputar."
         image="/video/pasang-bata.webp"
       />
-      <GalleryStats />
-      <ProyekSection />
-      <StagesTimeline />
-      <InteriorSection />
-      <EdukasiSection />
-      <InstagramSection />
-      <SimilarProjectCta />
+      <section id="daftar" className="scroll-mt-20 py-14 md:py-20">
+        <Container>
+          <h2 className="sr-only">Daftar pekerjaan</h2>
+          <Katalog />
+        </Container>
+      </section>
+      <div className="bg-surface/60">
+        <EdukasiSection />
+      </div>
     </>
   );
 }
@@ -282,7 +164,14 @@ function AreaSection() {
   return (
     <section className={`${section} bg-surface/60`}>
       <Container>
-        <SectionHeading eyebrow="Area Layanan" title="Melayani proyek di seluruh Bali" />
+        <h2 className={judul}>Melayani proyek di seluruh Bali</h2>
+        <iframe
+          src="https://www.google.com/maps?q=Bali&z=9&output=embed"
+          title="Peta Pulau Bali"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="mt-8 h-80 w-full rounded-3xl border-0 bg-surface md:h-[26rem]"
+        />
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {AREA.map(([name, detail]) => (
             <li

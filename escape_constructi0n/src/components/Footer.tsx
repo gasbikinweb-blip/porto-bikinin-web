@@ -146,7 +146,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {serviceNames.map((s) => (
                 <li key={s}>
-                  <Link href="/layanan/" className={colLink}>
+                  <Link href="/#layanan" className={colLink}>
                     <Ic name={s} />
                     {s}
                   </Link>

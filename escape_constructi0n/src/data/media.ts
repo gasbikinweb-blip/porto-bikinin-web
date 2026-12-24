@@ -1,5 +1,18 @@
+import { susunPekerjaan } from './pekerjaan';
+
+export const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/&/g, 'dan')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 export type Media = {
-  kind: 'video' | 'image';
+  kind: 'video' | 'image' | 'model';
+  /** Kunci alamat: #<key> dan /lihat/<key>/ */
+  key: string;
+  grup?: string;
+  /** Berkas foto/video, atau nama model 3D di src/lib/adegan.ts */
   src: string;
   /** Gambar kecil (thumbnail) yang tampil sebelum diklik */
   thumb: string;
@@ -23,6 +36,7 @@ const v = (
   portrait = false,
 ): Media => ({
   kind: 'video',
+  key: `proyek-${slug(title)}`,
   src: `/video/${name}.mp4`,
   thumb: `/video/${name}.webp`,
   title,
@@ -142,6 +156,7 @@ export const videos: Media[] = [
 
 const img = (src: string, tag: string, title: string, text: string, desc: string[]): Media => ({
   kind: 'image',
+  key: `interior-${slug(title)}`,
   src,
   thumb: src,
   title,
@@ -263,3 +278,5 @@ export const interiorItems: Media[] = [
     ],
   ),
 ];
+
+export const pekerjaan = susunPekerjaan([...videos, ...interiorItems]);

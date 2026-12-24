@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { InstagramLink } from './InstagramLink';
 import { MapsShortcut } from './LocationField';
+import { Model3D } from './Model3D';
 import { WhatsAppIcon } from './WhatsApp';
 import type { Media } from '@/data/media';
 import { shareUrl } from '@/data/share';
@@ -22,13 +23,6 @@ function playWithSound(v: HTMLVideoElement | null) {
   });
 }
 
-const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/&/g, 'dan')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-
 // Pilihan pertanyaan cepat; kalimatnya masuk ke pesan WhatsApp
 const QUESTIONS = {
   video: [
@@ -45,13 +39,55 @@ const QUESTIONS = {
   ],
 } as const;
 
+/** Kartu katalog: gambar di atas, nama dan ringkasan di bawah */
+function Kartu({ it, buka }: { it: Media; buka: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={buka}
+      className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-bg text-left transition-colors hover:border-amber md:rounded-3xl"
+    >
+      <span className="relative block aspect-[4/3] w-full overflow-hidden bg-[#ebe3d7]">
+        <Image
+          src={it.thumb}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <span
+          className={`absolute top-2 left-2 rounded-full px-2.5 py-1 text-[10px] font-semibold md:top-3 md:left-3 md:text-[11px] ${it.kind === 'model' ? 'bg-white/85 text-[#3a1c0b]' : 'bg-[#7a3b16] text-white'}`}
+        >
+          {it.kind === 'model' ? 'Ilustrasi 3D' : it.kind === 'video' ? 'Video asli' : 'Foto'}
+        </span>
+      </span>
+      <span className="flex flex-1 flex-col p-3 md:p-5">
+        <span className="text-sm leading-snug font-semibold md:text-base">{it.title}</span>
+        <span className="mt-1 text-xs leading-relaxed text-muted md:text-sm">{it.text}</span>
+      </span>
+      <span className="sr-only">, buka detail</span>
+    </button>
+  );
+}
+
 /**
  * Grid thumbnail. Klik → modal gaya katalog: media besar + panah + strip thumbnail di kiri,
  * detail, spesifikasi, pilihan pertanyaan, dan pratinjau pesan WhatsApp di kanan.
- * Tiap item punya alamat sendiri (#proyek-... / #interior-...) yang bisa disalin.
+ * Tiap item punya alamat sendiri (#<key>) yang bisa disalin.
  */
-export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video' | 'interior' }) {
-  const [open, setOpen] = useState<number | null>(null);
+export function MediaGallery({
+  items,
+  layout,
+  batas = items.length,
+}: {
+  items: Media[];
+  layout: 'video' | 'katalog';
+  /** Jumlah kartu yang tampil; sisanya tetap ada di halaman tetapi disembunyikan */
+  batas?: number;
+}) {
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const nomor = items.findIndex((it) => it.key === openKey);
+  const open = nomor < 0 ? null : nomor;
   const [q, setQ] = useState(0);
   const [note, setNote] = useState('');
   const [size, setSize] = useState('');
@@ -77,20 +113,18 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
   const dialog = useRef<HTMLDialogElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const m = open === null ? null : items[open];
-  const prefix = layout === 'video' ? 'proyek' : 'interior';
-  const hash = (it: Media) => `${prefix}-${slug(it.title)}`;
+  const jenis = m?.grup === 'interior' || m?.key.startsWith('interior-') ? 'interior' : 'video';
 
   // Buka langsung dari tautan bersama (#proyek-galian-pondasi)
   useEffect(() => {
     const fromHash = () => {
-      const i = items.findIndex((it) => `#${hash(it)}` === window.location.hash);
-      if (i >= 0) setOpen(i);
+      const it = items.find((x) => `#${x.key}` === window.location.hash);
+      if (it) setOpenKey(it.key);
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
     return () => window.removeEventListener('hashchange', fromHash);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [items]);
 
   useEffect(() => {
     const d = dialog.current;
@@ -98,7 +132,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
     if (open !== null && !d.open) d.showModal();
     if (open === null && d.open) d.close();
     if (open !== null) {
-      history.replaceState(null, '', `#${hash(items[open]!)}`);
+      history.replaceState(null, '', `#${items[open]!.key}`);
       strip.current
         ?.querySelector<HTMLElement>(`[data-i="${open}"]`)
         ?.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -107,25 +141,24 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
   }, [open]);
 
   function show(i: number | null) {
-    setOpen(i);
+    setOpenKey(i === null ? null : items[i]!.key);
     setQ(0);
     setNote('');
     setLoc('');
     setGeo('idle');
     setSize('');
     setCopied(false);
-    if (i === null)
-      history.replaceState(null, '', `#${prefix === 'proyek' ? 'proyek' : 'interior'}`);
+    if (i === null) history.replaceState(null, '', window.location.pathname);
   }
   const go = (dir: number) => open !== null && show((open + dir + items.length) % items.length);
 
-  const questions = QUESTIONS[layout];
-  const link = m ? shareUrl(hash(m)) : '';
+  const questions = QUESTIONS[jenis];
+  const link = m ? shareUrl(m.key) : '';
   const pesan = m
     ? [
         `Halo ${site.name}, saya tertarik dengan "${m.title}". ${questions[q]![1]}`,
         ...(size.trim()
-          ? [`${layout === 'video' ? 'Luas/ukuran proyek' : 'Perkiraan ukuran'}: ${size.trim()}`]
+          ? [`${jenis === 'video' ? 'Luas/ukuran proyek' : 'Perkiraan ukuran'}: ${size.trim()}`]
           : []),
         ...(note.trim() ? [`Catatan: ${note.trim()}`] : []),
         ...(loc.trim() ? [`Lokasi proyek: ${loc.trim()}`] : []),
@@ -146,15 +179,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
   const grid =
     layout === 'video'
       ? 'mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-5'
-      : 'mt-10 grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-4';
-  const tileClass = (i: number) =>
-    layout === 'video'
-      ? 'aspect-[4/3]'
-      : i < 3
-        ? 'col-span-2 aspect-[4/3] md:col-span-2'
-        : i < 5
-          ? 'col-span-2 aspect-[4/3] md:col-span-3'
-          : 'aspect-[3/4] md:col-span-2';
+      : 'mt-8 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4';
 
   const input =
     'w-full min-w-0 rounded-xl border border-line bg-bg px-3.5 py-2.5 text-xs outline-none focus:border-amber';
@@ -164,45 +189,48 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
       <ul className={grid}>
         {items.map((it, i) => (
           <li
-            key={it.src}
-            id={hash(it)}
-            className={`scroll-mt-28 ${tileClass(i)}`}
+            key={it.key}
+            className={layout === 'video' ? 'aspect-[4/3]' : i < batas ? '' : 'hidden'}
             data-reveal-block
           >
-            <button
-              type="button"
-              onClick={() => show(i)}
-              className="group relative block h-full w-full overflow-hidden rounded-3xl bg-ink text-left text-white"
-            >
-              <Image
-                src={it.thumb}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-              {it.kind === 'video' && (
-                <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#3a1c0b] shadow-lg transition-transform group-hover:scale-110">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="ml-0.5 h-6 w-6"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+            {layout === 'katalog' ? (
+              <Kartu it={it} buka={() => show(i)} />
+            ) : (
+              <button
+                type="button"
+                onClick={() => show(i)}
+                className="group relative block h-full w-full overflow-hidden rounded-3xl bg-ink text-left text-white"
+              >
+                <Image
+                  src={it.thumb}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                {it.kind === 'video' && (
+                  <span className="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#3a1c0b] shadow-lg transition-transform group-hover:scale-110">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="ml-0.5 h-6 w-6"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                )}
+                <span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[11px] font-medium backdrop-blur">
+                  {it.tag}
                 </span>
-              )}
-              <span className="absolute top-3 left-3 rounded-full bg-black/55 px-3 py-1 text-[11px] font-medium backdrop-blur">
-                {it.tag}
-              </span>
-              <span className="absolute inset-x-0 bottom-0 p-4 md:p-5">
-                <span className="block font-semibold">{it.title}</span>
-                <span className="mt-0.5 block text-xs text-white/75 md:text-sm">{it.text}</span>
-              </span>
-              <span className="sr-only">, buka detail</span>
-            </button>
+                <span className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                  <span className="block font-semibold">{it.title}</span>
+                  <span className="mt-0.5 block text-xs text-white/75 md:text-sm">{it.text}</span>
+                </span>
+                <span className="sr-only">, buka detail</span>
+              </button>
+            )}
           </li>
         ))}
       </ul>
@@ -253,6 +281,8 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
                     controls
                     className="h-[42svh] max-h-[460px] w-full object-contain sm:h-auto sm:max-h-none sm:aspect-square md:h-full md:aspect-auto"
                   />
+                ) : m.kind === 'model' ? (
+                  <Model3D nama={m.src} thumb={m.thumb} judul={m.title} />
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -296,7 +326,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
               >
                 {items.map((it, i) => (
                   <button
-                    key={it.src}
+                    key={it.key}
                     data-i={i}
                     type="button"
                     onClick={() => show(i)}
@@ -346,7 +376,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
               {m.spec && (
                 <div className="mt-5">
                   <h4 className="font-serif text-xl">
-                    {layout === 'video' ? 'Detail Pekerjaan' : 'Spesifikasi'}
+                    {jenis === 'video' ? 'Detail Pekerjaan' : 'Spesifikasi'}
                   </h4>
                   <dl className="mt-2 border-t border-line text-sm">
                     {m.spec.map(([k, v]) => (
@@ -379,18 +409,18 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
                     </button>
                   ))}
                 </div>
-                <div className={`mt-3 grid gap-2 ${layout === 'interior' ? 'sm:grid-cols-2' : ''}`}>
+                <div className={`mt-3 grid gap-2 ${jenis === 'interior' ? 'sm:grid-cols-2' : ''}`}>
                   <input
                     className={input}
                     value={size}
                     onChange={(e) => setSize(e.target.value)}
                     placeholder={
-                      layout === 'video' ? 'Luas proyek (opsional)' : 'Perkiraan ukuran (opsional)'
+                      jenis === 'video' ? 'Luas proyek (opsional)' : 'Perkiraan ukuran (opsional)'
                     }
                     maxLength={60}
                     aria-label="Ukuran (opsional)"
                   />
-                  {layout === 'interior' && (
+                  {jenis === 'interior' && (
                     <input
                       className={input}
                       value={note}
@@ -401,7 +431,7 @@ export function MediaGallery({ items, layout }: { items: Media[]; layout: 'video
                     />
                   )}
                 </div>
-                {layout === 'video' && (
+                {jenis === 'video' && (
                   <div className="mt-2">
                     <div className="flex gap-2">
                       <input

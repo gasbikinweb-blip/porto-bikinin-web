@@ -2,12 +2,10 @@
 
 import { usePathname } from 'next/navigation';
 
-// Paket Pro: 5 halaman
+// Paket Bulan: 3 halaman
 const items = [
   { href: '/', label: 'Beranda' },
-  { href: '/tentang/', label: 'Tentang' },
-  { href: '/layanan/', label: 'Layanan' },
-  { href: '/proyek/', label: 'Proyek' },
+  { href: '/pekerjaan/', label: 'Pekerjaan' },
   { href: '/kontak/', label: 'Kontak' },
 ] as const;
 
