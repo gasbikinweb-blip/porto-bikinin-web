@@ -19,11 +19,11 @@ export function ThemeToggle() {
     const root = document.documentElement;
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sinkronisasi sekali dengan DOM
-    setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+    setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
   }, []);
 
   const toggle = () => {
-    const next: Theme = theme === 'light' ? 'dark' : 'light';
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
     const root = document.documentElement;
     root.classList.add('theme-transition');
     root.dataset.theme = next;
@@ -36,14 +36,14 @@ export function ThemeToggle() {
     setTheme(next);
   };
 
-  const isLight = theme === 'light';
+  const isLight = theme !== 'dark';
   return (
     <button
       type="button"
       onClick={toggle}
       aria-label={isLight ? 'Ganti ke mode gelap' : 'Ganti ke mode terang'}
       title={isLight ? 'Mode gelap' : 'Mode terang'}
-      className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-line text-foreground transition-colors hover:border-accent hover:text-accent-strong"
+      className="relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-md border border-line transition-colors hover:border-foreground"
     >
       {/* Matahari */}
       <svg

@@ -1,27 +1,30 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = { title: 'Halaman Tidak Ditemukan' };
+export const metadata: Metadata = { title: 'Halaman tidak ditemukan' };
 
-// Halaman 404 custom (diekspor menjadi out/404.html)
+// Halaman 404 (diekspor menjadi out/404.html)
 export default function NotFound() {
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-4 py-24 text-center">
-      <p className="animate-in font-serif text-8xl text-accent">404</p>
-      <h1 className="animate-in font-serif text-3xl sm:text-5xl">Halaman Tidak Ditemukan</h1>
-      <p className="text-muted">Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan.</p>
-      <div className="mt-4 flex flex-wrap justify-center gap-3">
+    <section className="wrap grid flex-1 content-center py-24">
+      <h1 className="max-w-[16ch] font-serif text-[clamp(1.8rem,1rem+4.5vw,4rem)] leading-[1.05] font-semibold text-balance [overflow-wrap:anywhere]">
+        Pintu ini tidak menuju ke mana-mana
+      </h1>
+      <p className="mt-4 max-w-[50ch] text-[1.08rem] leading-relaxed text-muted">
+        Halaman yang Anda cari tidak ada atau sudah dipindahkan.
+      </p>
+      <div className="mt-7 flex flex-wrap gap-3">
         <Link
           href="/"
-          className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-background hover:bg-accent-strong"
+          className="inline-flex min-h-12 items-center rounded-md bg-accent px-6 font-semibold text-background hover:bg-accent-strong"
         >
-          Kembali ke Beranda
+          Ke Beranda
         </Link>
         <Link
-          href="/#portofolio"
-          className="rounded-full border border-line px-6 py-3 text-sm hover:border-accent"
+          href="/katalog/"
+          className="inline-flex min-h-12 items-center rounded-md border border-line px-6 font-semibold hover:border-foreground"
         >
-          Lihat Katalog
+          Lihat katalog
         </Link>
       </div>
     </section>

@@ -13,7 +13,7 @@ import './globals.css';
 const manrope = Manrope({ subsets: ['latin'], variable: '--font-body' });
 const bitter = Bitter({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['600', '700'],
   variable: '--font-heading',
 });
 
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'id_ID',
@@ -36,7 +37,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#16130f',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#e6e4de' },
+    { media: '(prefers-color-scheme: dark)', color: '#1b1815' },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -52,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Link lewati navigasi untuk pengguna keyboard / pembaca layar */}
         <a
           href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
         >
           Lewati ke konten utama
         </a>

@@ -1,25 +1,20 @@
 'use client';
 
-// Navbar transparan di atas, lalu muncul latar blur saat halaman di-scroll
-import { usePathname } from 'next/navigation';
+// Header menyatu dengan halaman di atas, lalu berlatar penuh saat digulir
 import { useEffect, useState } from 'react';
 
 export function HeaderShell({ children }: { children: React.ReactNode }) {
-  const [scrolled, setScrolled] = useState(false);
-  // Di beranda, navbar transparan berada di atas video gelap: paksa teks terang di mode apa pun
-  const overHero = usePathname() === '/' && !scrolled;
-
+  const [gulir, setGulir] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const f = () => setGulir(window.scrollY > 24);
+    f();
+    window.addEventListener('scroll', f, { passive: true });
+    return () => window.removeEventListener('scroll', f);
   }, []);
-
   return (
     <header
-      data-scrolled={scrolled}
-      className={`${overHero ? 'theme-dark' : ''} group/header sticky top-0 z-30 border-b border-transparent transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 data-[scrolled=true]:border-line data-[scrolled=true]:bg-background/85 data-[scrolled=true]:shadow-[0_10px_40px_-10px_rgb(0_0_0/0.35)] data-[scrolled=true]:backdrop-blur-md`}
+      data-gulir={gulir}
+      className="sticky top-0 z-30 transition-[background-color,box-shadow] duration-300 data-[gulir=true]:bg-background data-[gulir=true]:shadow-[0_1px_0_var(--line)]"
     >
       {children}
     </header>

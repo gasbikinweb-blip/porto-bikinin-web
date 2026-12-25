@@ -1,31 +1,33 @@
-# Ruang Mebel – Website Katalog
+# UD Karunia Jati
 
-Website katalog satu halaman untuk **Ruang Mebel**, furnitur kayu jati solid buatan pengrajin Jepara
-(nakas, bufet & credenza, meja TV, meja tamu, meja makan). Konten dari Instagram
-[@ruangmebelfurniture](https://www.instagram.com/ruangmebelfurniture/): 71 produk, 448 foto, 72 video.
-Semua pemesanan lewat WhatsApp (0821-4132-560).
+Website katalog statis (Next.js static export). Semua pemesanan lewat WhatsApp, tanpa backend.
 
-## Stack
+| Halaman      | Isi                                                                                                |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| `/`          | Animasi 3D dari gelondong jadi pintu, perancang pintu, video workshop, karya pilihan, ukuran kusen |
+| `/katalog/`  | 100 karya: kategori, pencarian, simpanan, dan 75 video                                             |
+| `/pesan/`    | Cara pesan, penyusun pesan WhatsApp, tanya jawab, kontak dan peta                                  |
+| `/p/<slug>/` | Halaman share per karya supaya link di WhatsApp tampil bergambar                                   |
 
-Next.js 16 (App Router, `output: 'export'`), TypeScript strict, Tailwind CSS v4. Tanpa backend.
-
-## Perintah
+## Menjalankan
 
 ```bash
 npm install
-npm run dev        # pengembangan
-npm run build      # hasil statis di out/
-npm run assets     # olah ulang foto & video dari "assets ruang-mebel-furniture/" lalu tulis ulang data
+npm run dev      # http://localhost:3000
+npm run build    # hasil statis di folder out/
 ```
 
-## Struktur konten
+## Mengubah isi
 
-- `scripts/ruang-mebel-assets/manifest.py` – nama & kategori tiap produk (urutan = kelompok caption).
-- `scripts/ruang-mebel-assets/build.py` – foto → `public/projects/<slug>/NN.webp`, video → `public/stories/`.
-- `scripts/ruang-mebel-assets/gen_ts.py` – menulis `src/data/products.ts` & `src/data/stories.ts`.
-- `src/lib/config.ts` – nama toko, nomor WA, media sosial, alamat workshop.
-- Logo: `public/brand/logo-mask.png` (dipakai sebagai masker, warnanya ikut tema).
+- Kontak, alamat, nomor WhatsApp: `src/lib/config.ts` atau variabel `NEXT_PUBLIC_*`.
+- Karya: ubah `scripts/karunia-assets/katalog.txt`, lalu `npm run katalog` (menulis `src/data/products.ts`,
+  `src/data/stories.ts`, dan `public/karya`) dan `npm run og` (gambar share). Jangan ubah `products.ts` dengan tangan.
+- Slug lama yang pernah dibagikan tetap terbuka lewat `scripts/karunia-assets/slug-lama.txt`.
+- 3D: pilihan di `src/lib/pintu.ts`, gambar relief di `src/lib/motif.ts`, adegan di `src/lib/bengkel.ts`.
+
+Foto dan video mentah ada di `Gambar/` dan tidak ikut ke git. `npm run assets` (`build.py`) hanya mengolah bahan mentah
+Instagram versi lama; jalankan `npm run katalog` sesudahnya, karena data yang dipakai website berasal dari sana.
 
 ## Deploy
 
-Vercel: Root Directory `ruang-mebel-furniture`, `vercel.json` mengatur output dan header keamanan.
+Vercel memakai `vercel.json` (Root Directory: `ud-karunia_jati`). Header keamanan untuk hosting lain ada di `public/_headers`.

@@ -1,125 +1,238 @@
 'use client';
 
-// Detail produk dalam modal (bukan halaman terpisah). Dibuka lewat link #produk-[slug],
-// jadi bisa dibagikan (mis. /produk#produk-o-chair) dan tombol Back menutupnya.
+// Detail karya dalam pop-up. Dibuka lewat link #produk-<slug>, jadi bisa dibagikan dan tombol Back menutupnya.
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { getAllProducts, getCategory, type Product } from '@/data/products';
-import { formatPrice } from '@/lib/format';
-import { ProductGallery } from './ProductGallery';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faBookmark,
+  faChevronLeft,
+  faChevronRight,
+  faShareNodes,
+  faXmark,
+} from '@fortawesome/free-solid-svg-icons';
+import { WhatsAppIcon } from './icons';
+import { fotoKarya, getCategory, getProduct, products, type Product } from '@/data/products';
 import { stories } from '@/data/stories';
-import { InquiryComposer } from './InquiryComposer';
+import { ubahSimpanan, useSimpanan } from '@/lib/simpan';
+import { buildWhatsAppLink, productMessage, productUrl } from '@/lib/whatsapp';
 
-const PREFIX = '#produk-';
-const bySlug = new Map(getAllProducts().map((p) => [p.slug, p]));
-
-function productFromHash(): Product | null {
-  const h = window.location.hash;
-  return h.startsWith(PREFIX) ? (bySlug.get(h.slice(PREFIX.length)) ?? null) : null;
-}
+const AWALAN = '#produk-';
+const dariHash = () =>
+  location.hash.startsWith(AWALAN)
+    ? (getProduct(location.hash.slice(AWALAN.length)) ?? null)
+    : null;
+const bulat =
+  'grid size-11 max-[219px]:size-10 shrink-0 place-items-center rounded-md border border-line transition hover:border-foreground';
 
 export function ProductModal() {
   const ref = useRef<HTMLDialogElement>(null);
-  const [product, setProduct] = useState<Product | null>(null);
+  const isi = useRef<HTMLDivElement>(null);
+  const [p, setP] = useState<Product | null>(null);
+  const [foto, setFoto] = useState(0);
+  const [kabar, setKabar] = useState('');
+  const simpanan = useSimpanan();
 
   useEffect(() => {
-    const sync = () => setProduct(productFromHash());
-    sync();
-    // popstate: menangkap perubahan hash lewat history API (mis. navigasi router)
-    window.addEventListener('hashchange', sync);
-    window.addEventListener('popstate', sync);
+    const baca = () => {
+      setP(dariHash());
+      setFoto(0);
+      setKabar('');
+    };
+    baca();
+    window.addEventListener('hashchange', baca);
+    window.addEventListener('popstate', baca);
     return () => {
-      window.removeEventListener('hashchange', sync);
-      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', baca);
+      window.removeEventListener('popstate', baca);
     };
   }, []);
 
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
-    if (product && !d.open) d.showModal();
-    if (!product && d.open) d.close();
-    document.body.style.overflow = product ? 'hidden' : '';
-  }, [product]);
+    if (p && !d.open) d.showModal();
+    if (!p && d.open) d.close();
+    document.body.style.overflow = p ? 'hidden' : '';
+    // Bisukan video kartu yang sedang bersuara
+    if (p) window.dispatchEvent(new CustomEvent('reel-sound', { detail: null }));
+    isi.current?.scrollTo(0, 0);
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [p]);
 
-  const close = () => {
+  const tutup = () => {
     // Hapus hash tanpa melompat ke atas halaman
-    history.replaceState(null, '', window.location.pathname + window.location.search);
-    setProduct(null);
+    history.replaceState(history.state, '', location.pathname + location.search);
+    setP(null);
+  };
+  const pindah = (n: number) => {
+    if (!p) return;
+    const sama = products.filter((x) => x.category === p.category);
+    const q = sama[(sama.indexOf(p) + n + sama.length) % sama.length]!;
+    history.replaceState(history.state, '', `${AWALAN}${q.slug}`);
+    setP(q);
+    setFoto(0);
+    setKabar('');
+  };
+  const bagikan = async () => {
+    if (!p) return;
+    const url = productUrl(p.slug);
+    try {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches)
+        await navigator.share({ title: p.name, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setKabar('Link disalin');
+      }
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setKabar(url);
+    }
   };
 
-  const specs = product
-    ? [
-        { label: 'Bahan', value: product.specs.material },
-        { label: 'Ukuran', value: product.specs.dimensions },
-        { label: 'Warna', value: product.specs.colors.join(', ') },
-      ]
-    : [];
+  const video = p ? stories.filter((s) => s.product === p.slug) : [];
+  const ukuran = p?.photos[foto] ?? p?.photos[0];
+  const simpan = !!p && simpanan.includes(p.slug);
 
   return (
     <dialog
       ref={ref}
-      aria-labelledby="judul-produk"
+      aria-labelledby="judul-karya"
       onCancel={(e) => {
         e.preventDefault();
-        close();
+        tutup();
       }}
-      onClick={(e) => e.target === e.currentTarget && close()}
-      className="m-auto max-h-[92vh] w-[min(94vw,1040px)] overflow-hidden rounded-3xl bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      onClick={(e) => e.target === e.currentTarget && tutup()}
+      onKeyDown={(e) => {
+        if (e.target instanceof HTMLVideoElement) return;
+        if (e.key === 'ArrowRight') pindah(1);
+        if (e.key === 'ArrowLeft') pindah(-1);
+      }}
+      className="m-auto max-h-[94dvh] w-[min(96vw,66rem)] max-w-none overflow-hidden rounded-lg bg-background p-0 text-foreground shadow-2xl backdrop:bg-black/75"
     >
-      {product && (
-        <div key={product.slug} className="max-h-[92vh] overflow-y-auto">
-          <button
-            type="button"
-            onClick={close}
-            aria-label="Tutup detail produk"
-            className="sticky top-3 z-10 float-right mr-3 grid size-11 place-items-center rounded-full bg-background/90 text-xl shadow backdrop-blur hover:text-accent-strong"
-          >
-            ✕
-          </button>
-          <div className="grid grid-cols-1 gap-8 p-4 sm:p-8 md:grid-cols-2 md:gap-10">
-            <div className="min-w-0 space-y-4">
-              <ProductGallery images={product.images} />
-              {stories
-                .filter((s) => s.product === product.slug && s.video)
-                .map((s) => (
-                  <figure key={s.slug}>
+      {p && ukuran && (
+        <div ref={isi} className="max-h-[94dvh] overflow-y-auto overscroll-contain">
+          <div className="sticky top-0 z-20 flex items-center gap-2 bg-background/95 px-3 max-[219px]:gap-1 max-[219px]:px-1.5 py-2 sm:px-5">
+            <button
+              type="button"
+              onClick={() => pindah(-1)}
+              aria-label="Karya sebelumnya"
+              className={bulat}
+            >
+              <FontAwesomeIcon icon={faChevronLeft} className="size-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => pindah(1)}
+              aria-label="Karya berikutnya"
+              className={bulat}
+            >
+              <FontAwesomeIcon icon={faChevronRight} className="size-4" />
+            </button>
+            <button type="button" onClick={tutup} aria-label="Tutup" className={`${bulat} ml-auto`}>
+              <FontAwesomeIcon icon={faXmark} className="size-5" />
+            </button>
+          </div>
+          <div className="grid gap-6 px-3 pb-6 max-[219px]:px-2 sm:px-5 max-md:grid-cols-1 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:gap-9">
+            <div className="min-w-0">
+              <Image
+                key={`${p.slug}${foto}`}
+                src={fotoKarya(p.slug, foto)}
+                alt={`${p.name}, foto ${foto + 1}`}
+                width={ukuran[0]}
+                height={ukuran[1]}
+                priority
+                className="animate-in mx-auto max-h-[72dvh] w-auto max-w-full rounded-md"
+              />
+              {p.photos.length > 1 && (
+                <div className="mt-3 flex justify-center gap-2">
+                  {p.photos.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setFoto(i)}
+                      aria-label={`Foto ${i + 1}`}
+                      aria-pressed={i === foto}
+                      className="relative size-16 overflow-hidden rounded-md opacity-65 ring-accent transition hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-3"
+                    >
+                      <Image
+                        src={fotoKarya(p.slug, i, true)}
+                        alt=""
+                        fill
+                        sizes="64px"
+                        className="object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="min-w-0">
+              <p className="text-[0.95rem] text-muted">{getCategory(p.category).name}</p>
+              <h2
+                id="judul-karya"
+                className="mt-1 font-serif text-[clamp(1.4rem,1.1rem+1.6vw,2.3rem)] leading-tight font-semibold text-balance [overflow-wrap:anywhere]"
+              >
+                {p.name}
+              </h2>
+              <p className="mt-3 text-[1.05rem] leading-relaxed">{p.text}</p>
+              <dl className="mt-5 grid gap-x-5 gap-y-2.5 border-y border-line py-4 min-[360px]:grid-cols-[auto_minmax(0,1fr)]">
+                <dt className="text-muted">Bahan</dt>
+                <dd>Kayu jati perhutani</dd>
+                <dt className="text-muted">Ukuran</dt>
+                <dd>Dibuat sesuai ukuran Anda</dd>
+                <dt className="text-muted">Harga</dt>
+                <dd>Dihitung dari ukuran, model, dan jumlah</dd>
+              </dl>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <a
+                  href={buildWhatsAppLink(productMessage(p))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 flex-1 basis-52 items-center justify-center gap-2.5 rounded-md bg-accent px-5 max-[219px]:px-2 text-center font-semibold text-background transition hover:bg-accent-strong"
+                >
+                  <WhatsAppIcon className="size-5 shrink-0" />
+                  Tanya harga
+                  <span className="sr-only"> lewat WhatsApp (tab baru)</span>
+                </a>
+                <button
+                  type="button"
+                  aria-pressed={simpan}
+                  onClick={() => ubahSimpanan(p.slug)}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-line px-4 font-semibold transition hover:border-foreground aria-pressed:border-accent aria-pressed:text-accent-strong"
+                >
+                  <FontAwesomeIcon icon={faBookmark} className="size-4" />
+                  {simpan ? 'Tersimpan' : 'Simpan'}
+                </button>
+                <button
+                  type="button"
+                  onClick={bagikan}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-md border border-line px-4 font-semibold transition hover:border-foreground"
+                >
+                  <FontAwesomeIcon icon={faShareNodes} className="size-4" />
+                  Bagikan
+                </button>
+              </div>
+              <p role="status" className="mt-2 min-h-6 text-[0.95rem] break-all text-sage">
+                {kabar}
+              </p>
+              {video.length > 0 && (
+                <div className="mt-3 grid grid-cols-2 gap-3 max-[359px]:grid-cols-1">
+                  {video.map((s, i) => (
                     <video
+                      key={s.slug}
                       src={`/stories/${s.slug}.mp4`}
                       poster={`/stories/${s.slug}.webp`}
                       controls
                       playsInline
                       preload="none"
-                      aria-label={s.alt}
-                      className="mx-auto aspect-[9/16] max-h-[70vh] w-full max-w-xs rounded-2xl bg-black object-cover"
+                      aria-label={`Video ${i + 1}: ${s.title}`}
+                      className="aspect-[9/16] w-full rounded-md bg-black object-cover"
                     />
-                    <figcaption className="mt-2 text-center text-xs text-muted">Video produk</figcaption>
-                  </figure>
-                ))}
-            </div>
-            <div className="min-w-0">
-              <p className="text-xs font-semibold tracking-[0.25em] text-accent uppercase">
-                {getCategory(product.category).name}
-              </p>
-              <h2 id="judul-produk" className="mt-2 font-serif text-3xl font-medium sm:text-4xl">
-                {product.name}
-              </h2>
-              <p className="mt-3 text-lg text-accent-strong">{formatPrice(product.price)}</p>
-              <p className="mt-5 leading-relaxed text-foreground/85">{product.description}</p>
-
-              <dl className="mt-6 divide-y divide-line border-y border-line">
-                {specs.map((s) => (
-                  <div key={s.label} className="grid grid-cols-1 gap-0.5 py-3 text-sm min-[400px]:grid-cols-[6rem_1fr] min-[400px]:gap-3 sm:grid-cols-3 sm:gap-4">
-                    <dt className="text-muted">{s.label}</dt>
-                    <dd className="min-w-0 break-words sm:col-span-2">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <InquiryComposer key={product.slug} product={product} />
-              <p className="mt-4 text-xs text-muted">
-                Ukuran, model, dan warna finishing bisa disesuaikan. Harga & ongkos kirim final
-                dikonfirmasi lewat WhatsApp.
-              </p>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

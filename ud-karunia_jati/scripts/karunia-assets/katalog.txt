@@ -1,0 +1,101 @@
+# kategori | slug | nama | foto (kode/nomor, foto pertama = sampul) | video (kode[-n]) | keterangan
+panel | kupu-tarung-delapan-panel | Kupu Tarung Panel Besar | dpfhrlqkehe/1 | dpfghbdadde dlebuootfkd | Dua daun dengan panel mendatar bersusun dan bingkai timbul.
+panel | tiga-daun-panel | Tiga Daun Panel Dua Susun | dmopu8-to3-/1 | dmopu8-to3- | Tiga daun pintu dengan panel tinggi di atas dan panel pendek di bawah.
+panel | panel-bingkai-tebal | Pintu Panel Bingkai Tebal | dmopu8-to3-/3 | | Panel tunggal memanjang dengan bingkai tebal yang menonjol.
+panel | panel-tiga-susun | Pintu Panel Tiga Susun | dahkblnmt7g/3 | | Panel tinggi, panel ramping di tengah, lalu panel tinggi lagi.
+panel | kupu-tarung-kotak-kecil | Kupu Tarung Panel Kotak | dz4tcarghrh/6 | | Panel besar atas bawah dengan sepasang kotak kecil di tengah.
+panel | kupu-tarung-bingkai-ganda | Kupu Tarung Bingkai Ganda | dz4tcarghrh/5 | | Panel kotak bersusun dengan bingkai rangkap di setiap panel.
+panel | kupu-tarung-lengkung | Kupu Tarung Lengkung Silang | dahkblnmt7g/11 | | Garis lengkung dari dua daun bertemu di tengah saat pintu ditutup.
+panel | kupu-tarung-dan-pasangan | Kupu Tarung & Pintu Tunggal Senada | dahkblnmt7g/13 | | Satu set pintu dua daun dan pintu tunggal dengan model yang sama.
+panel | panel-lima-susun | Pintu Panel Lima Susun | dahkblnmt7g/14 | | Panel mendatar bersusun, difoto saat sudah terpasang di kusennya.
+panel | panel-kamar-terpasang | Pintu Kamar Panel Dua Susun | duhfm2yizmy/5 | | Pintu kamar dengan dua panel, sudah terpasang.
+panel | panel-tengah-ramping | Pintu Panel Tengah Ramping | dl3gulmtbh-/2 | | Panel ramping melintang di tengah memisahkan dua panel besar.
+panel | panel-kotak-bersusun | Pintu Panel Kotak Bersusun | dl3gulmtbh-/4 | dl3gulmtbh--2 | Kotak panel berpasangan dari atas ke bawah.
+panel | kupu-tarung-tiga-panel | Kupu Tarung Tiga Panel | drqkq-3kmtz/1 | | Dua daun, masing-masing tiga panel dengan bingkai bertingkat.
+panel | panel-klasik | Pintu Panel Klasik | drqkq-3kmtz/7 | | Dua panel dengan bingkai timbul dan serat yang rapi.
+panel | panel-serat-lurus | Pintu Panel Serat Lurus | dz4tcarghrh/4 | dnndiqvthjk-3 | Panel polos lebar yang menonjolkan serat jatinya.
+panel | panel-natural | Pintu Panel Natural | ddvrc2bfbf6/1 | ddvrc2bfbf6 | Dua panel, kayu masih warna aslinya sebelum finishing.
+panel | panel-tiga-daun-workshop | Set Pintu Panel Tiga Daun | dgzknxqgy8z/1 | dgzknxqgy8z | Tiga daun pintu selesai dirakit di workshop.
+panel | panel-ramping | Set Pintu Panel Ramping | dn9iwelcfps/1 | dn9iwelcfps | Tiga daun ramping dengan panel dua susun.
+panel | kupu-tarung-dada-lengkung | Kupu Tarung Panel Lengkung | dt1-ttlcrn4/9 | dfipy15h7oo | Panel atas dan bawah bertemu pada garis lengkung di tengah.
+panel | lipat-lima-daun | Pintu Lipat Lima Daun | dpytznjiur-/3 | | Pintu lipat lebar dengan rel atas, panel lengkung, dan jeruji di atas.
+panel | panel-finishing-tua | Pintu Panel Finishing Tua | dpytznjiur-/1 | dckpmrntkc7 | Panel memanjang dengan warna cokelat tua, sudah terpasang.
+panel | panel-oval | Pintu Panel Oval | duhfm2yizmy/2 | | Panel oval mendatar di tengah, diapit panel lengkung.
+panel | kupu-tarung-lidah-alur | Kupu Tarung Lidah Alur | dahkblnmt7g/1 | | Isi panelnya beralur tegak, warna madu.
+panel | kupu-tarung-garis-bertingkat | Kupu Tarung Panel Garis Bertingkat | dfowzy7mstl/10 | | Garis siku bertingkat mengisi setiap panel.
+garis | garis-geometris | Pintu Garis Geometris | dgcmkgihyp1/1 dvcfzficsqx/3 | dgcmkgihyp1 | Garis miring saling memotong membentuk bidang chevron.
+garis | solid-gagang-panjang | Kupu Tarung Polos Gagang Panjang | dz4tcarghrh/8 | dnkeccmzaud | Dua daun polos dengan gagang kayu tegak yang panjang.
+garis | salur-empat-daun | Pintu Salur Empat Daun | dahkblnmt7g/12 | | Empat daun dengan bidang salur tegak.
+garis | salur-penuh | Pintu Salur Tegak Natural | dfowzy7mstl/3 | | Alur tegak dari atas sampai bawah, warna kayu asli.
+garis | salur-rapat | Pintu Salur Rapat Finishing | duhfm2yizmy/7 | | Salur rapat setelah finishing, bayangannya terlihat dari samping.
+garis | garis-silang | Pintu Garis Silang | dfywkvfbmcr/1 | dfywkvfbmcr | Garis gelap tegak dan mendatar, terpasang dengan gagang panjang.
+garis | alur-dalam-kusen | Pintu Alur Lebar dengan Kusen | dl3gulmtbh-/7 | | Daun beralur berdiri di dalam kusennya sebelum dikirim.
+garis | solid-pelat-besi | Pintu Solid Pelat Besi | dl3gulmtbh-/5 | doa9fc9ct6k | Daun solid dengan pelat besi di sisi tebalnya.
+garis | garis-kotak-bertaut | Pintu Garis Kotak Bertaut | dmopu8-to3-/2 | | Garis tipis membentuk kotak yang saling bertaut.
+garis | alur-kotak-kotak | Pintu Alur Kotak-kotak | dmopu8-to3-/4 | | Alur tegak dan mendatar membagi daun menjadi kotak panjang.
+garis | garis-palang | Pintu Solid Garis Palang | dmzwmcrxm-p/1 | dmzwmcrxm-p dpfghbdadde-2 | Satu garis tegak dan satu garis mendatar di bidang polos.
+garis | alur-tengah | Pintu Alur Tengah | dpfghbdadde/1 | | Beberapa alur tegak di sepertiga lebar daun.
+garis | solid-sepasang | Kupu Tarung Solid Polos | dqdkd-wd0kw/1 | dqdkd-wd0kw | Dua daun solid polos yang memperlihatkan serat kayu.
+garis | garis-tumpang | Kupu Tarung Garis Tumpang | drqkq-3kmtz/3 | | Garis persegi bertumpuk dengan sepasang gagang kuningan.
+garis | garis-mendatar | Set Pintu Garis Mendatar | drqkq-3kmtz/8 | | Tiga daun dengan garis mendatar di bagian atas dan bawah.
+garis | alur-rapat-tengah | Pintu Alur Rapat | drqkq-3kmtz/9 | | Alur rapat di tengah, polos di kedua sisinya.
+garis | salur-cokelat | Pintu Salur Cokelat Tua | dt-yyxfax9r/1 | dt-yyxfax9r | Sepasang pintu salur sesudah finishing cokelat mengilap.
+garis | garis-siku | Pintu Garis Siku | dt1-ttlcrn4/2 | | Garis siku bertingkat yang sedang dikerjakan di workshop.
+garis | garis-segi-delapan | Pintu Garis Segi Delapan | dt1-ttlcrn4/5 | | Garis segi delapan berlapis dari dua daun yang bertemu.
+garis | salur-lingkaran | Pintu Salur Aksen Lingkaran | dt1-ttlcrn4/12 | | Separuh daun bersalur, separuh polos dengan cekungan lingkaran.
+garis | pintu-utama-terpasang | Pintu Utama Terpasang | dtharvldfdz/1 | dtharvldfdz dopc4laazq3 | Pintu utama lebar yang sudah terpasang, difoto saat dibuka.
+garis | diagonal-ketupat | Pintu Diagonal Belah Ketupat | duhfm2yizmy/1 | | Lajur miring berisi belah ketupat, warna cokelat tua.
+garis | salur-lebar | Pintu Salur Lebar | duhfm2yizmy/3 | | Daun lebar bersalur rapat dengan gagang hitam.
+garis | chevron-kupu-tarung | Kupu Tarung Chevron | duhfm2yizmy/6 | | Garis chevron menyambung di antara dua daun.
+garis | salur-terpasang | Pintu Salur Terpasang | duhfm2yizmy/8 | | Salur tegak pada pintu yang sudah terpasang engselnya.
+garis | gagang-tanam | Pintu Gagang Tanam | dxyz3gdcz23/1 dxyz3gdcz23/2 | | Gagang kayu menyatu dengan daun, dibuat dari potongan jati.
+garis | solid-empat-senti | Pintu Solid Minimalis 4 cm | dvnqckscyr4/1 | dvnqckscyr4 dlz-b1uzlxs | Daun polos solid setebal 4 cm, dihaluskan sebelum finishing.
+garis | solid-madu | Pintu Solid Polos Madu | dqmacbpdcct/1 | dqmacbpdcct | Daun solid polos dengan warna madu.
+ukir | ukir-kupu-tarung | Kupu Tarung Ukir Sudut | dz4tcarghrh/2 | dp0kqgegrfb | Ukiran di sudut dan sisi tengah pada pintu dua daun.
+ukir | ukir-banji | Pintu Lajur Ukir Banji | dl3gulmtbh-/1 | dpfghbdadde-3 | Satu lajur motif banji di bidang yang polos.
+ukir | ukir-banji-madu | Pintu Lajur Banji Finishing | dqcbdfliwpj/1 | dqcbdfliwpj dpytznjiur--2 | Lajur banji sesudah diberi warna madu kemerahan.
+ukir | ukir-sisik | Pintu Lajur Ukir Sisik | dfowzy7mstl/1 | | Lajur motif sisik memanjang dari atas sampai bawah.
+ukir | ukir-sisik-sepasang | Kupu Tarung Lajur Sisik | dt1-ttlcrn4/3 | | Dua daun dengan lajur ukir di sisi pertemuannya.
+ukir | ukir-lajur-gagang | Pintu Lajur Ukir & Gagang Kayu | dfwccwiml59/6 | | Lajur ukir bersebelahan dengan gagang kayu.
+ukir | ukir-anyam | Pintu Motif Anyam | dqjxbhydctp/1 | dqjxbhydctp | Panel penuh motif anyaman, dibuat sepasang.
+ukir | ukir-ombak | Pintu Ukir Ombak | dt1-ttlcrn4/1 dvcfzficsqx/4 | dr-gemtgrvb | Lengkung dalam yang mengalir di seluruh permukaan daun.
+ukir | ukir-urat | Pintu Ukir Urat Kayu | dvcfzficsqx/1 | | Garis berlapis seperti urat dan mata kayu.
+ukir | ukir-matahari-setengah | Pintu Setengah Matahari | dvcfzficsqx/8 | | Lingkaran ukir di tepi daun dengan garis yang memancar.
+ukir | ukir-matahari | Pintu Matahari Penuh | dvcfzficsqx/9 | | Garis memancar dari ukiran di tengah, warna cokelat tua.
+ukir | ukir-banji-kupu-tarung | Kupu Tarung Banji Gagang Panjang | dvcfzficsqx/10 | | Lajur banji di kedua tepi dan gagang kayu panjang di tengah.
+ukir | ukir-berjajar | Set Pintu Motif Berjajar | dvcfzficsqx/7 | | Deretan daun pintu bermotif, dijemur di tepi jalan.
+ukir | ukir-anyam-berlian | Pintu Anyam Berlian | dvcfzficsqx/6 | | Motif anyam miring dengan mata berlian di pertemuannya.
+ukir | ukir-kaligrafi | Pintu Ukir Kaligrafi | drqkq-3kmtz/2 | | Kaligrafi di tengah dengan ukiran sulur di setiap sudut.
+ukir | ukir-mawar | Kupu Tarung Ukir Mawar | drqkq-3kmtz/10 | | Bunga dan sulur timbul di sepanjang pertemuan dua daun.
+ukir | ukir-sulur | Pintu Ukir Sulur | daj6jmldulh/1 | ducfzzdgntw duhfm2yizmy | Sulur besar di tepi daun, difoto saat masih dikerjakan.
+ukir | ukir-deret-panel | Pintu Ukir Deret Panel | dqsohlpkn-t/1 | | Deretan panel ukir untuk bidang muka yang lebar.
+ukir | ukir-piramida | Pintu Motif Piramida | dvcfzficsqx/2 | | Kotak-kotak timbul berbentuk piramida di seluruh daun.
+ukir | ukir-medali | Pintu Ukir Medali | de2-ebubx-k/1 | de2-ebubx-k | Medali ukir di dalam bingkai persegi.
+kaca | kaca-kotak-lebar | Pintu Kaca Kotak | dyoheibggih/1 | dyoheibggih | Rangka lebar dengan kotak-kotak kaca dan panel kayu di bawah.
+kaca | kaca-kupu-tarung | Kupu Tarung Kaca | dyoheibggih/2 | | Kaca besar di atas, panel kayu di bawah, dua daun.
+kaca | kaca-samping | Pintu Utama dengan Kaca Samping | dpytznjiur-/2 | | Pintu utama dua daun diapit kaca di kiri dan kanan.
+kaca | kaca-lajur-kotak | Kupu Tarung Lajur Kaca | drqkq-3kmtz/4 | | Kotak kaca kecil bersusun di sisi pertemuan dua daun.
+kaca | kaca-lima-kotak | Pintu Lima Kaca Kecil | dxoce8qceik/1 | dxoce8qceik | Lima kaca kecil bersusun di sisi kiri daun.
+kaca | jendela-palang | Jendela Kaca Palang Kayu | dzgprqkijq1/1 | dzgprqkijq1 | Daun jendela jati dengan palang kayu dan kaca.
+kaca | jendela-kaca-satu-arah | Jendela Kaca One Way | dxvojgxjkel/1 | dt1rw8miyha dxvojgxjkel dtfpgu6ifa4-2 dtfp7bcisjh | Rangka jati dengan kaca satu arah dan palang.
+kaca | jendela-dan-lubang-angin | Set Jendela & Lubang Angin | dtufgmhiujh/2 | dyypoq5yqn0 | Rangka jendela kecil dan lubang angin, satu set.
+kusen | kusen-pintu-jendela | Kusen Pintu & Jendela | dz4tcarghrh/9 | | Kusen pintu dan jendela yang sudah dirakit di workshop.
+kusen | kusen-6x12 | Kusen Jati 6x12 | dbkucbmdlun/1 | dbkucbmdlun | Kusen dengan ukuran kayu 6x12 cm.
+kusen | kusen-6x12-pintu | Kusen Pintu 6x12 | dbcpde5clvs/1 | dbcpde5clvs | Kusen pintu 6x12 cm, sudutnya sudah dirakit.
+kusen | kusen-6x15 | Kusen Jati 6x15 | dzmfq5dmx9f/1 | dzmfq5dmx9f | Batang kusen 6x15 cm yang siap dirakit.
+kusen | kusen-6x15-sudut | Sambungan Kusen 6x15 | dqvn0nlczqu/1 | dqvn0nlczqu | Pertemuan tiang dan ambang kusen 6x15 cm.
+kusen | kusen-8x15 | Kusen Jati 8x15 | daugowruqtd/1 | daugowruqtd | Batang kusen 8x15 cm, ukuran yang lebih tebal.
+kusen | kusen-berpalang | Kusen Pintu Berpalang | dmzstyct53b/1 | dmzstyct53b | Palang sementara menjaga sudut kusen tetap siku.
+kusen | kusen-jendela | Kusen Jendela | dzha0g4dhpp/1 | dzha0g4dhpp | Rangka jendela yang ditumpuk rapi sebelum dikirim.
+kusen | kusen-tiang-profil | Tiang Kusen Berprofil | dvomk7qcqa8/1 | dvomk7qcqa8 doz-hteiwyg dnndiqvthjk-4 | Tepi tiang diberi profil sebelum dirakit.
+kusen | kusen-purus | Tiang dengan Purus | dupijbtiyin/1 | dupijbtiyin dl3gulmtbh--3 | Ujung tiang dibentuk purus untuk sambungan.
+kusen | kusen-siap-rakit | Batang Kusen Siap Rakit | dpvnoyvcduf/1 | dpvnoyvcduf dm1e0cozhgm | Batang dengan ujung sambungan yang sudah dipotong.
+kusen | kusen-kirim | Kusen dalam Pengiriman | dl3gulmtbh-/6 | | Kusen berdiri di bak truk, siap dikirim.
+bahan | gelondong-jati | Gelondong Jati | dxokcutcl6q/1 | da1dypzeprq | Kayu gelondong yang menjadi awal kusen dan pintu.
+bahan | gelondong-bertanda | Gelondong Bertanda Silang | dpgrsxtgh2e/1 | domr7goasbc dpkodigcezp dux2d1pcch9 | Gelondong dengan tanda silang putih di potongannya.
+bahan | gelondong-truk | Gelondong di Atas Truk | dqok4g-cwzk/1 | dqok4g-cwzk dsr6h8picv0 | Kayu gelondong berukuran besar dalam perjalanan.
+bahan | belah-gelondong | Kayu Digergaji | dt-1w6kku3p/1 | dt-1w6kku3p dz4tcarghrh-2 dnueoh9zldv | Kayu dibelah di mesin gergaji.
+bahan | papan-tumpuk | Papan Jati Tumpuk | dpwpuaadokp/1 | docrin7azsw docrin7azsw-2 docseddj4wo dvnjw6-cxpq | Papan hasil belah ditumpuk sebelum diolah.
+bahan | papan-lebar | Papan Gabung Lebar | dnndiqvthjk/1 | dnndiqvthjk dapcgcemvez | Papan digabung menjadi satu bidang untuk daun pintu.
+bahan | papan-pintu-solid | Papan Bahan Pintu Solid | dzlzxqqjfwh/1 dvjglzhcdro/1 | dzlzxqqjfwh dvjglzhcdro dwl6j5xddz4 dw0tvtacvcs | Papan pilihan untuk daun pintu solid.
+bahan | papan-diklem | Papan Sedang Dilem | daj7qo1gqbc/1 | daj7qo1gqbc daj7qo1gqbc-2 | Papan dilem dan dijepit klem sampai menyatu.

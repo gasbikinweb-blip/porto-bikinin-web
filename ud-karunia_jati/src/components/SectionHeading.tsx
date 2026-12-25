@@ -1,35 +1,23 @@
-type Props = {
-  eyebrow: string;
-  title: string;
-  description?: string;
-  align?: 'left' | 'center';
-  as?: 'h1' | 'h2';
-  id?: string;
-};
+type Props = { title: string; description?: string; as?: 'h1' | 'h2'; id?: string };
 
-// Judul section: label kecil + judul serif besar
-export function SectionHeading({
-  eyebrow,
-  title,
-  description,
-  align = 'left',
-  as: Tag = 'h2',
-  id,
-}: Props) {
-  const center = align === 'center' ? 'mx-auto text-center' : '';
+export function SectionHeading({ title, description, as: Tag = 'h2', id }: Props) {
   return (
-    // Label, judul, dan deskripsi muncul bergiliran saat di-scroll
-    <div data-stagger className={`max-w-2xl ${center}`}>
-      <p className="reveal reveal-blur text-xs font-semibold tracking-[0.25em] text-accent uppercase">
-        {eyebrow}
-      </p>
+    <div className="max-w-3xl">
       <Tag
         id={id}
-        className="reveal mt-3 font-serif text-4xl leading-tight font-medium sm:text-5xl"
+        className={`reveal font-serif leading-[1.08] font-semibold tracking-[-0.015em] text-balance [overflow-wrap:anywhere] ${
+          Tag === 'h1'
+            ? 'text-[clamp(1.7rem,1rem+4.4vw,4rem)]'
+            : 'text-[clamp(1.45rem,1.05rem+2.2vw,2.75rem)]'
+        }`}
       >
         {title}
       </Tag>
-      {description && <p className="reveal mt-4 leading-relaxed text-muted">{description}</p>}
+      {description && (
+        <p className="reveal mt-3 max-w-[62ch] text-[1.05rem] leading-relaxed text-muted">
+          {description}
+        </p>
+      )}
     </div>
   );
 }

@@ -10,25 +10,30 @@ import { ThemeToggle } from './ThemeToggle';
 export function Header() {
   return (
     <HeaderShell>
-      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
-        <Link href="/" aria-label="UD Karunia Jati, ke beranda" className="flex shrink-0 items-center text-foreground">
-          <Logo className="h-8 sm:h-10" />
+      <div className="wrap relative flex h-16 items-center justify-between gap-3 sm:h-20">
+        <Link
+          href="/"
+          aria-label="UD Karunia Jati, ke beranda"
+          className="flex min-h-11 min-w-0 items-center"
+        >
+          <Logo />
         </Link>
-
         <DesktopNav />
-
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={buildWhatsAppLink(generalMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-background transition-colors hover:bg-accent-strong sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-md bg-accent px-4 font-semibold text-background transition hover:bg-accent-strong sm:inline-flex"
           >
-            <WhatsAppIcon className="size-4" />
-            Hubungi Kami
-            <span className="sr-only"> (membuka WhatsApp di tab baru)</span>
+            <WhatsAppIcon className="size-4.5" />
+            WhatsApp
+            <span className="sr-only"> (tab baru)</span>
           </a>
-          <ThemeToggle />
+          {/* Layar jam tangan: tidak cukup tempat untuk dua tombol */}
+          <span className="max-[219px]:hidden">
+            <ThemeToggle />
+          </span>
           <MobileNav />
         </div>
       </div>

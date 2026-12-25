@@ -5,8 +5,9 @@ import { siteConfig } from '@/lib/config';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const url = (path: string) => new URL(path, siteConfig.url).href;
-  return [
-    { url: url('/'), changeFrequency: 'weekly', priority: 1 },
-  ];
+  return ['/', '/katalog/', '/pesan/'].map((path) => ({
+    url: new URL(path, siteConfig.url).href,
+    changeFrequency: 'weekly',
+    priority: path === '/' ? 1 : 0.8,
+  }));
 }

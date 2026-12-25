@@ -1,5 +1,5 @@
+import { getCategory, type Product } from '@/data/products';
 import { siteConfig } from './config';
-import { formatPrice } from './format';
 
 // Satu-satunya pembuat link WhatsApp; semua tombol WA memakai fungsi ini
 export function buildWhatsAppLink(message: string): string {
@@ -8,34 +8,22 @@ export function buildWhatsAppLink(message: string): string {
 
 export const generalMessage = `Halo ${siteConfig.name}, saya ingin tanya-tanya soal kusen, pintu, atau jendela jati.`;
 
-/** Data minimal produk untuk pesan WhatsApp */
-export type ProductInquiry = {
-  slug: string;
-  name: string;
-  material?: string;
-  dimensions?: string;
-  colors?: readonly string[];
-  price?: number;
-};
+/** Link share: tampil sebagai kartu bergambar di WhatsApp, lalu membuka karyanya di katalog */
+export const productUrl = (slug: string) => new URL(`/p/${slug}/`, siteConfig.url).href;
 
-/** Link katalog yang langsung membuka modal detail produk */
-export const productUrl = (slug: string) => new URL(`/#produk-${slug}`, siteConfig.url).href;
-
-/** Pesan berisi detail produk + link yang membuka modal produk di katalog. */
-export function productMessage(p: ProductInquiry): string {
-  const lines = [
-    `Halo ${siteConfig.name}, saya tertarik dengan produk ini:`,
-    '',
-    `• Model  : ${p.name}`,
-    p.material && `• Bahan  : ${p.material}`,
-    p.dimensions && `• Ukuran : ${p.dimensions}`,
-    p.colors?.length && `• Warna  : ${p.colors.join(', ')}`,
-    `• Harga  : ${formatPrice(p.price)}`,
-    '',
-    'Apakah masih bisa dipesan? Boleh info ongkos kirimnya? Terima kasih.',
+export const productMessage = (p: Product) =>
+  [
+    `Halo ${siteConfig.name}, saya tertarik dengan karya ini:`,
+    `${p.name} (${getCategory(p.category).name})`,
+    'Boleh info harga untuk ukuran saya?',
     '',
     productUrl(p.slug),
-  ];
-  // Buang baris opsional yang kosong (undefined / 0)
-  return lines.filter((line): line is string => typeof line === 'string').join('\n');
-}
+  ].join('\n');
+
+export const listMessage = (list: readonly Product[]) =>
+  [
+    `Halo ${siteConfig.name}, saya menyimpan beberapa karya dari website:`,
+    ...list.map((p, i) => `${i + 1}. ${p.name}\n${productUrl(p.slug)}`),
+    '',
+    'Boleh dibantu harganya?',
+  ].join('\n');
