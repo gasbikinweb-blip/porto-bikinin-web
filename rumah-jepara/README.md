@@ -38,10 +38,10 @@ public/
   _headers, robots.txt
 scripts/optimize-images.mjs
 src/
-  app/                   halaman: beranda, /produk, /produk/[slug], /tentang, /kontak, 404, sitemap
+  app/                   halaman: beranda, /produk, /produk/[slug], /pesan (mebel 3D, cara pesan, kontak), 404, sitemap
   components/            Header, Footer, ProductCard, ProductCatalog (filter), ProductGallery, tombol WA, dll.
   data/products.ts       SEMUA data produk + helper
-  lib/config.ts          nama toko, nomor WA, alamat, jam buka
+  lib/config.ts          nama toko, nomor WA, alamat
   lib/whatsapp.ts        buildWhatsAppLink() dan template pesan
 ```
 

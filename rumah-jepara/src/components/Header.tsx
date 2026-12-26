@@ -11,17 +11,19 @@ import { navLinks } from './nav-links';
 export function Header() {
   return (
     <HeaderShell>
-      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
-        <Link href="/" className="flex items-center gap-3">
+      <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 max-[219px]:px-2 sm:h-20 sm:px-6">
+        <Link href="/" className="flex min-w-0 items-center gap-3 max-[219px]:gap-0">
           <Image
             src="/brand/logo.webp"
             alt=""
             width={40}
             height={40}
             priority
-            className="size-9 rounded-md sm:size-10"
+            className="size-9 rounded-md max-[219px]:hidden sm:size-10"
           />
-          <span className="font-serif text-xl leading-none sm:text-2xl">{siteConfig.name}</span>
+          <span className="font-serif text-xl leading-none max-[219px]:text-base max-[219px]:leading-none sm:text-2xl">
+            {siteConfig.name}
+          </span>
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden md:block">
@@ -39,7 +41,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-[219px]:gap-1">
           <a
             href={buildWhatsAppLink(generalMessage)}
             target="_blank"

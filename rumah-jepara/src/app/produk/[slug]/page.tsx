@@ -7,6 +7,7 @@ import { ProductGallery } from '@/components/ProductGallery';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { getAllProducts, getCategory, getProductBySlug } from '@/data/products';
 import { siteConfig } from '@/lib/config';
+import { mebelAwal, model, tulisMebel } from '@/lib/mebel';
 import { formatPrice } from '@/lib/format';
 import { productMessage } from '@/lib/whatsapp';
 
@@ -57,6 +58,8 @@ export default async function ProductDetailPage({ params }: Props) {
       (a, b) => Number(b.category === product.category) - Number(a.category === product.category),
     )
     .slice(0, 4);
+
+  const tigaD = model.find((m) => m.produk === product.slug);
 
   const specs = [
     { label: 'Bahan', value: product.specs.material },
@@ -133,6 +136,14 @@ export default async function ProductDetailPage({ params }: Props) {
                 Tanya Custom
               </WhatsAppButton>
             </div>
+            {tigaD && (
+              <a
+                href={`/pesan${tulisMebel(mebelAwal(tigaD.id))}`}
+                className="mt-4 inline-flex min-h-11 items-center font-semibold text-accent-strong underline underline-offset-4"
+              >
+                Lihat dalam 3D
+              </a>
+            )}
             <p className="mt-4 text-xs text-muted">
               Semua produk dibuat dari kayu jati dan dapat disesuaikan ukuran serta finishing-nya.
               Pemesanan dan pembayaran dilakukan setelah konsultasi via WhatsApp.

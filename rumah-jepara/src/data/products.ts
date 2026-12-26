@@ -125,7 +125,7 @@ const products: readonly Product[] = [
     ]),
     specs: {
       material: 'Kayu jati solid',
-      dimensions: 'Tersedia ukuran 160 × 200 cm dan 180 × 200 cm (bisa custom)', // TODO
+      dimensions: 'Mengikuti ukuran kasur Anda',
       colors: ['Natural jati', 'Walnut impra'], // TODO
     },
     featured: true,
@@ -144,7 +144,7 @@ const products: readonly Product[] = [
     ]),
     specs: {
       material: 'Kayu jati, anyaman tali sintetis',
-      dimensions: 'P 55 cm × L 52 cm × T 75 cm', // TODO
+      dimensions: 'Dibuat sesuai pesanan',
       colors: ['Natural jati', 'Anyaman hitam'],
     },
     featured: true,
@@ -162,7 +162,7 @@ const products: readonly Product[] = [
     ]),
     specs: {
       material: 'Kayu jati solid',
-      dimensions: 'P 45 cm × L 50 cm × T 105 cm', // TODO
+      dimensions: 'Dibuat sesuai pesanan',
       colors: ['Natural jati'],
     },
     featured: false,
@@ -177,7 +177,7 @@ const products: readonly Product[] = [
     images: gallery('kursi-rotan-lengkung', ['Dua kursi rotan lengkung berangka jati di taman']),
     specs: {
       material: 'Kayu jati, anyaman rotan',
-      dimensions: 'P 55 cm × L 55 cm × T 75 cm', // TODO
+      dimensions: 'Dibuat sesuai pesanan',
       colors: ['Natural jati'],
     },
     featured: false,
@@ -192,7 +192,7 @@ const products: readonly Product[] = [
     images: gallery('kursi-rotan-bantal-krem', ['Kursi rotan dengan bantalan krem di atas rumput']),
     specs: {
       material: 'Kayu jati, rotan, bantalan kain',
-      dimensions: 'P 55 cm × L 55 cm × T 78 cm', // TODO
+      dimensions: 'Dibuat sesuai pesanan',
       colors: ['Natural jati', 'Bantalan krem'],
     },
     featured: false,

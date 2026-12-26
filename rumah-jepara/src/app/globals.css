@@ -79,6 +79,13 @@ body {
   color: var(--foreground);
 }
 
+/* Layar sangat kecil (jam tangan, 160px): kata panjang boleh terpotong */
+@media (max-width: 219px) {
+  body {
+    overflow-wrap: anywhere;
+  }
+}
+
 ::selection {
   background: var(--accent);
   color: var(--background);
@@ -302,6 +309,51 @@ body {
 }
 .animate-progress {
   animation: progress var(--duration, 7s) linear both;
+}
+
+/* ---------- Mebel 3D (halaman Pesan) ---------- */
+.panggung {
+  mask-image:
+    linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to top, transparent, #000 5%);
+  mask-composite: intersect;
+}
+.geser {
+  appearance: none;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+}
+.geser::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: linear-gradient(var(--accent), var(--accent)) 0 / var(--isi, 0%) 100% no-repeat
+    rgb(243 236 226 / 0.35);
+}
+.geser::-moz-range-track {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: rgb(243 236 226 / 0.35);
+}
+.geser::-moz-range-progress {
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: var(--accent);
+}
+.geser::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.625rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.geser::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 /* Hormati pengguna yang meminta gerakan minimal */

@@ -1,10 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- .",
+  "ignoreCommand": "test -n \"$VERCEL_GIT_PREVIOUS_SHA\" && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . || exit 1",
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/tentang", "destination": "/", "permanent": true },
+    { "source": "/kontak", "destination": "/pesan", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react';
 
 export function HeaderShell({ children }: { children: React.ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
-  // Di beranda, navbar transparan berada di atas video gelap: paksa teks terang di mode apa pun
-  const overHero = usePathname() === '/' && !scrolled;
+  // Di beranda dan halaman 3D, navbar transparan berada di atas latar gelap: paksa teks terang di mode apa pun
+  const overHero = ['/', '/pesan'].includes(usePathname()) && !scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

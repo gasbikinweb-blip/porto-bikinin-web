@@ -14,7 +14,7 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="menu-hp"
         onClick={() => setOpen((v) => !v)}
-        className="grid size-11 place-items-center rounded-full border border-line"
+        className="grid size-11 max-[219px]:size-10 place-items-center rounded-full border border-line"
       >
         <span className="sr-only">{open ? 'Tutup menu' : 'Buka menu'}</span>
         <span aria-hidden="true" className="relative block h-3 w-5">

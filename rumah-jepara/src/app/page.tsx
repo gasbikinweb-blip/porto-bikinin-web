@@ -7,6 +7,7 @@ import { RoomSelector } from '@/components/RoomSelector';
 import { OrderSteps } from '@/components/OrderSteps';
 import { ProductCard } from '@/components/ProductCard';
 import { SectionHeading } from '@/components/SectionHeading';
+import { SuaraVideo } from '@/components/SuaraVideo';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { getCategories, getFeaturedProducts } from '@/data/products';
 import { quotes } from '@/data/quotes';
@@ -30,7 +31,6 @@ const faqs = [
   },
   {
     q: 'Berapa lama waktu pengerjaan?',
-    // TODO: sesuaikan dengan estimasi asli
     a: 'Tergantung model dan jumlah pesanan. Estimasi waktu produksi akan kami informasikan saat konsultasi.',
   },
   {
@@ -61,6 +61,7 @@ export default function HomePage() {
           className="animate-ken-burns -z-20 object-cover"
         />
         <video
+          id="video-beranda"
           className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
           autoPlay
           muted
@@ -108,6 +109,8 @@ export default function HomePage() {
           </div>
         </div>
 
+        <SuaraVideo video="video-beranda" />
+
         <a
           href="#intro"
           className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 sm:block"
@@ -138,10 +141,10 @@ export default function HomePage() {
               ))}
             </ul>
             <Link
-              href="/tentang"
+              href="/pesan"
               className="reveal group mt-10 inline-flex items-center gap-2 text-sm font-semibold text-accent-strong"
             >
-              Kenali kami lebih dekat
+              Lihat mebelnya dalam 3D
               <ArrowIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>

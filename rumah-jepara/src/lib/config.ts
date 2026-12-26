@@ -23,17 +23,13 @@ export const siteConfig = {
   tagline: 'Sentuhan seni untuk setiap rumah',
   description:
     'Mebel kayu jati grade A asli Jepara: kursi, sofa, tempat tidur, dan lemari dengan desain klasik, modern, hingga custom. Siap untuk proyek cafe, resto, dan villa.',
-  // TODO: ganti dengan domain asli. Sementara memakai subdomain Netlify (sesuaikan dengan nama site di Netlify)
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lini-rumah-jepara.netlify.app',
+  // TODO: ganti dengan domain asli.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://porto-rumah-jepara.vercel.app',
   waNumber,
   // Tampilan nomor untuk dibaca manusia
   waDisplay: '0821-3303-0062',
   instagram: 'https://www.instagram.com/linirumahjepara/',
   tiktok: 'https://www.tiktok.com/@linirumahjepara',
-  // TODO: ganti dengan alamat dan jam buka asli
+  // TODO: lengkapi alamat workshop
   address: 'Jepara, Jawa Tengah, Indonesia',
-  hours: [
-    { day: 'Senin – Sabtu', time: '08.00 – 17.00 WIB' },
-    { day: 'Minggu', time: 'Dengan janji temu' },
-  ],
 } as const;
