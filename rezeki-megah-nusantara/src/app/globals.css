@@ -352,3 +352,18 @@ body {
     font-size: 150%;
   }
 }
+
+/* Layar sangat kecil (jam tangan, HP lipat tertutup): isi grid dan flex boleh menyusut */
+@media (max-width: 279px) {
+  body {
+    overflow-wrap: anywhere;
+  }
+  .grid > *,
+  .flex > :not(.shrink-0) {
+    min-width: 0;
+  }
+  main .px-6,
+  main .px-7 {
+    padding-inline: 0.75rem;
+  }
+}

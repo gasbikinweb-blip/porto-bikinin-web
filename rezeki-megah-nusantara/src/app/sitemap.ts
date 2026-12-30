@@ -6,5 +6,9 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, siteConfig.url).href;
-  return [{ url: url('/'), changeFrequency: 'weekly', priority: 1 }];
+  return [
+    { url: url('/'), changeFrequency: 'weekly', priority: 1 },
+    { url: url('/portofolio/'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: url('/kontak/'), changeFrequency: 'monthly', priority: 0.7 },
+  ];
 }

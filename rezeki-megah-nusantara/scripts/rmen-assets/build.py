@@ -1,6 +1,6 @@
 # Olah SEMUA aset Rezeki Megah Nusantara (@rmenconstruction) ke public/ dan tulis src/data/stories.ts.
 # Sumber: "assets rezeki-megah-nusantara/" (unduhan Instagram). Jalankan dari folder project:
-#   python scripts/rmen-assets/build.py
+#   python scripts/rmen-assets/build.py && python scripts/rmen-assets/sampul.py
 # Semua 154 foto dan 193 video dipakai (permintaan klien).
 import os, re, shutil, subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -27,11 +27,11 @@ PROJECTS = {
     'atariki-japan-langsa': ['2024-10-22_DBapIdPSd7r'],
     'guesthouse-lhongraya': ['2025-02-17_DGKP6D_JH-O'],
     'girl-house': ['2025-02-27_DGkbQ1LpM7C'],
-    'coffee-shop-bireuen': ['2025-04-25_DI3KrxCpuMG', 'sorotan_COFFEE SHOP'],
+    'coffee-shop-bireuen': ['2025-04-25_DI3KrxCpuMG'],
     'bio-lab-banda-aceh': ['2025-05-13_DJlhxlRpI-H'],
     'rumah-modern-minimalis': ['2026-03-09_DVp7FMeiQ05'],
     'kos-dua-lantai': ['2026-04-24_DXgEOlxiTGq'],
-    'warkop-aceh-utara': ['2026-06-17_DZrSkLViQe2'],
+    'warkop-aceh-utara': ['2026-06-17_DZrSkLViQe2', 'sorotan_COFFEE SHOP'],
     'cafe-japandi': ['2026-07-09_Daj_jdMiZPI'],
     'kos-restu': ['2026-09-29_Dd3Nw_TidDy', 'sorotan_KOS RESTU'],
     'optik-rey': ['2026-11-11_Dfll7KCCSiA'],
@@ -75,14 +75,14 @@ VIDEO_GROUPS = [
     ('2024-10-31_DByOp58Sn9O', 'Bio-Care Laboratorium', 'Komersial', 'Langsa'),
     ('2024-10-22_DBapIdPSd7r', 'Progres Atariki Langsa', 'Proses', 'Langsa'),
     ('sorotan_BS HOUSE', 'BS House', 'Rumah', 'Banda Aceh'),
-    ('sorotan_COFFEE SHOP', 'Coffee Shop', 'Komersial', 'Bireuen'),
+    ('sorotan_COFFEE SHOP', 'Coffee Shop', 'Komersial', 'Aceh Utara'),
     ('sorotan_KOS RESTU', 'Kos Restu', 'Rumah', 'Banda Aceh'),
     ('sorotan_BIOLAB', 'Bio-Lab', 'Komersial', 'Banda Aceh'),
     ('sorotan_ATARIKI BIREUEN', 'Atariki Bireuen', 'Komersial', 'Bireuen'),
-    ('sorotan_A & K HOUSE', 'A & K House', 'Rumah', 'Aceh'),
-    ('sorotan_A HOUSE', 'A House', 'Rumah', 'Aceh'),
-    ('sorotan_MSA HOUSE', 'MSA House', 'Rumah', 'Aceh'),
-    ('sorotan_SOBA', 'SOBA', 'Komersial', 'Aceh'),
+    ('sorotan_A & K HOUSE', 'A & K House', 'Rumah', 'Nagan Raya'),
+    ('sorotan_A HOUSE', 'A House', 'Rumah', 'Banda Aceh'),
+    ('sorotan_MSA HOUSE', 'MSA House', 'Rumah', 'Banda Aceh'),
+    ('sorotan_SOBA', 'SOBA', 'Komersial', 'Banda Aceh'),
     ('sorotan_PEGADAIAN', 'Pegadaian', 'Komersial', 'Aceh'),
     ('sorotan_SITE VISIT', 'Site Visit', 'Proses', 'Aceh'),
     ('sorotan_MEETING TEAM', 'Meeting Team', 'Tim & Kegiatan', 'Banda Aceh'),
@@ -203,8 +203,6 @@ def main():
     icon = ImageOps.fit(logo, (512, 512), centering=(0.5, 0.42))
     icon.save('src/app/icon.png')
     icon.resize((180, 180), Image.LANCZOS).save('src/app/apple-icon.png')
-    og = ImageOps.fit(Image.open(f'{PUB}/projects/bs-house/01.webp').convert('RGB'), (1200, 630), Image.LANCZOS)
-    og.save(f'{PUB}/og.jpg', 'JPEG', quality=82, optimize=True)
     print('selesai')
 
 

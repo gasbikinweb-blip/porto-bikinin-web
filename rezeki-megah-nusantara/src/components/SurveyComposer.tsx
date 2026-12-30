@@ -1,6 +1,6 @@
 'use client';
 
-// Penyusun pesan survei gratis: semua isian hanya dirangkai menjadi teks WhatsApp,
+// Penyusun pesan survei: semua isian hanya dirangkai menjadi teks WhatsApp,
 // tidak ada data yang dikirim atau disimpan ke server.
 import { useState } from 'react';
 import { getCategories } from '@/data/products';
@@ -65,13 +65,8 @@ export function SurveyComposer() {
   };
 
   return (
-    <div className="reveal mt-14 rounded-3xl border border-line bg-surface p-6 sm:p-10">
-      <span className="inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-accent-strong uppercase">
-        Pembuat pesan cepat
-      </span>
-      <h2 className="mt-4 font-serif text-3xl sm:text-4xl">
-        Susun Pesan Survei Gratis ke WhatsApp
-      </h2>
+    <div className="rounded-3xl border border-line bg-surface p-6 max-[279px]:p-3 sm:p-10">
+      <h2 className="font-serif text-3xl sm:text-4xl">Susun pesan survei</h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
         Pilih jenis bangunan, kebutuhan, perkiraan luas, dan lokasi Anda. Anda juga bisa melampirkan
         titik lokasi (Sharelock) agar tim survei kami lebih mudah menuju lokasi.
@@ -82,8 +77,11 @@ export function SurveyComposer() {
         <div className="order-2 lg:order-1 lg:sticky lg:top-24">
           <div className="overflow-hidden rounded-2xl border border-line">
             <div className="flex items-center gap-3 bg-[#075e54] px-5 py-3 text-white">
-              <span className="grid size-9 place-items-center rounded-full bg-white/15 font-serif text-lg">
-                N
+              <span className="grid size-9 place-items-center rounded-full bg-white/15">
+                <span
+                  aria-hidden="true"
+                  className="block h-3/5 w-1/2 bg-[url(/brand/logo-mark.png)] bg-contain bg-center bg-no-repeat brightness-[2.4]"
+                />
               </span>
               <div>
                 <p className="text-sm font-semibold">{siteConfig.name}</p>
@@ -97,7 +95,7 @@ export function SurveyComposer() {
               <div className="mt-4 ml-auto max-w-[92%] rounded-xl rounded-tr-sm bg-[#d9fdd3] px-4 py-3 text-sm leading-relaxed break-words whitespace-pre-line text-neutral-900 shadow-sm">
                 {message}
                 <span className="mt-1 block text-right text-[10px] opacity-60">
-                  Pesan siap dikirim ✓✓
+                  Pesan siap dikirim
                 </span>
               </div>
             </div>
@@ -112,11 +110,11 @@ export function SurveyComposer() {
             className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-background transition-all hover:-translate-y-0.5 hover:bg-accent-strong"
           >
             <WhatsAppIcon className="size-5" />
-            Minta Survei Gratis via WhatsApp
+            Kirim lewat WhatsApp
             <span className="sr-only"> (membuka WhatsApp di tab baru)</span>
           </a>
           <p className="mt-3 text-center text-xs text-muted">
-            Konsultasi gratis untuk proyek di seluruh Provinsi Aceh.
+            Untuk proyek di seluruh Provinsi Aceh.
           </p>
         </div>
 

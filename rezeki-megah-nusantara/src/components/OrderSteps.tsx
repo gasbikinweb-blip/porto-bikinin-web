@@ -18,20 +18,23 @@ const steps = [
 
 export function OrderSteps() {
   return (
-    <section aria-labelledby="cara-pesan" className="scroll-mt-20 bg-surface py-24">
+    <section
+      aria-labelledby="cara-pesan"
+      className="scroll-mt-20 pt-[clamp(2rem,5vw,4rem)] pb-[clamp(3rem,6vw,5rem)]"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           id="cara-pesan"
-          eyebrow="Alur kerja"
-          title="Cara Kerja Kami"
-          description="Konsultasi ~ desain & visual 3D ~ pembangunan & pengawasan. Semua dimulai dari satu chat WhatsApp."
+          as="h1"
+          title="Cara kerja kami"
+          description="Satu tim dari konsultasi, desain, sampai bangunan selesai. Semuanya dimulai dari satu chat WhatsApp."
           align="center"
         />
         <ol data-stagger className="mt-14 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
             <li
               key={s.title}
-              className="reveal reveal-zoom group relative overflow-hidden rounded-2xl border border-line bg-background p-8 transition-colors duration-500 hover:border-accent/60"
+              className="reveal reveal-zoom group relative overflow-hidden rounded-2xl border border-line bg-background p-[clamp(1rem,5vw,2rem)] transition-colors duration-500 hover:border-accent/60"
             >
               <span
                 aria-hidden="true"

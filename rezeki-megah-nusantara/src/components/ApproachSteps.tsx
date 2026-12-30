@@ -4,6 +4,7 @@
 // penjelasan di kanan. Klik/tekan Enter pada tahap untuk memilih (pola tab ARIA).
 import Image from 'next/image';
 import { useState } from 'react';
+import { ArrowIcon } from './icons';
 import { siteConfig } from '@/lib/config';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
@@ -26,11 +27,10 @@ const steps = [
   },
   {
     title: 'Persetujuan',
-    image: '/projects/cafe-japandi/01.webp',
+    image: '/projects/cafe-japandi/02.webp',
     alt: 'Desain kafe bergaya Japandi',
     lead: 'Desain dan rincian biaya dipresentasikan sampai Anda benar-benar yakin dan menyetujuinya.',
-    detail:
-      'Revisi dibicarakan terbuka, sehingga tidak ada kejutan biaya setelah pekerjaan berjalan.',
+    detail: 'Revisi dibicarakan terbuka, supaya biaya sudah jelas sebelum pekerjaan dimulai.',
   },
   {
     title: 'Pembangunan',
@@ -42,7 +42,7 @@ const steps = [
   {
     title: 'Pengawasan & Serah Terima',
     image: '/projects/coffee-shop-bireuen/02.webp',
-    alt: 'Coffee shop di Bireuen yang telah selesai dibangun',
+    alt: 'Desain coffee shop di Bireuen',
     lead: 'Setiap detail diperiksa agar hasil akhir sesuai desain dan kualitas yang disepakati.',
     detail: 'Bangunan diserahkan siap pakai, dan kami tetap terbuka untuk konsultasi setelahnya.',
   },
@@ -68,18 +68,13 @@ export function ApproachSteps() {
   const s = steps[i]!;
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
       <div>
-        <p className="text-xs font-semibold tracking-[0.25em] text-accent uppercase">
-          Pendekatan kami
-        </p>
         <h2
           id="judul-intro"
-          className="mt-3 font-serif text-4xl leading-tight font-medium sm:text-5xl"
+          className="font-serif text-[clamp(1.9rem,1.3rem+2.6vw,3.4rem)] leading-tight font-medium text-balance"
         >
-          Dari ide <span className="text-accent">—</span>
-          <br />
-          ke hasil yang ideal
+          Lima tahap, satu tim
         </h2>
         <p className="mt-5 max-w-md leading-relaxed text-muted">
           {siteConfig.name} mendampingi proyek Anda di setiap tahap, dari konsep sampai bangunan
@@ -97,7 +92,7 @@ export function ApproachSteps() {
             return (
               <button
                 key={x.title}
-                id={`tahap-${n}`}
+                id={`langkah-${n}`}
                 type="button"
                 role="tab"
                 aria-selected={on}
@@ -110,10 +105,10 @@ export function ApproachSteps() {
                     const next =
                       (n + (e.key === 'ArrowDown' ? 1 : steps.length - 1)) % steps.length;
                     setI(next);
-                    document.getElementById(`tahap-${next}`)?.focus();
+                    document.getElementById(`langkah-${next}`)?.focus();
                   }
                 }}
-                className={`group flex w-full items-center gap-5 rounded-2xl px-4 py-4 text-left transition-colors ${
+                className={`group flex w-full items-center gap-5 rounded-2xl px-4 max-[219px]:gap-2 max-[219px]:px-1 py-4 text-left transition-colors ${
                   on ? 'bg-surface' : 'hover:bg-surface/60'
                 }`}
               >
@@ -126,7 +121,7 @@ export function ApproachSteps() {
                   {x.title}
                 </span>
                 <span
-                  className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors ${
+                  className={`grid size-9 shrink-0 place-items-center rounded-full border max-[279px]:hidden transition-colors ${
                     on
                       ? 'border-accent bg-accent text-background'
                       : 'border-line text-muted group-hover:border-accent group-hover:text-accent'
@@ -143,7 +138,7 @@ export function ApproachSteps() {
       <div
         id="tahap-panel"
         role="tabpanel"
-        aria-labelledby={`tahap-${i}`}
+        aria-labelledby={`langkah-${i}`}
         className="flex flex-col"
       >
         <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-surface shadow-xl">
@@ -176,7 +171,7 @@ export function ApproachSteps() {
           className="group mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-accent-strong"
         >
           Konsultasikan tahap ini
-          <span className="transition-transform group-hover:translate-x-1">→</span>
+          <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1" />
           <span className="sr-only"> (WhatsApp, tab baru)</span>
         </a>
       </div>

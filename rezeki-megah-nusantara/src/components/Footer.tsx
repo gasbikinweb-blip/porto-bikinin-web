@@ -69,7 +69,7 @@ export function Footer() {
             {getCategories().map((c) => (
               <li key={c.slug}>
                 <Link
-                  href={`/?kategori=${c.slug}#portofolio`}
+                  href={`/portofolio/?kategori=${c.slug}`}
                   className="transition-colors hover:text-accent-strong"
                 >
                   {c.name}
@@ -122,7 +122,7 @@ export function Footer() {
                 Lokasi di Google Maps
               </a>
             </li>
-            <li className="inline-flex items-center gap-2.5">
+            <li className="inline-flex items-start gap-2.5">
               <svg
                 viewBox="0 0 24 24"
                 className="size-4 text-accent"
@@ -141,7 +141,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-7xl px-4 py-6 text-xs text-muted sm:px-6">
-          © {new Date().getFullYear()} {siteConfig.name}. Semua pemesanan dilayani melalui WhatsApp.
+          © {new Date().getFullYear()} {siteConfig.name}. Konsultasi dilayani lewat WhatsApp.
         </p>
       </div>
     </footer>

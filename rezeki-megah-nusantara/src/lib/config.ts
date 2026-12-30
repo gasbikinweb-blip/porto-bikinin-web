@@ -30,10 +30,9 @@ export const siteConfig = {
   waDisplay: '0897-8902-102',
   instagram: 'https://www.instagram.com/rmenconstruction/',
   instagramHandle: '@rmenconstruction',
-  // Klien belum mencantumkan Threads; diarahkan ke Instagram
-  threads: 'https://www.instagram.com/rmenconstruction/',
   mapsUrl: 'https://maps.app.goo.gl/ZugdyPWJ24dAEsBx9',
-  // Sumber: Informasi.txt (area layanan Provinsi Aceh) & caption (Banda Aceh, Bireuen, Langsa, Sigli, ...)
-  address: 'Banda Aceh, Aceh',
-  hours: [{ day: 'Survei & konsultasi', time: 'Atur jadwal via WhatsApp' }],
+  // Peta memakai nomor tempat (cid) dari link di atas, jadi pinnya tepat di kantor
+  mapsEmbed: 'https://www.google.com/maps?cid=8600395854104302590&hl=id&z=16&output=embed',
+  // Sumber: link Google Maps dari klien (Informasi.txt)
+  address: 'Jl. T. Panglima Polem No. 68, Peunayong, Kuta Alam, Banda Aceh 24415',
 } as const;

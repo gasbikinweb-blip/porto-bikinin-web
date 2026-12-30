@@ -2,6 +2,7 @@
 
 // Dropdown bergaya tema (pengganti <select> bawaan browser) dengan dukungan keyboard.
 import { useEffect, useId, useRef, useState } from 'react';
+import { CheckIcon } from './icons';
 
 type Props = {
   value: string;
@@ -105,7 +106,7 @@ export function ThemedSelect({ value, options, onChange, labelId }: Props) {
                 {o}
                 {sel && (
                   <span className="text-accent" aria-hidden="true">
-                    ✓
+                    <CheckIcon className="size-4" />
                   </span>
                 )}
               </li>

@@ -1,5 +1,5 @@
+import type { Product } from '@/data/products';
 import { siteConfig } from './config';
-import { formatPrice } from './format';
 
 // Satu-satunya pembuat link WhatsApp; semua tombol WA memakai fungsi ini
 export function buildWhatsAppLink(message: string): string {
@@ -8,34 +8,29 @@ export function buildWhatsAppLink(message: string): string {
 
 export const generalMessage = `Halo ${siteConfig.name}, saya ingin konsultasi untuk desain/pembangunan.`;
 
-/** Data minimal produk untuk pesan WhatsApp */
-export type ProductInquiry = {
-  slug: string;
-  name: string;
-  material?: string;
-  dimensions?: string;
-  colors?: readonly string[];
-  price?: number;
-};
+/** Halaman share tiap pekerjaan: di WhatsApp tampil sebagai kartu bergambar, lalu membuka pop-up-nya */
+export const productUrl = (slug: string) => new URL(`/p/${slug}/`, siteConfig.url).href;
 
-/** Link katalog yang langsung membuka modal detail produk */
-export const productUrl = (slug: string) => new URL(`/#produk-${slug}`, siteConfig.url).href;
-
-/** Pesan berisi detail produk + link yang membuka modal produk di katalog. */
-export function productMessage(p: ProductInquiry): string {
-  const lines = [
+/** Pesan berisi keterangan proyek + link kartu bergambar */
+export function productMessage(p: Pick<Product, 'slug' | 'name' | 'sub'>): string {
+  return [
     `Halo ${siteConfig.name}, saya tertarik dengan proyek seperti ini:`,
+    `${p.name} (${p.sub})`,
     '',
-    `• Model  : ${p.name}`,
-    p.material && `• Bahan  : ${p.material}`,
-    p.dimensions && `• Ukuran : ${p.dimensions}`,
-    p.colors?.length && `• Warna  : ${p.colors.join(', ')}`,
-    `• Harga  : ${formatPrice(p.price)}`,
-    '',
-    'Boleh info estimasi biaya dan jadwal survei? Terima kasih.',
+    'Boleh info perkiraan biaya dan jadwal survei? Terima kasih.',
     '',
     productUrl(p.slug),
-  ];
-  // Buang baris opsional yang kosong (undefined / 0)
-  return lines.filter((line): line is string => typeof line === 'string').join('\n');
+  ].join('\n');
+}
+
+/** Pesan untuk beberapa proyek yang disimpan (link dibatasi supaya pesan tidak terlalu panjang) */
+export function listMessage(items: readonly Pick<Product, 'slug' | 'name' | 'sub'>[]): string {
+  const awal = items.slice(0, 12);
+  return [
+    `Halo ${siteConfig.name}, saya suka beberapa pekerjaan ini:`,
+    ...awal.map((p, i) => `${i + 1}. ${p.name} (${p.sub})\n${productUrl(p.slug)}`),
+    ...(items.length > awal.length ? [`dan ${items.length - awal.length} lainnya.`] : []),
+    '',
+    'Boleh dibantu untuk proyek saya?',
+  ].join('\n');
 }

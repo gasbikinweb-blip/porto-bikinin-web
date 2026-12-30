@@ -3,6 +3,10 @@
 // Catatan: struktur "Product" dipakai ulang dari template katalog; specs.material = Status pekerjaan,
 // specs.dimensions = Lokasi, specs.colors = Lingkup pekerjaan.
 
+import { bagian, ruang, type RuangSlug } from './bagian.ts';
+
+export { ruang, type RuangSlug };
+
 export type CategorySlug =
   | 'rumah'
   | 'komersial'
@@ -21,6 +25,8 @@ export interface Category {
 
 export interface ProductImage {
   src: string;
+  /** Versi kecil untuk kartu dan thumbnail */
+  thumb: string;
   alt: string;
 }
 
@@ -28,6 +34,12 @@ export interface Product {
   slug: string;
   name: string;
   category: CategorySlug;
+  /** Baris kecil di kartu: lokasi, atau proyek induk untuk bagian ruang */
+  sub: string;
+  /** Terisi bila ini bagian ruang dari sebuah proyek */
+  induk?: string;
+  /** Jenis ruang, hanya untuk bagian */
+  ruang?: RuangSlug;
   /** Tahun proyek (dari caption / tanggal posting Instagram) */
   year: number;
   description: string;
@@ -41,8 +53,6 @@ export interface Product {
     /** Lingkup pekerjaan */
     colors: readonly string[];
   };
-  /** Tidak dipakai (harga sesuai survei & RAB) */
-  price?: number;
   featured: boolean;
 }
 
@@ -92,17 +102,20 @@ export const categories: readonly Category[] = [
 const DB = 'Design & Build';
 const DS = 'Design';
 
-/** Daftar gambar /projects/<slug>/01.webp ... sebanyak n */
-export function gallery(slug: string, name: string, n: number) {
-  const list = Array.from({ length: n }, (_, i) => ({
-    src: `/projects/${slug}/${String(i + 1).padStart(2, '0')}.webp`,
-    alt: i === 0 ? `${name} oleh Rezeki Megah Nusantara` : `${name}, foto ${i + 1}`,
-  }));
-  return [list[0]!, ...list.slice(1)] as const;
+const gambar = (slug: string, name: string, n: number, i: number): ProductImage => ({
+  src: `/projects/${slug}/${String(n).padStart(2, '0')}.webp`,
+  thumb: `/projects/${slug}/${String(n).padStart(2, '0')}-k.webp`,
+  alt: i === 0 ? `${name} oleh Rezeki Megah Nusantara` : `${name}, foto ${i + 1}`,
+});
+/** Daftar gambar dari nomor foto di /projects/<slug>/ */
+function gallery(slug: string, name: string, nomor: readonly number[]): Product['images'] {
+  const [a, ...b] = nomor.map((n, i) => gambar(slug, name, n, i));
+  return [a!, ...b];
 }
 
-type P = Omit<Product, 'images' | 'specs'> & {
-  n: number;
+type P = Omit<Product, 'images' | 'specs' | 'sub'> & {
+  /** Jumlah foto 01..n, atau daftar nomor foto (yang pertama jadi sampul) */
+  n: number | readonly number[];
   status: string;
   location: string;
   scope: readonly string[];
@@ -116,7 +129,7 @@ const raw: readonly P[] = [
     year: 2026,
     n: 8,
     status: DB,
-    location: 'Banda Aceh',
+    location: 'Geuceu Meunara, Banda Aceh',
     scope: ['Eksterior', 'Interior'],
     description:
       'Rumah tinggal dengan fasad modern, aksen kayu hangat, dan pencahayaan tersembunyi. Dikerjakan dari desain eksterior, interior, sampai pembangunan.',
@@ -192,9 +205,9 @@ const raw: readonly P[] = [
     name: 'Kos Restu',
     category: 'kos-guesthouse',
     year: 2026,
-    n: 10,
+    n: 12,
     status: DB,
-    location: 'Banda Aceh',
+    location: 'Lamgugop, Banda Aceh',
     scope: ['Interior kamar'],
     description:
       'Interior kamar kos yang efisien: tempat tidur, lemari, meja kerja, dan kamar mandi dalam, dikerjakan dari desain sampai pembangunan.',
@@ -205,7 +218,7 @@ const raw: readonly P[] = [
     name: 'Kafe Japandi',
     category: 'kafe-resto',
     year: 2026,
-    n: 3,
+    n: [2, 3, 1],
     status: DS,
     location: 'Aceh',
     scope: ['Interior'],
@@ -218,12 +231,12 @@ const raw: readonly P[] = [
     name: 'WarKop & Coffee Shop',
     category: 'kafe-resto',
     year: 2026,
-    n: 7,
+    n: 8,
     status: DB,
-    location: 'Aceh Utara',
+    location: 'Lhoksukon, Aceh Utara',
     scope: ['Eksterior', 'Interior'],
     description:
-      'Warung kopi dan coffee shop dengan atap ekspos kayu, area duduk luas, dan bar yang terbuka untuk pengunjung.',
+      'Warung kopi dan coffee shop dengan kanopi kayu, area duduk luas, dan bar kopi terbuka di tengah ruangan.',
     featured: true,
   },
   {
@@ -241,15 +254,15 @@ const raw: readonly P[] = [
   },
   {
     slug: 'rumah-modern-minimalis',
-    name: 'Rumah Modern Minimalis',
+    name: 'MSA House',
     category: 'rumah',
     year: 2026,
     n: 4,
-    status: DS,
-    location: 'Aceh',
+    status: DB,
+    location: 'Ateuk Jawo, Banda Aceh',
     scope: ['Interior'],
     description:
-      'Garis bersih, aksen kayu hangat, dan cahaya alami berpadu menjadi ruang modern minimalis yang elegan.',
+      'Renovasi rumah modern minimalis: ruang tamu dengan pintu kaca lebar, panel kisi, dan taman dalam berdinding batu alam. Video menunjukkan prosesnya dari bongkar sampai finishing.',
     featured: false,
   },
   {
@@ -270,12 +283,12 @@ const raw: readonly P[] = [
     name: 'Coffee Shop Bireuen',
     category: 'kafe-resto',
     year: 2025,
-    n: 6,
+    n: 5,
     status: DB,
     location: 'Bireuen',
     scope: ['Eksterior', 'Interior'],
     description:
-      'Coffee shop dengan kolam, atap modern, dan area duduk semi-terbuka yang menyatu dengan taman.',
+      'Coffee shop dengan atap pelana, area duduk semi terbuka, dan taman yang menyatu dengan bangunan.',
     featured: true,
   },
   {
@@ -375,12 +388,142 @@ const raw: readonly P[] = [
     year: 2026,
     n: 2,
     status: DB,
-    location: 'Aceh',
+    location: 'Banda Aceh',
     scope: ['Eksterior', 'Struktur'],
     description:
       'Proyek pembangunan dengan dinding beton ekspos dan kanopi rangka baja yang ringan dan modern. Foto diambil saat progres di lapangan.',
     featured: false,
   },
+  // ---- Proyek yang dokumentasinya berupa video (foto diambil dari videonya) ----
+  {
+    slug: 'kolam-a-k-house',
+    name: 'Kolam Renang A & K House',
+    category: 'rumah',
+    year: 2025,
+    n: 4,
+    status: DB,
+    location: 'Nagan Raya',
+    scope: ['Kolam renang', 'Teras'],
+    description:
+      'Kolam renang di halaman dalam rumah bergaya klasik modern, dari pembesian, pasang mosaik biru, sampai terisi air.',
+    featured: false,
+  },
+  {
+    slug: 'x-house',
+    name: 'X House',
+    category: 'rumah',
+    year: 2025,
+    n: [2, 1, 3],
+    status: DB,
+    location: 'Aceh',
+    scope: ['Eksterior', 'Interior'],
+    description: 'Renovasi rumah dua lantai dengan plafon teras kayu, balkon, dan halaman paving.',
+    featured: false,
+  },
+  {
+    slug: 'tm-japandi-house',
+    name: 'TM Japandi House',
+    category: 'rumah',
+    year: 2025,
+    n: 2,
+    status: DS,
+    location: 'Aceh',
+    scope: ['Eksterior'],
+    description:
+      'Rumah bergaya Japandi yang sederhana dan hangat, dengan pagar gelap, dinding roster, dan carport rangka baja.',
+    featured: false,
+  },
+  {
+    slug: 'a-house',
+    name: 'A House',
+    category: 'rumah',
+    year: 2025,
+    n: 2,
+    status: DB,
+    location: 'Tibang, Banda Aceh',
+    scope: ['Pagar', 'Eksterior'],
+    description:
+      'Pengerjaan pagar dan bagian depan rumah: fondasi, pasang batako, sampai plesteran.',
+    featured: false,
+  },
+  {
+    slug: 'atariki-bireuen',
+    name: 'Atariki Japan Bireuen',
+    category: 'kafe-resto',
+    year: 2025,
+    n: 3,
+    status: DB,
+    location: 'Bireuen',
+    scope: ['Eksterior', 'Interior'],
+    description:
+      'Restoran Jepang dengan fasad merah, atap khas Jepang, dan interior kayu. Dikerjakan dari desain sampai restorannya beroperasi.',
+    featured: false,
+  },
+  {
+    slug: 'pegadaian',
+    name: 'Fasad Pegadaian Syariah Keutapang',
+    category: 'komersial',
+    year: 2025,
+    n: 3,
+    status: DB,
+    location: 'Keutapang, Aceh',
+    scope: ['Eksterior'],
+    description:
+      'Pembaruan fasad kantor: dinding kaca berbingkai hijau, papan nama berlampu, dan kanopi garis lampu.',
+    featured: false,
+  },
+  {
+    slug: 'dream-kitchen',
+    name: 'Dapur Bersih Meja Marmer',
+    category: 'dapur-ruang',
+    year: 2025,
+    n: 2,
+    status: DS,
+    location: 'Aceh',
+    scope: ['Interior'],
+    description:
+      'Dapur putih dan kayu dengan meja marmer di tengah, rak berlampu, dan jendela di atas tempat cuci.',
+    featured: false,
+  },
+  {
+    slug: 'k-master-bedroom',
+    name: 'K - Master Bedroom',
+    category: 'interior-kamar',
+    year: 2024,
+    n: 3,
+    status: DB,
+    location: 'Nagan Raya',
+    scope: ['Interior'],
+    description:
+      'Kamar utama klasik modern dengan lampu gantung kristal, panel wallpaper, dan sudut sofa.',
+    featured: false,
+  },
+  {
+    slug: 'working-room',
+    name: 'Ruang Kerja Biru Tua',
+    category: 'dapur-ruang',
+    year: 2026,
+    n: 2,
+    status: DS,
+    location: 'Aceh',
+    scope: ['Interior'],
+    description:
+      'Ruang kerja tenang dengan meja kayu, panel gelap, lampu gantung garis, dan sofa biru.',
+    featured: false,
+  },
+  {
+    slug: 'ruang-kerja-hitam',
+    name: 'Ruang Kerja Hitam & Kayu',
+    category: 'dapur-ruang',
+    year: 2026,
+    n: 3,
+    status: DS,
+    location: 'Aceh',
+    scope: ['Interior'],
+    description: 'Ruang kerja dominan hitam dengan aksen kayu dan lampu garis di plafon.',
+    featured: false,
+  },
+
   {
     slug: 'insight-checklist-eksekusi',
     name: 'Checklist Eksekusi Proyek',
@@ -487,28 +630,55 @@ const raw: readonly P[] = [
   },
 ];
 
-// Urut dari proyek terbaru
-const products: readonly Product[] = raw.map(({ n, status, location, scope, ...p }) => ({
+const proyek: readonly Product[] = raw.map(({ n, status, location, scope, ...p }) => ({
   ...p,
-  images: gallery(p.slug, p.name, n),
+  sub: location,
+  images: gallery(
+    p.slug,
+    p.name,
+    typeof n === 'number' ? Array.from({ length: n }, (_, i) => i + 1) : n,
+  ),
   specs: { material: status, dimensions: location, colors: scope },
 }));
 
+const bagianRuang: readonly Product[] = bagian.map(([induk, id, name, r, foto, text]) => {
+  const p = proyek.find((x) => x.slug === induk);
+  if (!p) throw new Error(`Proyek induk tidak ada: ${induk}`);
+  return {
+    slug: `${induk}-${id}`,
+    name,
+    category: p.category,
+    sub: `Bagian dari ${p.name}`,
+    induk,
+    ruang: r,
+    year: p.year,
+    description: text,
+    images: gallery(induk, name, foto),
+    specs: { ...p.specs, colors: [ruang.find((x) => x.slug === r)!.name] },
+    featured: false,
+  };
+});
+
+const bukanPekerjaan = (p: Product) => p.category === 'insight' || p.category === 'kegiatan';
+const semua: readonly Product[] = [...proyek, ...bagianRuang];
+
+/** 100 pekerjaan di halaman Portofolio: proyek + bagian ruang */
+export const pekerjaan: readonly Product[] = semua.filter((p) => !bukanPekerjaan(p));
+export const jumlahProyek = pekerjaan.filter((p) => !p.induk).length;
+/** Catatan proses dan kegiatan tim (halaman Cara Kerja) */
+export const catatan: readonly Product[] = semua.filter(bukanPekerjaan);
+
 export function getAllProducts(): readonly Product[] {
-  return products;
+  return semua;
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug);
+  return semua.find((p) => p.slug === slug);
 }
 
-export function getFeaturedProducts(): readonly Product[] {
-  return products.filter((p) => p.featured);
-}
-
-/** Kategori yang memiliki minimal satu produk */
+/** Kategori bangunan di halaman Portofolio */
 export function getCategories(): readonly Category[] {
-  return categories.filter((c) => products.some((p) => p.category === c.slug));
+  return categories.filter((c) => pekerjaan.some((p) => p.category === c.slug));
 }
 
 export function getCategory(slug: CategorySlug): Category {

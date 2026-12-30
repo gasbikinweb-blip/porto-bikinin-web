@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "audit": "npm audit",
-    "assets": "python scripts/rmen-assets/build.py"
+    "assets": "python scripts/rmen-assets/build.py && python scripts/rmen-assets/sampul.py"
   },
   "dependencies": {
     "next": "16.4.6",

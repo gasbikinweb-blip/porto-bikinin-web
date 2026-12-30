@@ -14,7 +14,7 @@ const roomConfigs: readonly RoomConfig[] = [
     id: 'rumah',
     name: 'Rumah Tinggal',
     tagline: 'Renovasi dan bangun rumah impian',
-    products: ['bs-house', 'k-house', 't-house', 'rumah-modern-minimalis', 'girl-house'],
+    products: ['bs-house', 'k-house', 't-house', 'rumah-modern-minimalis', 'girl-house', 'x-house'],
   },
   {
     id: 'usaha',
@@ -25,7 +25,7 @@ const roomConfigs: readonly RoomConfig[] = [
       'coffee-shop-bireuen',
       'cafe-japandi',
       'optik-rey',
-      'atariki-japan-langsa',
+      'atariki-bireuen',
     ],
   },
   {

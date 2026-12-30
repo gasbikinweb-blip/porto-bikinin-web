@@ -1,7 +1,8 @@
 // Section panel gelap: teks + tombol di kiri, 3 kartu proyek pilihan di kanan.
-// "Selengkapnya" membuka modal proyek yang sama dengan katalog (/#produk-<slug>).
+// "Selengkapnya" membuka modal proyek yang sama dengan katalog (#produk-<slug>).
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowIcon } from './icons';
 import { getCategory, getProductBySlug } from '@/data/products';
 
 const PICKS = ['bs-house', 'warkop-aceh-utara', 'k-house'] as const;
@@ -15,14 +16,11 @@ export function ProjectShowcase() {
   return (
     <section aria-labelledby="judul-showcase" className="px-3 py-10 sm:px-6">
       <div className="theme-dark mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-white/10 bg-surface text-foreground shadow-2xl">
-        <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12 lg:p-12">
+        <div className="grid gap-10 p-6 max-[219px]:p-3 sm:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12 lg:p-12">
           <div className="flex flex-col">
-            <p className="text-xs font-semibold tracking-[0.25em] text-accent uppercase">
-              Proyek kami
-            </p>
             <h2
               id="judul-showcase"
-              className="mt-4 font-serif text-4xl leading-tight font-medium sm:text-5xl"
+              className="font-serif text-[clamp(1.8rem,1.3rem+2.2vw,3rem)] leading-tight font-medium text-balance"
             >
               Ruang yang tertata, terasa harmonis
             </h2>
@@ -31,11 +29,11 @@ export function ProjectShowcase() {
               dari rumah tinggal hingga ruang usaha di Aceh.
             </p>
             <Link
-              href="/#portofolio"
+              href="/portofolio/"
               className="group mt-8 inline-flex w-fit items-center gap-3 rounded-full border border-line px-5 py-3 text-sm font-semibold transition-colors hover:border-accent hover:bg-accent hover:text-background lg:mt-auto"
             >
               Lihat semua proyek
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -62,7 +60,7 @@ export function ProjectShowcase() {
                     <span className="mt-1 block text-xs text-white/70">{p.specs.dimensions}</span>
                     <span className="mt-4 flex items-center justify-between border-t border-white/20 pt-3 text-xs font-semibold">
                       Selengkapnya
-                      <span className="transition-transform group-hover:translate-x-1">→</span>
+                      <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1" />
                     </span>
                   </span>
                 </a>

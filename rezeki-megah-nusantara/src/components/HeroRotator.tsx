@@ -1,9 +1,10 @@
 'use client';
 
 // Hero beranda: foto penuh berganti tiap 7 detik; kiri judul, tombol & 4 keunggulan; kanan kartu kaca;
-// bawah kartu "Jelajahi Proyek" + thumbnail, penghitung vertikal, dan tombol Scroll Down.
+// bawah kartu "Jelajahi Proyek" + thumbnail, penghitung vertikal, dan tombol Gulir.
 // Bila pengguna memilih "kurangi animasi", slide tidak berganti otomatis.
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 const INTERVAL = 7000;
@@ -35,7 +36,7 @@ const slides = [
     slug: 'bio-lab-banda-aceh',
     eyebrow: 'Klinik & laboratorium',
     light: 'Ruang Layanan yang Bersih dan',
-    bold: 'Dipercaya Pasien',
+    bold: 'Nyaman untuk Pasien',
     cardTitle: 'Bio-Lab Diagnostic Center',
     cardText: 'Renovasi interior pusat diagnostik di Banda Aceh.',
   },
@@ -45,7 +46,7 @@ const slides = [
     slug: 'kos-restu',
     eyebrow: 'Kos & guesthouse',
     light: 'Hunian Sewa yang Efisien dan',
-    bold: 'Cepat Terisi',
+    bold: 'Nyaman Ditempati',
     cardTitle: 'Kos Restu, Banda Aceh',
     cardText: 'Interior kamar kos lengkap dengan kamar mandi dalam.',
   },
@@ -81,7 +82,7 @@ const features = [
   },
   {
     title: 'Seluruh Aceh',
-    text: 'Banda Aceh & sekitarnya',
+    text: 'Kantor di Banda Aceh',
     d: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
   },
   {
@@ -144,7 +145,7 @@ export function HeroRotator() {
       <div className="absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-black/70 to-transparent" />
 
       <div
-        className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col px-4 pt-24 pb-6 sm:px-6 lg:pt-28"
+        className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col px-4 max-[219px]:px-2.5 pt-24 pb-6 sm:px-6 lg:pt-28"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -157,7 +158,7 @@ export function HeroRotator() {
                 {s.eyebrow}
               </p>
               <h1
-                className="animate-in mt-5 max-w-2xl text-[2.6rem] leading-[1.05] font-semibold tracking-tight sm:text-6xl xl:text-[4.25rem]"
+                className="animate-in mt-5 max-w-2xl text-[clamp(1.1rem,11vw,2.6rem)] leading-[1.05] [overflow-wrap:anywhere] font-semibold tracking-tight sm:text-6xl xl:text-[4.25rem]"
                 style={{ '--delay': '120ms' } as React.CSSProperties}
               >
                 {s.light}
@@ -169,15 +170,15 @@ export function HeroRotator() {
               rapi, untuk rumah dan ruang usaha di seluruh Aceh.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a
-                href="#portofolio"
+              <Link
+                href="/portofolio/"
                 className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-accent-strong"
               >
-                Lihat Portofolio
+                Lihat portofolio
                 <Arrow dir="right" />
-              </a>
+              </Link>
               <a
-                href="#video"
+                href="#tahap"
                 className="group inline-flex items-center gap-3 text-sm font-semibold"
               >
                 <span className="grid size-11 place-items-center rounded-full border border-white/40 bg-white/10 backdrop-blur-md transition-colors group-hover:bg-white group-hover:text-black">
@@ -190,7 +191,7 @@ export function HeroRotator() {
                     <path d="M8 5v14l11-7z" />
                   </svg>
                 </span>
-                Tonton Video
+                Lihat prosesnya
               </a>
             </div>
             <ul className="mt-8 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
@@ -232,8 +233,8 @@ export function HeroRotator() {
         {/* Bawah: kartu "Jelajahi Proyek" + thumbnail, penghitung vertikal, scroll down */}
         <div className="mt-8 flex items-end justify-between gap-6">
           <div className="flex max-w-full items-center gap-3 overflow-x-auto rounded-3xl border border-white/15 bg-black/30 p-3 backdrop-blur-md [scrollbar-width:none] sm:gap-4 sm:p-4">
-            <a
-              href="#portofolio"
+            <Link
+              href="/portofolio/"
               className="flex shrink-0 items-center gap-3 pr-1 pl-1 text-sm font-semibold"
             >
               <span className="leading-tight">
@@ -242,7 +243,7 @@ export function HeroRotator() {
                 Proyek Kami
               </span>
               <Arrow dir="right" />
-            </a>
+            </Link>
             {slides.map((x, idx) => (
               <button
                 key={x.card}
@@ -287,7 +288,7 @@ export function HeroRotator() {
               </button>
             </div>
             <a
-              href="#tentang"
+              href="#tahap"
               className="flex flex-col items-center gap-2 text-xs text-foreground/80"
             >
               <span className="grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-black">
@@ -302,7 +303,7 @@ export function HeroRotator() {
                   <path d="M10 4v12m-5-5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              Scroll Down
+              Gulir
             </a>
           </div>
         </div>

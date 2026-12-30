@@ -92,7 +92,7 @@ export function RoomSelector({ rooms }: { rooms: Room[] }) {
 
           <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
             <div key={`info-${item.slug}`} aria-live="polite">
-              <p className="animate-rise text-xs font-semibold tracking-[0.3em] text-accent-strong uppercase">
+              <p className="animate-rise text-xs font-semibold tracking-wide text-accent-strong uppercase">
                 {room.name} · {item.category}
               </p>
               <h3
@@ -134,14 +134,11 @@ export function RoomSelector({ rooms }: { rooms: Room[] }) {
 
         {/* ---- Roster + detail ---- */}
         <div className="flex flex-col">
-          <p
-            key={`tag-${room.id}`}
-            className="animate-rise font-serif text-2xl text-foreground/90 italic"
-          >
-            “{room.tagline}”
+          <p key={`tag-${room.id}`} className="animate-rise font-serif text-2xl text-foreground/90">
+            {room.tagline}
           </p>
 
-          <p className="mt-6 text-xs font-semibold tracking-[0.3em] text-muted uppercase">
+          <p className="mt-6 text-xs font-semibold tracking-wide text-muted uppercase">
             Pilih proyek
           </p>
           <ul
@@ -158,14 +155,6 @@ export function RoomSelector({ rooms }: { rooms: Room[] }) {
                   className="animate-rise relative"
                   style={{ '--delay': `${i * 70}ms` } as React.CSSProperties}
                 >
-                  {active && (
-                    <span
-                      aria-hidden="true"
-                      className="animate-bob absolute -top-5 left-1/2 -translate-x-1/2 text-xs text-accent"
-                    >
-                      ▼
-                    </span>
-                  )}
                   <button
                     type="button"
                     onClick={() => setItemIndex(i)}
@@ -219,7 +208,7 @@ export function RoomSelector({ rooms }: { rooms: Room[] }) {
               style={{ '--delay': '160ms' } as React.CSSProperties}
             >
               <a
-                href={buildWhatsAppLink(productMessage(item))}
+                href={buildWhatsAppLink(productMessage({ ...item, sub: item.dimensions }))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-background transition hover:-translate-y-0.5 hover:bg-accent-strong"

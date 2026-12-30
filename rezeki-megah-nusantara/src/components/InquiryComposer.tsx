@@ -23,7 +23,7 @@ const topics = [
   {
     id: 'survei',
     label: 'Jadwal survei',
-    text: (n: string) => `saya ingin jadwalkan survei gratis untuk dibuatkan ${n}.`,
+    text: (n: string) => `saya ingin jadwalkan survei untuk dibuatkan ${n}.`,
   },
 ] as const;
 
@@ -36,10 +36,13 @@ export function InquiryComposer({ product }: { product: Product }) {
   const [note, setNote] = useState('');
   const t = topics.find((x) => x.id === topic) ?? topics[0];
 
+  const nama = product.induk
+    ? `${product.name} (${product.sub.replace('Bagian', 'bagian')})`
+    : product.name;
   const message = [
-    `Halo ${siteConfig.name}, ${t.text(product.name)}`,
-    size.trim() && `Perkiraan ukuran: ${size.trim()}`,
-    note.trim() && `Catatan: ${note.trim()}`,
+    `Halo ${siteConfig.name}, ${t.text(nama)}`,
+    !!size.trim() && `Perkiraan ukuran: ${size.trim()}`,
+    !!note.trim() && `Catatan: ${note.trim()}`,
     '',
     productUrl(product.slug),
   ]
@@ -59,7 +62,7 @@ export function InquiryComposer({ product }: { product: Product }) {
             role="radio"
             aria-checked={topic === x.id}
             onClick={() => setTopic(x.id)}
-            className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+            className={`min-h-11 rounded-full border px-4 text-xs font-semibold transition-colors ${
               topic === x.id
                 ? 'border-accent bg-accent text-background'
                 : 'border-line text-foreground/80 hover:border-accent'
@@ -89,8 +92,11 @@ export function InquiryComposer({ product }: { product: Product }) {
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line">
         <div className="flex items-center gap-2 bg-[#075e54] px-4 py-2 text-white">
-          <span className="grid size-7 place-items-center rounded-full bg-white/15 font-serif text-sm">
-            N
+          <span className="grid size-7 place-items-center rounded-full bg-white/15">
+            <span
+              aria-hidden="true"
+              className="block h-3/5 w-1/2 bg-[url(/brand/logo-mark.png)] bg-contain bg-center bg-no-repeat brightness-[2.4]"
+            />
           </span>
           <p className="text-xs font-semibold">
             {siteConfig.name} <span className="font-normal text-white/70">· pratinjau pesan</span>
@@ -99,7 +105,6 @@ export function InquiryComposer({ product }: { product: Product }) {
         <div className="bg-[#efeae2] px-3 py-4">
           <div className="ml-auto max-w-[95%] rounded-xl rounded-tr-sm bg-[#d9fdd3] px-3 py-2 text-xs leading-relaxed break-words whitespace-pre-line text-neutral-900 shadow-sm">
             {message}
-            <span className="mt-1 block text-right text-[10px] opacity-60">✓✓</span>
           </div>
         </div>
       </div>

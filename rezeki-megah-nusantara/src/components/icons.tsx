@@ -71,10 +71,34 @@ export function InstagramIcon({ className = 'size-5' }: IconProps) {
   );
 }
 
-export function ThreadsIcon({ className = 'size-5' }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M12.19 23.5h-.01c-3.48-.02-6.15-1.17-7.95-3.4C2.64 18.1 1.82 15.33 1.79 11.9v-.02c.03-3.43.85-6.2 2.44-8.18C6.03 1.47 8.7.32 12.18.3h.02c2.67.02 4.9.7 6.63 2.04 1.63 1.25 2.77 3.04 3.4 5.3l-1.98.55c-1.07-3.84-3.79-5.8-8.06-5.83-2.82.02-4.95.9-6.34 2.63-1.3 1.62-1.97 3.96-2 6.96.03 3 .7 5.34 2 6.96 1.39 1.73 3.52 2.61 6.34 2.63 2.54-.02 4.22-.61 5.62-1.98 1.6-1.56 1.57-3.48 1.06-4.65-.3-.69-.85-1.26-1.59-1.7-.19 1.31-.6 2.38-1.25 3.18-.86 1.08-2.08 1.67-3.63 1.75-1.17.06-2.3-.21-3.17-.79-1.04-.68-1.64-1.72-1.71-2.93-.06-1.17.4-2.25 1.3-3.04.87-.75 2.08-1.19 3.5-1.27 1.05-.06 2.03-.01 2.94.14-.12-.73-.37-1.3-.74-1.72-.51-.58-1.3-.88-2.35-.89h-.03c-.84 0-1.98.23-2.71 1.31l-1.73-1.16c.97-1.44 2.55-2.24 4.44-2.24h.04c3.16.02 5.05 1.96 5.24 5.34.11.05.21.1.32.15 1.47.69 2.54 1.74 3.1 3.03.79 1.8.86 4.74-1.53 7.08-1.83 1.79-4.05 2.6-7.2 2.62Zm.99-11.64c-.24 0-.48.01-.73.02-1.82.1-2.95.94-2.89 2.12.07 1.25 1.44 1.83 2.76 1.76 1.21-.06 2.79-.54 3.05-3.67-.67-.15-1.4-.23-2.19-.23Z" />
-    </svg>
-  );
-}
+const garis = (d: string, isi = false) =>
+  function Ikon({ className = 'size-5' }: IconProps) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        fill={isi ? 'currentColor' : 'none'}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className={className}
+      >
+        <path d={d} />
+      </svg>
+    );
+  };
+
+export const CloseIcon = garis('M6 6l12 12M18 6 6 18');
+export const SearchIcon = garis('M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM16 16l5 5');
+export const BookmarkIcon = garis('M6 3h12v18l-6-4.5L6 21V3Z');
+export const BookmarkFillIcon = garis('M6 3h12v18l-6-4.5L6 21V3Z', true);
+export const ShareIcon = garis('M12 15V3m0 0L8 7m4-4 4 4M5 12v8h14v-8');
+export const PlayIcon = garis('M8 5v14l11-7L8 5Z', true);
+export const SoundIcon = garis(
+  'M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13',
+);
+export const MuteIcon = garis('M11 5 6 9H3v6h3l5 4V5Zm11 4-6 6m0-6 6 6');
+export const PinIcon = garis(
+  'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+);
