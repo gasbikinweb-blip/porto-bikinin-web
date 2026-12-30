@@ -26,6 +26,7 @@ npm run assets     # olah ulang foto & video dari "assets rezeki-megah-nusantara
 - `src/data/bagian.ts` – 68 bagian ruang (proyek induk, nama, jenis ruang, nomor foto).
 - `src/data/stories.ts` – video di `public/stories/`; `video-proyek.ts` memasangkannya ke proyek.
 - `src/components/TahapSection.tsx` – "Dari gambar ke lapangan" di Beranda.
+- `src/lib/rumah3d.ts` – model 3D BS House (three.js) untuk `Rumah3DSection.tsx` di Beranda.
 - `src/app/p/[slug]/` – halaman kartu untuk WhatsApp (noindex), gambarnya di `public/og/`.
 - `scripts/rmen-assets/build.py` – foto dan video dari bahan mentah; `sampul.py` – foto dari video, thumbnail `-k.webp`, gambar share.
 

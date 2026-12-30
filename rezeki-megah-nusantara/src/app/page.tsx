@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { ProjectShowcase } from '@/components/ProjectShowcase';
 import { QuoteCarousel } from '@/components/QuoteCarousel';
 import { RoomSelector } from '@/components/RoomSelector';
+import { Rumah3DSection } from '@/components/Rumah3DSection';
 import { SectionHeading } from '@/components/SectionHeading';
 import { TahapSection } from '@/components/TahapSection';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
@@ -39,7 +40,7 @@ export default function HomePage() {
             addressCountry: 'ID',
           },
           areaServed: { '@type': 'AdministrativeArea', name: 'Aceh' },
-          sameAs: [siteConfig.instagram],
+          sameAs: [siteConfig.instagram, siteConfig.threads],
         }}
       />
       {/* ---------- Hero ---------- */}
@@ -53,6 +54,8 @@ export default function HomePage() {
       <div className="py-[clamp(2rem,5vw,4rem)]">
         <ProjectShowcase />
       </div>
+
+      <Rumah3DSection />
 
       {/* ---------- Pendekatan 5 tahap (interaktif) ---------- */}
       <section

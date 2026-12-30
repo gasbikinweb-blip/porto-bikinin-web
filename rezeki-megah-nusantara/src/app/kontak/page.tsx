@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { JsonLd } from '@/components/JsonLd';
 import { OrderSteps } from '@/components/OrderSteps';
 import { ProductCard } from '@/components/ProductCard';
-import { InstagramIcon, PinIcon, PlusIcon, WhatsAppIcon } from '@/components/icons';
+import { InstagramIcon, PinIcon, PlusIcon, ThreadsIcon, WhatsAppIcon } from '@/components/icons';
 import { SectionHeading } from '@/components/SectionHeading';
 import { SurveyComposer } from '@/components/SurveyComposer';
 import { catatan } from '@/data/products';
@@ -107,6 +107,17 @@ export default function KontakPage() {
                 >
                   <InstagramIcon className="mt-0.5 size-5 shrink-0 text-accent" />
                   <span className="min-w-0">{siteConfig.instagramHandle}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.threads}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={tautan}
+                >
+                  <ThreadsIcon className="mt-0.5 size-5 shrink-0 text-accent" />
+                  <span className="min-w-0">Threads {siteConfig.instagramHandle}</span>
                 </a>
               </li>
             </ul>

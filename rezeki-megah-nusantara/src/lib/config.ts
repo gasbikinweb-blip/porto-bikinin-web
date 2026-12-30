@@ -30,6 +30,7 @@ export const siteConfig = {
   waDisplay: '0897-8902-102',
   instagram: 'https://www.instagram.com/rmenconstruction/',
   instagramHandle: '@rmenconstruction',
+  threads: 'https://www.threads.net/@rmenconstruction',
   mapsUrl: 'https://maps.app.goo.gl/ZugdyPWJ24dAEsBx9',
   // Peta memakai nomor tempat (cid) dari link di atas, jadi pinnya tepat di kantor
   mapsEmbed: 'https://www.google.com/maps?cid=8600395854104302590&hl=id&z=16&output=embed',
